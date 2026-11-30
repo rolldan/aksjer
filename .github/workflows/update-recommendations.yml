@@ -38,9 +38,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet data/recommendations.json; then
-            git add data/recommendations.json
+          if ! git diff --quiet data/; then
+            git add data/
             git commit -m "chore(data): oppdater kurser, verdi, børsmeldinger og anbefalinger [skip ci]"
+            git pull --rebase origin main
             git push origin HEAD:main
           else
             echo "Ingen nye endringer i data/recommendations.json"

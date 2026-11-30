@@ -889,6 +889,12 @@ def main():
         json.dump(data, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
+    try:
+        import nordic_universe
+        nordic_universe.update_nordic_universe_files(BASE_DIR, extra_stocks=data.get("stocks", []), lang="no")
+    except Exception as e:
+        print(f"[WARN] Kunne ikke oppdatere nordic_stocks/chart_history: {e}")
+
     print(f"[FERDIG] Lagret oppdatert data i {DATA_PATH}")
 
 

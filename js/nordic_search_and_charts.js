@@ -4,10 +4,19 @@
 (function () {
   const isSv = (document.documentElement.lang || "").toLowerCase().startsWith("sv");
 
+  function fmtNum(num, decimals = 2) {
+    if (num === null || num === undefined || isNaN(num)) return "–";
+    return Number(num).toLocaleString(isSv ? "sv-SE" : "nb-NO", {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    });
+  }
+
   const TXT = isSv
     ? {
         searchTitle: "Sök nordiska aktier på alla börser (.ST · .OL · .CO · .HE)",
-        searchPlaceholder: "Sök bolagsnamn, ticker eller sektor (t.ex. Investor, Equinor, Frontline, Novo, Nokia, Avanza, Sinch...)",
+        searchPlaceholder:
+          "Sök bolagsnamn, ticker eller sektor (t.ex. Investor, Equinor, Frontline, Novo, Nokia, Avanza, Sinch...)",
         suffixHelp:
           "<strong>Börssuffix i Norden:</strong> " +
           "<code>.ST</code> = Stockholmsbörsen (SEK, t.ex. <code>INVE-B.ST</code>, <code>VOLV-B.ST</code>, <code>SAAB-B.ST</code>) · " +
@@ -29,8 +38,9 @@
         sharesPlaceholder: "Antal",
         gavPlaceholder: "GAV (valfritt)",
         liveLookupBtn: "Hämta ny ticker från Yahoo Finance:",
-        addedWatchMsg: "Tillagd i Bevakningslistan!",
-        addedPortMsg: "Tillagd i din portfölj!",
+        addedWatchToast: "Tillagd i Bevakningslistan — Öppna fliken Bevakningslista →",
+        removedWatchToast: "Borttagen från Bevakningslistan",
+        addedPortToast: "Tillagd i din portfölj — Öppna Portföljförslag →",
         period1M: "1 mån",
         period3M: "3 mån",
         period6M: "6 mån",
@@ -48,7 +58,8 @@
       }
     : {
         searchTitle: "Søk nordiske aksjer på tvers av børser (.OL · .ST · .CO · .HE)",
-        searchPlaceholder: "Søk selskapsnavn, ticker eller sektor (f.eks. Equinor, Frontline, Yara, Investor, Saab, Novo, Nokia...)",
+        searchPlaceholder:
+          "Søk selskapsnavn, ticker eller sektor (f.eks. Equinor, Frontline, Yara, Investor, Saab, Novo, Nokia...)",
         suffixHelp:
           "<strong>Børs-suffikser i Norden:</strong> " +
           "<code>.OL</code> = Oslo Børs (NOK, f.eks. <code>EQNR.OL</code>, <code>FRO.OL</code>, <code>MOWI.OL</code>, <code>YAR.OL</code>) · " +
@@ -70,8 +81,9 @@
         sharesPlaceholder: "Antall",
         gavPlaceholder: "GAV (valgfritt)",
         liveLookupBtn: "Hent ny ticker fra Yahoo Finance:",
-        addedWatchMsg: "Lagt til i «Følg med på»!",
-        addedPortMsg: "Lagt til i porteføljen!",
+        addedWatchToast: "Lagt til i «Følg med på» — Åpne fanen «Følg med på» →",
+        removedWatchToast: "Fjernet fra «Følg med på»",
+        addedPortToast: "Lagt til i porteføljen — Åpne Porteføljegrep →",
         period1M: "1 mnd",
         period3M: "3 mnd",
         period6M: "6 mnd",
@@ -89,6 +101,7 @@
       };
 
   let nordicCatalog = [];
+  window.nordicCatalogMap = new Map();
   let chartHistoryMap = {};
   let chartHistoryLoaded = false;
   let showAllSearch = false;
@@ -262,6 +275,17 @@
     return typeof appData !== "undefined" && appData ? appData : window.appData;
   }
 
+  function checkIsWatched(ticker) {
+    const t = String(ticker || "").toUpperCase();
+    if (typeof window.isWatched === "function") return Boolean(window.isWatched(t));
+    if (typeof isWatched === "function") return Boolean(isWatched(t));
+    const ad = getAppData();
+    if (ad && Array.isArray(ad.watchlist)) {
+      return ad.watchlist.some((w) => String(w).toUpperCase() === t);
+    }
+    return false;
+  }
+
   function findInAppStocks(ticker) {
     const t = String(ticker || "").toUpperCase();
     return (getAppData()?.stocks || []).find((s) => String(s.ticker || "").toUpperCase() === t);
@@ -275,7 +299,14 @@
     (getAppData()?.stocks || []).forEach((s) => {
       const key = String(s.ticker).toUpperCase();
       const prev = map.get(key) || {};
-      map.set(key, { ...prev, ...s });
+      map.set(key, {
+        ...prev,
+        ...s,
+        price: s.price && s.price > 0 ? s.price : prev.price || 0,
+        prev_close: s.prev_close && s.prev_close > 0 ? s.prev_close : prev.prev_close || 0,
+        day_change_pct: s.day_change_pct || prev.day_change_pct || 0,
+        seasonality: s.seasonality || prev.seasonality || null,
+      });
     });
     return Array.from(map.values());
   }
@@ -285,9 +316,9 @@
     if (!ad) return null;
     if (!Array.isArray(ad.stocks)) ad.stocks = [];
     const t = String(stockEntry.ticker || "").toUpperCase();
+    const catMatch = window.nordicCatalogMap.get(t) || {};
     let existing = findInAppStocks(t);
     if (!existing) {
-      const catMatch = (nordicCatalog || []).find((x) => String(x.ticker).toUpperCase() === t) || {};
       existing = {
         ticker: t,
         name: stockEntry.name || catMatch.name || t,
@@ -307,32 +338,110 @@
         prev_close: Number(stockEntry.prev_close || catMatch.prev_close || stockEntry.price || 0),
         day_change_pct: Number(stockEntry.day_change_pct || catMatch.day_change_pct || 0),
         seasonality: stockEntry.seasonality || catMatch.seasonality || null,
+        value_nok: 0,
+        value_sek: 0,
+        weight_pct: 0,
+        rule_status: isSv ? "Bevakad" : "Følg med på",
+        portfolio_action: isSv ? "BEVAKA" : "FØLG MED PÅ",
+        portfolio_rationale: isSv ? "Tillagd från nordiskt aktiesök." : "Lagt til fra nordisk aksjesøk.",
         recommendations: stockEntry.recommendations || [],
       };
       ad.stocks.push(existing);
+    } else {
+      if (existing.name === existing.ticker && (stockEntry.name || catMatch.name)) {
+        existing.name = stockEntry.name || catMatch.name;
+      }
+      if ((!existing.price || existing.price <= 0) && (stockEntry.price || catMatch.price)) {
+        existing.price = Number(stockEntry.price || catMatch.price);
+        existing.prev_close = Number(stockEntry.prev_close || catMatch.prev_close || existing.price);
+        existing.day_change_pct = Number(stockEntry.day_change_pct || catMatch.day_change_pct || 0);
+      }
+      if (!existing.seasonality && (stockEntry.seasonality || catMatch.seasonality)) {
+        existing.seasonality = stockEntry.seasonality || catMatch.seasonality;
+      }
     }
     return existing;
   }
 
+  window.syncNordicCatalogIntoAppData = function () {
+    const ad = getAppData();
+    if (!ad || !window.nordicCatalogMap.size) return;
+    if (Array.isArray(ad.watchlist)) {
+      ad.watchlist.forEach((wt) => {
+        const clean = String(wt || "").toUpperCase();
+        const cat = window.nordicCatalogMap.get(clean);
+        if (cat) ensureStockInAppData(cat);
+      });
+    }
+    (ad.stocks || []).forEach((s) => {
+      const cat = window.nordicCatalogMap.get(String(s.ticker || "").toUpperCase());
+      if (cat) {
+        if (s.name === s.ticker && cat.name) s.name = cat.name;
+        if (!s.price || s.price <= 0) s.price = Number(cat.price || 0);
+        if (!s.prev_close || s.prev_close <= 0) s.prev_close = Number(cat.prev_close || s.price || 0);
+        if (!s.day_change_pct) s.day_change_pct = Number(cat.day_change_pct || 0);
+        if (!s.seasonality && cat.seasonality) s.seasonality = cat.seasonality;
+        if ((!s.sector || s.sector === "Følg med på" || s.sector === "Bevakad") && cat.sector) s.sector = cat.sector;
+      }
+    });
+  };
+
+  function showSearchToast(msg, targetTabId) {
+    const toastEl = document.getElementById("nordic-search-toast");
+    if (!toastEl) return;
+    toastEl.style.display = "block";
+    toastEl.innerHTML = `<span style="cursor:pointer;text-decoration:underline;">✓ ${msg}</span>`;
+    toastEl.onclick = () => {
+      if (targetTabId) {
+        const tabBtn = document.querySelector(`.tab-btn[data-tab="${targetTabId}"]`);
+        tabBtn?.click();
+      }
+    };
+  }
+
   window.addNordicStockToWatchlist = async function (ticker) {
-    const t = String(ticker || "").toUpperCase();
+    const t = String(ticker || "").trim().toUpperCase();
+    if (!t) return;
     const uni = getMergedUniverse().find((x) => String(x.ticker).toUpperCase() === t) || { ticker: t, name: t };
     const st = ensureStockInAppData(uni);
-    if (st && (!st.price || st.price <= 0)) {
-      await fetchLiveQuoteAndHistoryFallback(t, st);
-    }
+
     if (typeof window.toggleWatchlist === "function") {
-      window.toggleWatchlist(t);
+      window.toggleWatchlist(t, uni.name || t);
+    } else if (typeof toggleWatchlist === "function") {
+      toggleWatchlist(t, uni.name || t);
     }
-    if (typeof saveLocalOverrides === "function") {
+
+    if (typeof window.saveLocalOverrides === "function") {
+      window.saveLocalOverrides();
+    } else if (typeof saveLocalOverrides === "function") {
       saveLocalOverrides();
     }
+
+    if (typeof window.refreshAllViews === "function") {
+      window.refreshAllViews(false);
+    } else if (typeof refreshAllViews === "function") {
+      refreshAllViews(false);
+    }
+
     renderNordicSearchResults();
     decorateStockCardsWithChartButtons();
+    const nowWatched = checkIsWatched(t);
+    showSearchToast(
+      `${uni.name || t} (${t}): ${nowWatched ? TXT.addedWatchToast : TXT.removedWatchToast}`,
+      nowWatched ? "panel-watchlist" : null
+    );
+
+    if (st && (!st.price || st.price <= 0)) {
+      await fetchLiveQuoteAndHistoryFallback(t, st);
+      if (typeof window.saveLocalOverrides === "function") window.saveLocalOverrides();
+      if (typeof window.refreshAllViews === "function") window.refreshAllViews(false);
+      renderNordicSearchResults();
+    }
   };
 
   window.addNordicStockToPortfolio = async function (ticker, sharesInputId, gavInputId) {
-    const t = String(ticker || "").toUpperCase();
+    const t = String(ticker || "").trim().toUpperCase();
+    if (!t) return;
     const sharesEl = sharesInputId ? document.getElementById(sharesInputId) : null;
     const gavEl = gavInputId ? document.getElementById(gavInputId) : null;
     const rawShares = sharesEl ? Number(sharesEl.value) : 0;
@@ -340,9 +449,6 @@
 
     const uni = getMergedUniverse().find((x) => String(x.ticker).toUpperCase() === t) || { ticker: t, name: t };
     const st = ensureStockInAppData(uni);
-    if (st && (!st.price || st.price <= 0)) {
-      await fetchLiveQuoteAndHistoryFallback(t, st);
-    }
     if (!st) return;
 
     const sharesToSet = rawShares > 0 ? rawShares : st.shares > 0 ? st.shares : 10;
@@ -354,11 +460,21 @@
       st.gav = st.price || 100;
     }
 
-    if (typeof recomputePortfolioMetrics === "function") recomputePortfolioMetrics();
-    if (typeof saveLocalOverrides === "function") saveLocalOverrides();
-    if (typeof refreshAllViews === "function") refreshAllViews();
+    if (typeof window.recomputePortfolioMetrics === "function") window.recomputePortfolioMetrics();
+    if (typeof window.saveLocalOverrides === "function") window.saveLocalOverrides();
+    if (typeof window.refreshAllViews === "function") window.refreshAllViews(true);
+
     renderNordicSearchResults();
     decorateStockCardsWithChartButtons();
+    showSearchToast(`${st.name} (${t}, ${sharesToSet} st): ${TXT.addedPortToast}`, "panel-rebalance");
+
+    if (!st.price || st.price <= 0) {
+      await fetchLiveQuoteAndHistoryFallback(t, st);
+      if (typeof window.recomputePortfolioMetrics === "function") window.recomputePortfolioMetrics();
+      if (typeof window.saveLocalOverrides === "function") window.saveLocalOverrides();
+      if (typeof window.refreshAllViews === "function") window.refreshAllViews(true);
+      renderNordicSearchResults();
+    }
   };
 
   async function fetchLiveQuoteAndHistoryFallback(ticker, stockObj) {
@@ -431,6 +547,7 @@
         </select>
         <button class="btn" id="nordic-toggle-all-btn" type="button">${TXT.showPopularBtn}</button>
       </div>
+      <div id="nordic-search-toast" style="display:none;margin-top:0.55rem;font-size:0.84rem;font-weight:600;color:#34d399;"></div>
       <div id="nordic-global-results" class="nordic-results-list" style="display:none;"></div>
     `;
 
@@ -497,7 +614,7 @@
       const safeT = t.replace(/'/g, "\\'");
       const appSt = findInAppStocks(t);
       const inPort = Boolean(appSt && appSt.in_portfolio && appSt.shares > 0);
-      const watched = typeof isWatched === "function" ? isWatched(t) : false;
+      const watched = checkIsWatched(t);
       const dayPct = Number(s.day_change_pct || 0);
       const daySign = dayPct >= 0 ? "+" : "";
       const dayCls = dayPct >= 0 ? "upside-pos" : "upside-neg";
@@ -511,8 +628,8 @@
             <span class="pill" style="margin-left:0.35rem;">${t}</span>
             <span style="font-size:0.76rem;color:#94a3b8;margin-left:0.35rem;">${exchangeLabel(s.exchange, t)} · ${s.sector || ""}</span>
             <div style="font-size:0.82rem;margin-top:0.15rem;">
-              <span>${TXT.statLatest}: <strong>${s.price ? `${formatNumber(s.price)} ${s.currency}` : "–"}</strong></span>
-              <span class="${dayCls}" style="margin-left:0.4rem;">(${daySign}${formatNumber(dayPct)} %)</span>
+              <span>${TXT.statLatest}: <strong>${s.price ? `${fmtNum(s.price)} ${s.currency}` : "–"}</strong></span>
+              <span class="${dayCls}" style="margin-left:0.4rem;">(${daySign}${fmtNum(dayPct)} %)</span>
               ${inPort ? `<span class="badge badge-portfolio" style="margin-left:0.5rem;">${TXT.inPortBadge} (${appSt.shares} st)</span>` : ""}
             </div>
           </div>
@@ -531,7 +648,6 @@
       `;
     });
 
-    // Om användaren skrev en egen ticker (t.ex. BOUV.OL eller BETS-B.ST) som inte fanns i träfflistan
     let customRowHtml = "";
     if (q.length >= 2) {
       const candidateTicker = q.toUpperCase().includes(".")
@@ -716,7 +832,7 @@
     if (subEl) subEl.textContent = `${exchangeLabel(appSt.exchange, t)} · ${appSt.sector || ""}`;
 
     const watchBtn = document.getElementById("chart-modal-watch-btn");
-    const watched = typeof isWatched === "function" ? isWatched(t) : false;
+    const watched = checkIsWatched(t);
     if (watchBtn) {
       watchBtn.className = `btn-watch ${watched ? "active" : ""}`;
       watchBtn.textContent = watched ? TXT.watchedBtn : TXT.watchBtn;
@@ -760,14 +876,14 @@
     const hlEl = document.getElementById("chart-stat-hl");
     const targetEl = document.getElementById("chart-stat-target");
 
-    if (latestEl) latestEl.textContent = `${formatNumber(endPt[1])} ${cur}`;
+    if (latestEl) latestEl.textContent = `${fmtNum(endPt[1])} ${cur}`;
     if (returnEl) {
       const sign = isPos ? "+" : "";
       returnEl.className = isPos ? "upside-pos" : "upside-neg";
-      returnEl.textContent = `${sign}${formatNumber(retPct, 2)} % (${sign}${formatNumber(retAbs, 2)} ${cur})`;
+      returnEl.textContent = `${sign}${fmtNum(retPct, 2)} % (${sign}${fmtNum(retAbs, 2)} ${cur})`;
     }
     if (hlEl) {
-      hlEl.textContent = `${formatNumber(maxP)} / ${formatNumber(minP)} ${cur}`;
+      hlEl.textContent = `${fmtNum(maxP)} / ${fmtNum(minP)} ${cur}`;
     }
     const recs = appSt.recommendations || [];
     if (targetEl) {
@@ -775,7 +891,7 @@
         const avgT = recs.reduce((a, r) => a + Number(r.target || 0), 0) / recs.length;
         const upPct = endPt[1] > 0 ? ((avgT / endPt[1]) - 1) * 100 : 0;
         const uSign = upPct >= 0 ? "+" : "";
-        targetEl.innerHTML = `${formatNumber(avgT, 1)} ${cur} <span class="${upPct >= 0 ? "upside-pos" : "upside-neg"}">(${uSign}${formatNumber(upPct, 1)} %)</span>`;
+        targetEl.innerHTML = `${fmtNum(avgT, 1)} ${cur} <span class="${upPct >= 0 ? "upside-pos" : "upside-neg"}">(${uSign}${fmtNum(upPct, 1)} %)</span>`;
       } else {
         targetEl.textContent = "–";
       }
@@ -785,7 +901,7 @@
       const sign = isPos ? "+" : "";
       hoverInfo.innerHTML = `
         <span>Period: <strong>${startPt[0]} &rarr; ${endPt[0]}</strong></span>
-        <span>Kurs: <strong>${formatNumber(endPt[1])} ${cur}</strong> (<strong class="${isPos ? "upside-pos" : "upside-neg"}">${sign}${formatNumber(retPct, 2)} %</strong>)</span>
+        <span>Kurs: <strong>${fmtNum(endPt[1])} ${cur}</strong> (<strong class="${isPos ? "upside-pos" : "upside-neg"}">${sign}${fmtNum(retPct, 2)} %</strong>)</span>
       `;
     }
 
@@ -815,7 +931,7 @@
         const val = minP + spanP * g;
         return `
           <line x1="${padL}" y1="${y}" x2="${padL + plotW}" y2="${y}" stroke="rgba(148,163,184,0.13)" stroke-dasharray="3,3" />
-          <text x="${padL + plotW + 6}" y="${Number(y) + 4}" fill="#94a3b8" font-size="11">${formatNumber(val, val < 20 ? 2 : 0)}</text>
+          <text x="${padL + plotW + 6}" y="${Number(y) + 4}" fill="#94a3b8" font-size="11">${fmtNum(val, val < 20 ? 2 : 0)}</text>
         `;
       })
       .join("");
@@ -869,8 +985,8 @@
         const dSign = diffPct >= 0 ? "+" : "";
         if (hoverInfo) {
           hoverInfo.innerHTML = `
-            <span>Datum: <strong>${c[2]}</strong> (från ${startPt[0]})</span>
-            <span>Kurs: <strong>${formatNumber(c[3])} ${cur}</strong> (<strong class="${diffPct >= 0 ? "upside-pos" : "upside-neg"}">${dSign}${formatNumber(diffPct, 2)} %</strong>)</span>
+            <span>${isSv ? "Datum" : "Dato"}: <strong>${c[2]}</strong> (${isSv ? "från" : "fra"} ${startPt[0]})</span>
+            <span>Kurs: <strong>${fmtNum(c[3])} ${cur}</strong> (<strong class="${diffPct >= 0 ? "upside-pos" : "upside-neg"}">${dSign}${fmtNum(diffPct, 2)} %</strong>)</span>
           `;
         }
       });
@@ -880,13 +996,18 @@
   function enrichWatchlistDropdown() {
     const sel = document.getElementById("wl-select-existing");
     if (!sel || !nordicCatalog.length) return;
+    const currentVal = sel.value;
     const all = getMergedUniverse().sort((a, b) => (a.name || "").localeCompare(b.name || "", isSv ? "sv" : "no"));
     const firstOpt = sel.options[0] ? sel.options[0].outerHTML : `<option value="">--</option>`;
     sel.innerHTML =
       firstOpt +
       all
-        .map((s) => `<option value="${s.ticker}">${s.name} (${s.ticker} · ${s.currency})</option>`)
+        .map((s) => {
+          const wMark = checkIsWatched(s.ticker) ? (isSv ? " (★ Bevakas)" : " (★ Følges)") : "";
+          return `<option value="${s.ticker}">${s.name} (${s.ticker} · ${s.currency})${wMark}</option>`;
+        })
         .join("");
+    sel.value = currentVal;
     if (!sel.dataset.nordicBound) {
       sel.dataset.nordicBound = "1";
       sel.addEventListener("change", () => {
@@ -897,16 +1018,21 @@
       });
     }
   }
+  window.enrichWatchlistDropdown = enrichWatchlistDropdown;
 
   function decorateStockCardsWithChartButtons() {
     document.querySelectorAll(".stock-card").forEach((card) => {
       if (card.querySelector(".btn-chart")) return;
       const watchBtn = card.querySelector(".btn-watch");
       if (!watchBtn) return;
-      const onclickAttr = watchBtn.getAttribute("onclick") || "";
-      const m = onclickAttr.match(/toggleWatchlist\('([^']+)'\)/);
-      if (!m) return;
-      const ticker = m[1];
+
+      let ticker = watchBtn.getAttribute("data-watch-ticker") || "";
+      if (!ticker) {
+        const onclickAttr = watchBtn.getAttribute("onclick") || "";
+        const m = onclickAttr.match(/toggleWatchlist\('([^']+)'\)/);
+        if (m) ticker = m[1];
+      }
+      if (!ticker) return;
       const safeT = ticker.replace(/'/g, "\\'");
 
       const chartBtn = document.createElement("button");
@@ -935,7 +1061,16 @@
       if (resp.ok) {
         const payload = await resp.json();
         nordicCatalog = payload.stocks || [];
+        window.nordicCatalogMap = new Map(
+          nordicCatalog.map((s) => [String(s.ticker || "").toUpperCase(), s])
+        );
+        window.syncNordicCatalogIntoAppData();
         enrichWatchlistDropdown();
+        if (typeof window.refreshAllViews === "function") {
+          window.refreshAllViews(false);
+        } else if (typeof refreshAllViews === "function") {
+          refreshAllViews(false);
+        }
       }
     } catch (e) {
       console.warn("Kunde inte ladda nordic_stocks.json:", e);

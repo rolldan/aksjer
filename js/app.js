@@ -131,34 +131,48 @@
       ensureStockExists(clean, customName);
     }
     saveWatchlist();
+    saveLocalOverrides();
     refreshAllViews(false);
   }
 
   function ensureStockExists(ticker, customName) {
     if (!appData) return;
     const clean = String(ticker || "").trim().toUpperCase();
+    const cat = (window.nordicCatalogMap && window.nordicCatalogMap.get(clean)) || null;
     const existing = appData.stocks.find((s) => s.ticker.toUpperCase() === clean);
     if (existing) {
       if (customName && existing.name === existing.ticker) {
         existing.name = customName;
+      } else if (cat && existing.name === existing.ticker && cat.name) {
+        existing.name = cat.name;
+      }
+      if (cat) {
+        if (!existing.price || existing.price <= 0) existing.price = Number(cat.price || 0);
+        if (!existing.prev_close) existing.prev_close = Number(cat.prev_close || existing.price || 0);
+        if (!existing.day_change_pct) existing.day_change_pct = Number(cat.day_change_pct || 0);
+        if (!existing.seasonality && cat.seasonality) existing.seasonality = cat.seasonality;
+        if ((!existing.sector || existing.sector === "Følg med på") && cat.sector) existing.sector = cat.sector;
       }
       return existing;
     }
     const newStock = {
       ticker: clean,
-      name: customName || clean,
-      exchange: clean.endsWith(".OL") ? "OSE" : clean.endsWith(".ST") ? "SSE" : clean.endsWith(".CO") ? "CSE" : "NORDIC",
-      currency: clean.endsWith(".OL") ? "NOK" : clean.endsWith(".ST") ? "SEK" : clean.endsWith(".CO") ? "DKK" : "EUR",
-      sector: "Følg med på",
+      name: customName || (cat && cat.name) || clean,
+      exchange: (cat && cat.exchange) || (clean.endsWith(".OL") ? "OSE" : clean.endsWith(".ST") ? "SSE" : clean.endsWith(".CO") ? "CSE" : "NORDIC"),
+      currency: (cat && cat.currency) || (clean.endsWith(".OL") ? "NOK" : clean.endsWith(".ST") ? "SEK" : clean.endsWith(".CO") ? "DKK" : "EUR"),
+      sector: (cat && cat.sector) || "Følg med på",
       in_portfolio: false,
       shares: 0,
       gav: 0,
-      price: 0,
+      price: Number((cat && cat.price) || 0),
+      prev_close: Number((cat && cat.prev_close) || (cat && cat.price) || 0),
+      day_change_pct: Number((cat && cat.day_change_pct) || 0),
+      seasonality: (cat && cat.seasonality) || null,
       value_nok: 0,
       weight_pct: 0,
       rule_status: "Følg med på",
       portfolio_action: "FØLG MED PÅ",
-      portfolio_rationale: "Lagt til i «Følg med på»-listen. Kurs og sesongmønster oppdateres ved neste synkronisering.",
+      portfolio_rationale: "Lagt til i «Følg med på»-listen.",
       recommendations: []
     };
     appData.stocks.push(newStock);
@@ -189,6 +203,10 @@
         in_portfolio: Boolean(s.in_portfolio),
         shares: Number(s.shares || 0),
         gav: Number(s.gav || 0),
+        price: Number(s.price || 0),
+        prev_close: Number(s.prev_close || s.price || 0),
+        day_change_pct: Number(s.day_change_pct || 0),
+        seasonality: s.seasonality || null,
         custom_price: s._custom_price ? Number(s.price) : null,
         portfolio_action: s.portfolio_action,
         portfolio_rationale: s.portfolio_rationale
@@ -225,22 +243,26 @@
         mergedStocks.push(srv);
         serverMap.delete(key);
       } else {
+        const cat = (window.nordicCatalogMap && window.nordicCatalogMap.get(key)) || null;
         mergedStocks.push({
           ticker: custom.ticker,
-          name: custom.name || custom.ticker,
-          exchange: custom.exchange || (custom.ticker.endsWith(".OL") ? "OSE" : "NORDIC"),
-          currency: custom.currency || "NOK",
-          sector: custom.sector || "Annet",
+          name: (cat && cat.name) || custom.name || custom.ticker,
+          exchange: custom.exchange || (cat && cat.exchange) || (custom.ticker.endsWith(".OL") ? "OSE" : "NORDIC"),
+          currency: custom.currency || (cat && cat.currency) || "NOK",
+          sector: (custom.sector && custom.sector !== "Følg med på" ? custom.sector : (cat && cat.sector)) || custom.sector || "Annet",
           in_portfolio: Boolean(custom.in_portfolio),
           shares: Number(custom.shares || 0),
           gav: Number(custom.gav || 0),
-          price: Number(custom.custom_price || custom.gav || 0),
-          _custom_price: true,
+          price: Number((cat && cat.price) || custom.price || custom.custom_price || custom.gav || 0),
+          prev_close: Number((cat && cat.prev_close) || custom.prev_close || custom.price || 0),
+          day_change_pct: Number((cat && cat.day_change_pct) || custom.day_change_pct || 0),
+          seasonality: (cat && cat.seasonality) || custom.seasonality || null,
+          _custom_price: Boolean(custom.custom_price),
           value_nok: 0,
           weight_pct: 0,
-          rule_status: "Innenfor (< 15 %)",
-          portfolio_action: custom.in_portfolio ? "HOLD" : "KANDIDAT",
-          portfolio_rationale: custom.portfolio_rationale || "Lagt til manuelt på nettsiden.",
+          rule_status: custom.in_portfolio ? "Innenfor (< 15 %)" : "Følg med på",
+          portfolio_action: custom.in_portfolio ? "HOLD" : "FØLG MED PÅ",
+          portfolio_rationale: custom.portfolio_rationale || "Lagt til på nettsiden.",
           recommendations: []
         });
       }
@@ -565,6 +587,8 @@
   function renderWatchlist() {
     if (!appData) return;
 
+    watchlistSet.forEach((wt) => ensureStockExists(wt));
+
     // Populer nedtrekksmeny med aksjer som ikke allerede følges
     const unwatched = [...appData.stocks]
       .filter((s) => !isWatched(s.ticker))
@@ -572,6 +596,9 @@
     els.wlSelectExisting.innerHTML =
       `<option value="">-- Velg blant ${unwatched.length} aksjer i databasen --</option>` +
       unwatched.map((s) => `<option value="${s.ticker}">${s.name} (${s.ticker})</option>`).join("");
+    if (typeof window.enrichWatchlistDropdown === "function") {
+      window.enrichWatchlistDropdown();
+    }
 
     const q = (els.wlSearch.value || "").trim().toLowerCase();
     const watchedList = appData.stocks
@@ -999,7 +1026,7 @@
 
   function setupWatchlistActions() {
     els.wlAddBtn.addEventListener("click", () => {
-      const selected = els.wlSelectExisting.value;
+      const selected = (els.wlSelectExisting.value || "").trim().toUpperCase();
       let custom = (els.wlCustomTicker.value || "").trim().toUpperCase();
       const customName = (els.wlCustomName.value || "").trim();
 
@@ -1012,6 +1039,7 @@
       watchlistSet.add(targetTicker);
       ensureStockExists(targetTicker, customName);
       saveWatchlist();
+      saveLocalOverrides();
 
       els.wlSelectExisting.value = "";
       els.wlCustomTicker.value = "";
@@ -1217,7 +1245,11 @@
       const rawData = await res.json();
       loadWatchlist(rawData.watchlist || []);
       appData = applyLocalOverrides(rawData);
+      window.appData = appData;
       watchlistSet.forEach((wt) => ensureStockExists(wt));
+      if (typeof window.syncNordicCatalogIntoAppData === "function") {
+        window.syncNordicCatalogIntoAppData();
+      }
 
       if (appData.metadata && appData.metadata.updated_at) {
         els.lastUpdated.innerHTML = `Oppdatert: <strong>${appData.metadata.updated_at.replace("T", " ").slice(0, 16)} CET</strong>`;
@@ -1266,6 +1298,14 @@
     loadServerData();
     setInterval(loadServerData, 5 * 60 * 1000);
   }
+
+  window.formatNumber = formatNumber;
+  window.isWatched = isWatched;
+  window.toggleWatchlist = toggleWatchlist;
+  window.ensureStockExists = ensureStockExists;
+  window.recomputePortfolioMetrics = recalculatePortfolio;
+  window.saveLocalOverrides = saveLocalOverrides;
+  window.refreshAllViews = refreshAllViews;
 
   init();
 })();

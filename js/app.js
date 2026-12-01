@@ -3,6 +3,7 @@
   const WATCHLIST_KEY = "rolldan_aksjer_watchlist_v1";
   const GH_TOKEN_KEY = "rolldan_aksjer_gh_token";
   let appData = null;
+  let baseServerStocks = [];
   let watchlistSet = new Set();
 
   const els = {
@@ -115,6 +116,9 @@
     if (appData) {
       appData.watchlist = arr;
     }
+    if (!window._isApplyingCloudState && typeof window.scheduleCloudPortfolioUpload === "function") {
+      window.scheduleCloudPortfolioUpload();
+    }
   }
 
   function isWatched(ticker) {
@@ -214,6 +218,9 @@
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     updateOverrideBanner();
+    if (!window._isApplyingCloudState && typeof window.scheduleCloudPortfolioUpload === "function") {
+      window.scheduleCloudPortfolioUpload();
+    }
   }
 
   function applyLocalOverrides(serverData) {
@@ -1243,6 +1250,7 @@
     try {
       const res = await fetch(`data/recommendations.json?t=${Date.now()}`);
       const rawData = await res.json();
+      baseServerStocks = JSON.parse(JSON.stringify(rawData.stocks || []));
       loadWatchlist(rawData.watchlist || []);
       appData = applyLocalOverrides(rawData);
       window.appData = appData;
@@ -1266,10 +1274,75 @@
       }
 
       refreshAllViews(false);
+      if (typeof window.onAppDataReadyForCloudSync === "function") {
+        window.onAppDataReadyForCloudSync();
+      }
     } catch (err) {
       els.stocksGrid.innerHTML = `<div class="stock-card">Kunne ikke laste <code>data/recommendations.json</code>: ${err.message}</div>`;
     }
   }
+
+  window.getCloudPortfolioState = function () {
+    if (!appData) return null;
+    return {
+      site: "aksjer",
+      cash: Number((appData.metadata && appData.metadata.cash_nok) || 0),
+      watchlist: Array.from(watchlistSet),
+      positions: (appData.stocks || []).map((s) => ({
+        ticker: s.ticker,
+        name: s.name,
+        exchange: s.exchange,
+        currency: s.currency,
+        sector: s.sector,
+        in_portfolio: Boolean(s.in_portfolio),
+        shares: Number(s.shares || 0),
+        gav: Number(s.gav || 0),
+        price: Number(s.price || 0),
+        prev_close: Number(s.prev_close || s.price || 0),
+        day_change_pct: Number(s.day_change_pct || 0),
+        seasonality: s.seasonality || null,
+        custom_price: s._custom_price ? Number(s.price) : null,
+        portfolio_action: s.portfolio_action,
+        portfolio_rationale: s.portfolio_rationale
+      }))
+    };
+  };
+
+  window.applyCloudPortfolioState = function (cloudRow) {
+    if (!appData || !cloudRow) return;
+    window._isApplyingCloudState = true;
+    try {
+      if (Array.isArray(cloudRow.watchlist)) {
+        watchlistSet = new Set(cloudRow.watchlist.map((t) => String(t).toUpperCase()));
+        localStorage.setItem(WATCHLIST_KEY, JSON.stringify(Array.from(watchlistSet)));
+        appData.watchlist = Array.from(watchlistSet);
+      }
+      const ovPayload = {
+        saved_at: cloudRow.updated_at || new Date().toISOString(),
+        cash_nok: typeof cloudRow.cash === "number" ? cloudRow.cash : Number(cloudRow.cash || 0),
+        stocks: Array.isArray(cloudRow.positions) ? cloudRow.positions : []
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(ovPayload));
+
+      const freshBase = {
+        ...appData,
+        metadata: {
+          ...(appData.metadata || {}),
+          cash_nok: ovPayload.cash_nok
+        },
+        stocks: JSON.parse(JSON.stringify(baseServerStocks.length ? baseServerStocks : appData.stocks))
+      };
+      appData = applyLocalOverrides(freshBase);
+      window.appData = appData;
+      watchlistSet.forEach((wt) => ensureStockExists(wt));
+      if (typeof window.syncNordicCatalogIntoAppData === "function") {
+        window.syncNordicCatalogIntoAppData();
+      }
+      refreshAllViews(false);
+    } finally {
+      window._isApplyingCloudState = false;
+    }
+  };
 
   function init() {
     setupTabs();

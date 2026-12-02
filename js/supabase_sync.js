@@ -151,6 +151,19 @@ begin
   end if;
 end $$;`;
 
+  // localStorage-nøkler for nettleserens egen portefølje (ikke server-JSON-default)
+  const LOCAL_KEYS = isSv
+    ? {
+        portfolio: "aktier_portfolio_overrides_v1",
+        watchlist: "aktier_watchlist_v1",
+        cashField: "cash_sek",
+      }
+    : {
+        portfolio: "rolldan_aksjer_custom_portfolio_v1",
+        watchlist: "rolldan_aksjer_watchlist_v1",
+        cashField: "cash_nok",
+      };
+
   let sbClient = null;
   let currentUser = null;
   let realtimeChannel = null;
@@ -158,6 +171,102 @@ end $$;`;
   let pollInterval = null;
   let lastSyncedIso = localStorage.getItem(LAST_SYNC_TS_KEY) || null;
   let isUploading = false;
+  let reconcilePromise = null;
+
+  /** Stabil redirect-URL for GitHub Pages (alltid med trailing slash). */
+  function getAuthRedirectUrl() {
+    let path = window.location.pathname || "/";
+    if (/\/index\.html$/i.test(path)) {
+      path = path.replace(/\/index\.html$/i, "/");
+    }
+    if (!path.endsWith("/")) {
+      path += "/";
+    }
+    return window.location.origin + path;
+  }
+
+  function cloudSignal(row) {
+    if (!row) {
+      return { exists: false, isEmpty: true, updatedAt: null, score: 0 };
+    }
+    const cash = Number(row.cash || 0);
+    const watchlist = Array.isArray(row.watchlist) ? row.watchlist : [];
+    const positions = Array.isArray(row.positions) ? row.positions : [];
+    const held = positions.filter((p) => p && (Number(p.shares) > 0 || p.in_portfolio));
+    const isEmpty = cash === 0 && watchlist.length === 0 && held.length === 0;
+    return {
+      exists: true,
+      isEmpty,
+      updatedAt: row.updated_at || null,
+      score: (cash !== 0 ? 1 : 0) + watchlist.length + held.length * 10,
+    };
+  }
+
+  /** Leser kun nettleserens lagrede overrides — ikke recommendations.json-default. */
+  function readLocalBrowserSignal() {
+    let portfolio = null;
+    let watchlist = [];
+    let hasPortfolioKey = false;
+    let hasWatchlistKey = false;
+    try {
+      const raw = localStorage.getItem(LOCAL_KEYS.portfolio);
+      if (raw) {
+        hasPortfolioKey = true;
+        portfolio = JSON.parse(raw);
+      }
+    } catch (e) {
+      /* ignore */
+    }
+    try {
+      const raw = localStorage.getItem(LOCAL_KEYS.watchlist);
+      if (raw) {
+        hasWatchlistKey = true;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) watchlist = parsed;
+      }
+    } catch (e) {
+      /* ignore */
+    }
+    const cash = portfolio ? Number(portfolio[LOCAL_KEYS.cashField] || 0) : 0;
+    const stocks = portfolio && Array.isArray(portfolio.stocks) ? portfolio.stocks : [];
+    const held = stocks.filter((s) => s && (Number(s.shares) > 0 || s.in_portfolio));
+    const savedAt = portfolio && portfolio.saved_at ? String(portfolio.saved_at) : null;
+    const hasUserData = hasPortfolioKey || hasWatchlistKey;
+    const isEmpty = !hasUserData || (cash === 0 && watchlist.length === 0 && held.length === 0);
+    return {
+      hasUserData,
+      isEmpty,
+      savedAt,
+      score: (cash !== 0 ? 1 : 0) + watchlist.length + held.length * 10,
+    };
+  }
+
+  function isLocalNewerThanCloud(localSavedAt, cloudUpdatedAt) {
+    if (!localSavedAt) return false;
+    if (!cloudUpdatedAt) return true;
+    const localMs = Date.parse(localSavedAt);
+    const cloudMs = Date.parse(cloudUpdatedAt);
+    if (Number.isNaN(localMs)) return false;
+    if (Number.isNaN(cloudMs)) return true;
+    return localMs > cloudMs;
+  }
+
+  async function waitForAppData(timeoutMs = 10000) {
+    if (window.appData && typeof window.getCloudPortfolioState === "function") return true;
+    const start = Date.now();
+    while (Date.now() - start < timeoutMs) {
+      await new Promise((r) => setTimeout(r, 100));
+      if (window.appData && typeof window.getCloudPortfolioState === "function") return true;
+    }
+    return Boolean(window.appData && typeof window.getCloudPortfolioState === "function");
+  }
+
+  async function afterSuccessfulLogin() {
+    updateSyncHeaderBtn();
+    setupRealtimeAndPolling();
+    await waitForAppData();
+    await reconcileCloudAndLocal({ manual: true, reason: "login" });
+  }
 
   function injectStyles() {
     if (document.getElementById("supabase-sync-styles")) return;
@@ -443,10 +552,10 @@ end $$;`;
       return;
     }
     setFeedback(TXT.statusSyncing, false);
-    const redirectUrl = window.location.origin + window.location.pathname;
+    const redirectUrl = getAuthRedirectUrl();
     const { error } = await sbClient.auth.signInWithOtp({
       email,
-      options: { emailRedirectTo: redirectUrl },
+      options: { emailRedirectTo: redirectUrl, shouldCreateUser: true },
     });
     if (error) {
       setFeedback(error.message, true);
@@ -476,8 +585,8 @@ end $$;`;
       setFeedback(error.message, true);
     } else if (data?.session?.user) {
       currentUser = data.session.user;
-      updateSyncHeaderBtn();
-      await pullFromSupabase(true);
+      // onAuthStateChange kjører også — afterSuccessfulLogin er idempotent via reconcile-lås
+      await afterSuccessfulLogin();
     }
   }
 
@@ -496,7 +605,7 @@ end $$;`;
     }
     setFeedback(TXT.statusSyncing, false);
     if (mode === "signup") {
-      const redirectUrl = window.location.origin + window.location.pathname;
+      const redirectUrl = getAuthRedirectUrl();
       const { data, error } = await sbClient.auth.signUp({
         email,
         password,
@@ -506,8 +615,7 @@ end $$;`;
         setFeedback(error.message, true);
       } else if (data?.session?.user) {
         currentUser = data.session.user;
-        updateSyncHeaderBtn();
-        await pushToSupabase(true);
+        await afterSuccessfulLogin();
       } else {
         setFeedback(TXT.signupSentMsg, false);
       }
@@ -517,15 +625,14 @@ end $$;`;
         setFeedback(error.message, true);
       } else if (data?.session?.user) {
         currentUser = data.session.user;
-        updateSyncHeaderBtn();
-        await pullFromSupabase(true);
+        await afterSuccessfulLogin();
       }
     }
   }
 
   async function handleOAuth(provider) {
     if (!sbClient) return;
-    const redirectUrl = window.location.origin + window.location.pathname;
+    const redirectUrl = getAuthRedirectUrl();
     const { error } = await sbClient.auth.signInWithOAuth({
       provider,
       options: { redirectTo: redirectUrl },
@@ -588,42 +695,118 @@ end $$;`;
     }
   }
 
-  async function pullFromSupabase(manual = false) {
+  async function applyCloudRow(data, manual) {
+    lastSyncedIso = data.updated_at || new Date().toISOString();
+    localStorage.setItem(LAST_SYNC_TS_KEY, lastSyncedIso);
+    window.applyCloudPortfolioState(data);
+    updateSyncHeaderBtn();
+    if (manual) setFeedback(`${TXT.statusPulled} (${formatTimestamp(lastSyncedIso)})`, false);
+  }
+
+  /**
+   * Merge-regler etter login / poll:
+   * - Tom sky + lokal nettleserdata → last OPP lokal
+   * - Sky med data + ingen lokal nettleserdata → hent NED sky
+   * - Begge har data → nyeste tidsstempel vinner (local saved_at vs cloud updated_at)
+   * - Tom sky-rad skal aldri overskrive lokal portefølje/bevakningslista
+   */
+  async function reconcileCloudAndLocal({ manual = false, reason = "poll" } = {}) {
     if (!sbClient || !currentUser) return;
     if (typeof window.applyCloudPortfolioState !== "function") return;
 
-    if (manual) setFeedback(TXT.statusSyncing, false);
-    const { data, error } = await sbClient
-      .from("user_portfolios")
-      .select("*")
-      .eq("user_id", currentUser.id)
-      .eq("site", SITE_ID)
-      .maybeSingle();
-
-    if (error) {
-      if (error.code === "42P01" || error.code === "PGRST205" || String(error.message).includes("user_portfolios")) {
-        setFeedback(TXT.statusTableMissing, true);
-        const detailsEl = document.getElementById("sb-sql-details");
-        if (detailsEl) detailsEl.open = true;
-      } else if (manual) {
-        setFeedback(error.message, true);
+    if (reconcilePromise) {
+      await reconcilePromise;
+      // Etter overlappende login/OTP: kjør én gang til så vi ikke mister synk
+      if (reason === "login" && !reconcilePromise) {
+        return reconcileCloudAndLocal({ manual: true, reason: "login-retry" });
       }
       return;
     }
 
-    if (!data) {
-      // Ingen rad i skyen ennå for denne brukeren + siden -> last opp nåværende lokale portefølje!
-      await pushToSupabase(manual);
-      return;
-    }
+    reconcilePromise = (async () => {
+      if (manual) setFeedback(TXT.statusSyncing, false);
 
-    if (manual || !lastSyncedIso || data.updated_at !== lastSyncedIso) {
-      lastSyncedIso = data.updated_at || new Date().toISOString();
-      localStorage.setItem(LAST_SYNC_TS_KEY, lastSyncedIso);
-      window.applyCloudPortfolioState(data);
-      updateSyncHeaderBtn();
-      if (manual) setFeedback(`${TXT.statusPulled} (${formatTimestamp(lastSyncedIso)})`, false);
+      const ready = await waitForAppData(reason === "login" || manual ? 10000 : 0);
+      if (!ready) {
+        if (reason === "login" || manual) {
+          setFeedback(
+            isSv
+              ? "Appdata laddas fortfarande — öppna synk igen om ett ögonblick."
+              : "Appdata lastes fortsatt — åpne synk igjen om et øyeblikk.",
+            true
+          );
+        }
+        return;
+      }
+
+      const { data, error } = await sbClient
+        .from("user_portfolios")
+        .select("*")
+        .eq("user_id", currentUser.id)
+        .eq("site", SITE_ID)
+        .maybeSingle();
+
+      if (error) {
+        if (error.code === "42P01" || error.code === "PGRST205" || String(error.message).includes("user_portfolios")) {
+          setFeedback(TXT.statusTableMissing, true);
+          const detailsEl = document.getElementById("sb-sql-details");
+          if (detailsEl) detailsEl.open = true;
+        } else if (manual) {
+          setFeedback(error.message, true);
+        }
+        return;
+      }
+
+      const local = readLocalBrowserSignal();
+      const cloud = cloudSignal(data);
+
+      // 1) Ingen sky-rad → last opp lokal (seed)
+      if (!cloud.exists) {
+        await pushToSupabase(manual);
+        return;
+      }
+
+      // 2) Tom sky skal aldri overskrive lokal brukerdata
+      if (cloud.isEmpty && local.hasUserData && !local.isEmpty) {
+        await pushToSupabase(manual);
+        return;
+      }
+
+      // 3) Sky har innhold, lokal nettleser har ingen overrides → alltid hent sky
+      if (!cloud.isEmpty && !local.hasUserData) {
+        await applyCloudRow(data, manual);
+        return;
+      }
+
+      // 4) Begge har data → nyeste vinner
+      if (!cloud.isEmpty && local.hasUserData) {
+        if (isLocalNewerThanCloud(local.savedAt, cloud.updatedAt)) {
+          await pushToSupabase(manual);
+        } else if (manual || reason === "login" || !lastSyncedIso || data.updated_at !== lastSyncedIso) {
+          await applyCloudRow(data, manual);
+        }
+        return;
+      }
+
+      // 5) Begge «tomme»: ved login/manuell, seed sky; ved poll, hopp over
+      if (manual || reason === "login") {
+        await pushToSupabase(manual);
+      } else if (!lastSyncedIso || data.updated_at !== lastSyncedIso) {
+        // Hold lastSynced i sync uten å tømme noe meningsfullt
+        lastSyncedIso = data.updated_at || lastSyncedIso;
+        if (lastSyncedIso) localStorage.setItem(LAST_SYNC_TS_KEY, lastSyncedIso);
+      }
+    })();
+
+    try {
+      await reconcilePromise;
+    } finally {
+      reconcilePromise = null;
     }
+  }
+
+  async function pullFromSupabase(manual = false) {
+    await reconcileCloudAndLocal({ manual, reason: manual ? "manual" : "poll" });
   }
 
   function setupRealtimeAndPolling() {
@@ -646,14 +829,20 @@ end $$;`;
         (payload) => {
           const newRow = payload?.new;
           if (!newRow || newRow.site !== SITE_ID) return;
-          if (newRow.updated_at && newRow.updated_at !== lastSyncedIso) {
-            lastSyncedIso = newRow.updated_at;
-            localStorage.setItem(LAST_SYNC_TS_KEY, lastSyncedIso);
-            if (typeof window.applyCloudPortfolioState === "function") {
-              window.applyCloudPortfolioState(newRow);
-            }
-            updateSyncHeaderBtn();
+          if (!newRow.updated_at || newRow.updated_at === lastSyncedIso) return;
+          const cloud = cloudSignal(newRow);
+          const local = readLocalBrowserSignal();
+          // Ikke la en tom sky-rad fra en annen enhet slette lokal portefølje
+          if (cloud.isEmpty && local.hasUserData && !local.isEmpty) {
+            pushToSupabase(false);
+            return;
           }
+          lastSyncedIso = newRow.updated_at;
+          localStorage.setItem(LAST_SYNC_TS_KEY, lastSyncedIso);
+          if (typeof window.applyCloudPortfolioState === "function") {
+            window.applyCloudPortfolioState(newRow);
+          }
+          updateSyncHeaderBtn();
         }
       )
       .subscribe();
@@ -676,9 +865,25 @@ end $$;`;
 
   window.onAppDataReadyForCloudSync = function () {
     if (currentUser) {
-      pullFromSupabase(false);
+      reconcileCloudAndLocal({ manual: false, reason: "app-ready" });
     }
   };
+
+  function cleanupAuthRedirectParams() {
+    try {
+      const hash = window.location.hash || "";
+      const search = window.location.search || "";
+      const hasAuth =
+        hash.includes("access_token") ||
+        hash.includes("refresh_token") ||
+        search.includes("code=") ||
+        search.includes("type=recovery");
+      if (!hasAuth) return;
+      window.history.replaceState({}, document.title, getAuthRedirectUrl());
+    } catch (e) {
+      /* ignore */
+    }
+  }
 
   async function initSupabaseSync() {
     injectStyles();
@@ -703,27 +908,42 @@ end $$;`;
       currentUser = sessionData.session.user;
       updateSyncHeaderBtn();
       setupRealtimeAndPolling();
+      cleanupAuthRedirectParams();
       if (window.appData) {
-        await pullFromSupabase(false);
+        await reconcileCloudAndLocal({ manual: false, reason: "session-restore" });
       }
     }
 
     sbClient.auth.onAuthStateChange(async (event, session) => {
       const nextUser = session?.user || null;
-      const changedUser = (nextUser?.id || null) !== (currentUser?.id || null);
+      const prevId = currentUser?.id || null;
+      const nextId = nextUser?.id || null;
+      const changedUser = nextId !== prevId;
       currentUser = nextUser;
       updateSyncHeaderBtn();
-      if (currentUser && (changedUser || event === "SIGNED_IN")) {
-        setupRealtimeAndPolling();
-        if (window.appData) {
-          await pullFromSupabase(true);
+
+      if (!currentUser) {
+        if (realtimeChannel) {
+          sbClient.removeChannel(realtimeChannel);
+          realtimeChannel = null;
         }
+        return;
+      }
+
+      // INITIAL_SESSION håndteres via getSession over; TOKEN_REFRESHED trenger ikke full reconcile
+      if (event === "INITIAL_SESSION") return;
+
+      if (changedUser || event === "SIGNED_IN") {
+        cleanupAuthRedirectParams();
+        setupRealtimeAndPolling();
+        await waitForAppData();
+        await reconcileCloudAndLocal({ manual: true, reason: "login" });
       }
     });
 
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible" && currentUser) {
-        pullFromSupabase(false);
+        reconcileCloudAndLocal({ manual: false, reason: "visibility" });
       }
     });
   }

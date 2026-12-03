@@ -402,6 +402,14 @@ tr:last-child td {
   margin: 1.25rem 0 0.7rem;
 }
 
+.section-sub {
+  margin: -0.35rem 0 0.9rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  max-width: 52rem;
+}
+
 .model-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));

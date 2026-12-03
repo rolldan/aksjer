@@ -36,56 +36,98 @@
     "day_change_nok": 2429.99,
     "day_change_pct": 0.68,
     "mobile_visible_value_nok": 331654.36,
-    "cadeler_squeeze_out_nok": 25704.8
+    "cadeler_squeeze_out_nok": 25704.8,
+    "model_portfolios_updated": "2026-12-03",
+    "model_portfolios_week": 49,
+    "model_portfolios_sources": {
+      "dnb_carnegie_week_49": "https://www.dnb.no/markets/analyser/aksjetips",
+      "dnb_carnegie_week_49_pdf": "https://content.dnb.no/docs/11439512/anbefalte-aksjer-uke-49.pdf",
+      "pareto_december_2026": "https://paretosec.no/manedsportefoljen/paretoportefoljen-desember-2026",
+      "abg_best_ideas_dec_2026": "https://www.finansavisen.no/finans/2026/12/01/8399839/abg-sundal-collier-dette-er-de-beste-aksjene-pa-oslo-bors"
+    }
   },
   "model_portfolios": [
     {
       "broker": "Pareto Securities",
-      "name": "Månedsportefølje november 2026",
-      "published": "2026-11-02",
+      "name": "Månedsportefølje desember 2026",
+      "published": "2026-12-01",
+      "source_url": "https://paretosec.no/manedsportefoljen/paretoportefoljen-desember-2026",
       "tickers": [
         "AKRBP.OL",
         "BAKKA.OL",
         "CMBTO.OL",
         "DNB.OL",
         "ENDUR.OL",
+        "KOG.OL",
         "KMAR.OL",
-        "KOG.OL",
-        "LINK.OL",
+        "NHY.OL",
         "ODL.OL",
-        "VEND.OL",
-        "SCATC.OL"
-      ],
-      "changes_in": [
-        "KOG.OL",
+        "SCATC.OL",
         "VEND.OL"
       ],
+      "changes_in": [
+        "NHY.OL"
+      ],
       "changes_out": [
-        "ENVIP.OL",
-        "NOD.OL"
-      ]
+        "LINK.OL"
+      ],
+      "notes": "Ut: LINK Mobility. Inn: Norsk Hydro. Kilde: Pareto Securities 01.12.2026."
     },
     {
       "broker": "DNB Carnegie",
-      "name": "Paul Harpers ukesportefølje (uke 48)",
-      "published": "2026-11-23",
+      "name": "Paul Harpers ukesportefølje (uke 49)",
+      "published": "2026-11-30",
+      "week": 49,
+      "source_url": "https://www.dnb.no/markets/analyser/aksjetips",
+      "source_pdf": "https://content.dnb.no/docs/11439512/anbefalte-aksjer-uke-49.pdf",
       "tickers": [
-        "SALM.OL",
-        "EQNR.OL",
-        "KOG.OL",
-        "NOD.OL",
-        "KIT.OL",
-        "MOWI.OL",
-        "B2I.OL",
         "AKRBP.OL",
-        "ELK.OL"
+        "B2I.OL",
+        "ELK.OL",
+        "KIT.OL",
+        "KOG.OL",
+        "MOWI.OL",
+        "NOD.OL",
+        "SALM.OL",
+        "VAR.OL"
       ],
       "changes_in": [
-        "KIT.OL"
+        "VAR.OL"
       ],
       "changes_out": [
-        "DOFG.OL"
-      ]
+        "EQNR.OL"
+      ],
+      "notes": "Equinor ut, Vår Energi inn. Rapport 30.11.2026 (uke 49)."
+    },
+    {
+      "broker": "ABG Sundal Collier",
+      "name": "Best ideas desember 2026",
+      "published": "2026-12-01",
+      "source_url": "https://www.finansavisen.no/finans/2026/12/01/8399839/abg-sundal-collier-dette-er-de-beste-aksjene-pa-oslo-bors",
+      "tickers": [
+        "DNB.OL",
+        "GJF.OL",
+        "MOWI.OL",
+        "VEND.OL",
+        "BOHUS.OL",
+        "DOFG.OL",
+        "HAUTO.OL",
+        "NOD.OL",
+        "TGS.OL"
+      ],
+      "changes_in": [
+        "DNB.OL",
+        "GJF.OL",
+        "MOWI.OL",
+        "VEND.OL",
+        "BOHUS.OL",
+        "DOFG.OL",
+        "HAUTO.OL",
+        "NOD.OL",
+        "TGS.OL"
+      ],
+      "changes_out": [],
+      "notes": "Large: DNB, Gjensidige, Mowi, Vend. Small/mid: Bohus, DOF Group, Höegh Autoliners, Nordic Semiconductor, TGS. Strategirapport sitert i Finansavisen/TDN 01.12.2026."
     }
   ],
   "sectors": [

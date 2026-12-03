@@ -50,6 +50,8 @@
           "Lokal portfölj var nyare/rikare — uppladdad till molnet. Logga in på andra enheter med samma e-post.",
         statusTableMissing:
           "Tabellen `public.user_portfolios` saknas i Supabase. Kör SQL-skriptet nedan i Supabase SQL Editor!",
+        statusPermissionDenied:
+          "Tabellen finns, men API-rollen saknar GRANT. Kör GRANT-delen i SQL-skriptet (anon + authenticated) i SQL Editor.",
         magicSentMsg:
           "Magic Link har skickats till din e-post! Klicka på länken i mejlet (eller skriv in den 6-siffriga koden nedan).",
         signupSentMsg:
@@ -93,6 +95,8 @@
           "Lokal portefølje var nyere/rikere — lastet opp til skyen. Logg inn på andre enheter med samme e-post.",
         statusTableMissing:
           "Tabellen `public.user_portfolios` finnes ikke i Supabase ennå. Kjør SQL-skriptet nedenfor i Supabase SQL Editor!",
+        statusPermissionDenied:
+          "Tabellen finnes, men API-rollen mangler GRANT. Kjør GRANT-delen i SQL-skriptet (anon + authenticated) i SQL Editor.",
         magicSentMsg:
           "Magic Link er sendt til e-posten din! Klikk på lenken i e-posten (eller lim inn den 6-sifrede koden under).",
         signupSentMsg:
@@ -148,6 +152,12 @@ create policy "Users can update own positions" on public.user_positions for upda
 drop policy if exists "Users can delete own positions" on public.user_positions;
 create policy "Users can delete own positions" on public.user_positions for delete to authenticated using (auth.uid() = user_id);
 
+-- API-roller må ha GRANT (ellers: permission denied, feilaktig vist som «tabell mangler»)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on table public.user_portfolios to anon, authenticated;
+grant select, insert, update, delete on table public.user_positions to anon, authenticated;
+notify pgrst, 'reload schema';
+
 alter table public.user_portfolios replica identity full;
 do $$
 begin
@@ -158,6 +168,45 @@ begin
     alter publication supabase_realtime add table public.user_portfolios;
   end if;
 end $$;`;
+
+  function isMissingTableError(error) {
+    if (!error) return false;
+    const code = String(error.code || "");
+    if (code === "42P01" || code === "PGRST205") return true;
+    const msg = String(error.message || "").toLowerCase();
+    return (
+      msg.includes("user_portfolios") &&
+      (msg.includes("does not exist") || msg.includes("could not find the table"))
+    );
+  }
+
+  function isPermissionDeniedError(error) {
+    if (!error) return false;
+    const code = String(error.code || "");
+    if (code === "42501") return true;
+    const msg = String(error.message || "").toLowerCase();
+    return msg.includes("permission denied") && msg.includes("user_portfolios");
+  }
+
+  function reportPortfolioError(error, { openSql = true } = {}) {
+    if (isMissingTableError(error)) {
+      setFeedback(TXT.statusTableMissing, true);
+      if (openSql) {
+        const detailsEl = document.getElementById("sb-sql-details");
+        if (detailsEl) detailsEl.open = true;
+      }
+      return;
+    }
+    if (isPermissionDeniedError(error)) {
+      setFeedback(TXT.statusPermissionDenied, true);
+      if (openSql) {
+        const detailsEl = document.getElementById("sb-sql-details");
+        if (detailsEl) detailsEl.open = true;
+      }
+      return;
+    }
+    setFeedback(error.message || String(error), true);
+  }
 
   // localStorage-nøkler for nettleserens egen portefølje (ikke server-JSON-default)
   const LOCAL_KEYS = isSv
@@ -713,13 +762,7 @@ end $$;`;
         .upsert(row, { onConflict: "user_id,site" });
 
       if (error) {
-        if (error.code === "42P01" || error.code === "PGRST205" || String(error.message).includes("user_portfolios")) {
-          setFeedback(TXT.statusTableMissing, true);
-          const detailsEl = document.getElementById("sb-sql-details");
-          if (detailsEl) detailsEl.open = true;
-        } else {
-          setFeedback(error.message, true);
-        }
+        reportPortfolioError(error);
         return;
       }
 
@@ -786,12 +829,8 @@ end $$;`;
         .maybeSingle();
 
       if (error) {
-        if (error.code === "42P01" || error.code === "PGRST205" || String(error.message).includes("user_portfolios")) {
-          setFeedback(TXT.statusTableMissing, true);
-          const detailsEl = document.getElementById("sb-sql-details");
-          if (detailsEl) detailsEl.open = true;
-        } else if (notify) {
-          setFeedback(error.message, true);
+        if (isMissingTableError(error) || isPermissionDeniedError(error) || notify) {
+          reportPortfolioError(error);
         }
         return;
       }

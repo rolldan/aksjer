@@ -180,7 +180,13 @@ create trigger trg_sync_user_positions
   after insert or update on public.user_portfolios
   for each row execute function public.sync_user_positions_from_portfolio();
 
--- 5. Aktiver Realtime for user_portfolios (for direkte PC <-> Mobil synk)
+-- 5. API-grants (tabeller laget via SQL får ikke alltid auto-GRANT til anon/authenticated)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on table public.user_portfolios to anon, authenticated;
+grant select, insert, update, delete on table public.user_positions to anon, authenticated;
+notify pgrst, 'reload schema';
+
+-- 6. Aktiver Realtime for user_portfolios (for direkte PC <-> Mobil synk)
 alter table public.user_portfolios replica identity full;
 do $$
 begin

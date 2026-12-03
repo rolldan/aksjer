@@ -982,11 +982,19 @@
 
     els.modelGrid.innerHTML = (appData.model_portfolios || [])
       .map((mp) => {
-        const pills = mp.tickers.map((t) => `<span class="pill">${t}</span>`).join("");
+        const tickers = mp.tickers || mp.picks || [];
+        const pills = tickers.map((t) => `<span class="pill">${t}</span>`).join("");
+        const inn = (mp.changes_in || []).join(", ") || "–";
+        const ut = (mp.changes_out || []).join(", ") || "–";
+        const source = mp.source_url
+          ? ` &bull; <a href="${mp.source_url}" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none;">Kilde</a>`
+          : "";
+        const notes = mp.notes ? `<div class="stock-meta">${mp.notes}</div>` : "";
         return `
           <div class="stock-card">
             <div class="stock-title">${mp.broker} — ${mp.name}</div>
-            <div class="stock-meta">Publisert: ${mp.published} &bull; Inn: ${mp.changes_in.join(", ")} &bull; Ut: ${mp.changes_out.join(", ")}</div>
+            <div class="stock-meta">Publisert: ${mp.published || mp.updated || "–"} &bull; Inn: ${inn} &bull; Ut: ${ut}${source}</div>
+            ${notes}
             <div class="pill-list">${pills}</div>
           </div>
         `;

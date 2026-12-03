@@ -37,6 +37,8 @@
         pullNowBtn: "⬇️ Hämta senaste från molnet nu",
         logoutBtn: "Logga ut",
         closeBtn: "Stäng ✕",
+        recoveryHint:
+          "Har Mac/PC rätt portfölj men telefonen fel? Tryck «Spara lokal portfölj till molnet nu» på Mac först, öppna sedan en privat flik på telefonen och logga in med samma e-post.",
         sqlSummary: "⚙️ Första gången? SQL-schema för Supabase SQL Editor (klicka för att visa/kopiera)",
         copySqlBtn: "📋 Kopiera SQL-skript",
         copiedSqlMsg: "SQL kopierad till urklipp!",
@@ -44,6 +46,8 @@
         statusSyncing: "Synkroniserar med Supabase...",
         statusSaved: "Sparad till Supabase-molnet",
         statusPulled: "Uppdaterad från Supabase-molnet",
+        statusUploadedLocal:
+          "Lokal portfölj var nyare/rikare — uppladdad till molnet. Logga in på andra enheter med samma e-post.",
         statusTableMissing:
           "Tabellen `public.user_portfolios` saknas i Supabase. Kör SQL-skriptet nedan i Supabase SQL Editor!",
         magicSentMsg:
@@ -76,6 +80,8 @@
         pullNowBtn: "⬇️ Hent nyeste fra skyen nå",
         logoutBtn: "Logg ut",
         closeBtn: "Lukk ✕",
+        recoveryHint:
+          "Har Mac/PC riktig portefølje men telefonen feil? Trykk «Lagre lokal portefølje til skyen nå» på Mac først, åpne deretter en privat fane på telefonen og logg inn med samme e-post.",
         sqlSummary: "⚙️ Første gang? SQL-schema for Supabase SQL Editor (klikk for å vise/kopiere)",
         copySqlBtn: "📋 Kopier SQL-skript",
         copiedSqlMsg: "SQL kopiert til utklippstavlen!",
@@ -83,6 +89,8 @@
         statusSyncing: "Synkroniserer med Supabase...",
         statusSaved: "Lagret til Supabase-skyen",
         statusPulled: "Oppdatert fra Supabase-skyen",
+        statusUploadedLocal:
+          "Lokal portefølje var nyere/rikere — lastet opp til skyen. Logg inn på andre enheter med samme e-post.",
         statusTableMissing:
           "Tabellen `public.user_portfolios` finnes ikke i Supabase ennå. Kjør SQL-skriptet nedenfor i Supabase SQL Editor!",
         magicSentMsg:
@@ -249,6 +257,30 @@ end $$;`;
     if (Number.isNaN(localMs)) return false;
     if (Number.isNaN(cloudMs)) return true;
     return localMs > cloudMs;
+  }
+
+  /** Tom lokal override skal aldri «vinne» over en sky med innhold (selv om saved_at er nyere). */
+  function shouldPushLocalOverCloud(local, cloud, reason) {
+    if (!local || local.isEmpty) return false;
+    if (!cloud || !cloud.exists || cloud.isEmpty) return true;
+    if (isLocalNewerThanCloud(local.savedAt, cloud.updatedAt)) return true;
+    // Login-recovery: lokal har klart mer innhold (typisk etter at en tom enhet skrev nyere, men fattigere, sky-rad)
+    if (
+      (reason === "login" || reason === "login-retry" || reason === "session-restore") &&
+      local.score >= cloud.score + 10
+    ) {
+      return true;
+    }
+    return false;
+  }
+
+  function shouldNotifyReconcile(manual, reason) {
+    return (
+      manual ||
+      reason === "login" ||
+      reason === "login-retry" ||
+      reason === "session-restore"
+    );
   }
 
   async function waitForAppData(timeoutMs = 10000) {
@@ -495,6 +527,9 @@ end $$;`;
               <button type="button" class="btn" id="sb-pull-now-btn">${TXT.pullNowBtn}</button>
               <button type="button" class="btn btn-danger" id="sb-logout-btn">${TXT.logoutBtn}</button>
             </div>
+            <p id="sb-recovery-hint" style="margin:0.85rem 0 0;font-size:0.78rem;line-height:1.45;color:#94a3b8;">
+              ${TXT.recoveryHint}
+            </p>
           </div>
         </div>
 
@@ -652,15 +687,17 @@ end $$;`;
     setFeedback(isSv ? "Utloggad." : "Logget ut.", false);
   }
 
-  async function pushToSupabase(manual = false) {
+  async function pushToSupabase(manual = false, opts = {}) {
     if (!sbClient || !currentUser || isUploading) return;
     if (typeof window.getCloudPortfolioState !== "function") return;
     const state = window.getCloudPortfolioState();
     if (!state) return;
+    const notify = Boolean(manual || opts.notify);
+    const successMsg = opts.successMsg || TXT.statusSaved;
 
     isUploading = true;
     try {
-      if (manual) setFeedback(TXT.statusSyncing, false);
+      if (notify) setFeedback(TXT.statusSyncing, false);
       const nowIso = new Date().toISOString();
       const row = {
         user_id: currentUser.id,
@@ -689,7 +726,7 @@ end $$;`;
       lastSyncedIso = nowIso;
       localStorage.setItem(LAST_SYNC_TS_KEY, lastSyncedIso);
       updateSyncHeaderBtn();
-      if (manual) setFeedback(`${TXT.statusSaved} (${formatTimestamp(nowIso)})`, false);
+      if (notify) setFeedback(`${successMsg} (${formatTimestamp(nowIso)})`, false);
     } finally {
       isUploading = false;
     }
@@ -706,9 +743,10 @@ end $$;`;
   /**
    * Merge-regler etter login / poll:
    * - Tom sky + lokal nettleserdata → last OPP lokal
-   * - Sky med data + ingen lokal nettleserdata → hent NED sky
-   * - Begge har data → nyeste tidsstempel vinner (local saved_at vs cloud updated_at)
+   * - Sky med data + tom lokal (inkl. «tom override» med nyere saved_at) → hent NED sky
+   * - Begge har meningsfull data → nyeste tidsstempel vinner; ved login også rikere lokal
    * - Tom sky-rad skal aldri overskrive lokal portefølje/bevakningslista
+   * - Tom lokal skal aldri overskrive sky med innhold (unntatt eksplisitt «Lagre … nå»)
    */
   async function reconcileCloudAndLocal({ manual = false, reason = "poll" } = {}) {
     if (!sbClient || !currentUser) return;
@@ -724,7 +762,8 @@ end $$;`;
     }
 
     reconcilePromise = (async () => {
-      if (manual) setFeedback(TXT.statusSyncing, false);
+      const notify = shouldNotifyReconcile(manual, reason);
+      if (notify) setFeedback(TXT.statusSyncing, false);
 
       const ready = await waitForAppData(reason === "login" || manual ? 10000 : 0);
       if (!ready) {
@@ -751,7 +790,7 @@ end $$;`;
           setFeedback(TXT.statusTableMissing, true);
           const detailsEl = document.getElementById("sb-sql-details");
           if (detailsEl) detailsEl.open = true;
-        } else if (manual) {
+        } else if (notify) {
           setFeedback(error.message, true);
         }
         return;
@@ -759,38 +798,43 @@ end $$;`;
 
       const local = readLocalBrowserSignal();
       const cloud = cloudSignal(data);
+      const pushOpts = {
+        notify,
+        successMsg: TXT.statusUploadedLocal,
+      };
 
       // 1) Ingen sky-rad → last opp lokal (seed)
       if (!cloud.exists) {
-        await pushToSupabase(manual);
+        await pushToSupabase(false, pushOpts);
         return;
       }
 
       // 2) Tom sky skal aldri overskrive lokal brukerdata
       if (cloud.isEmpty && local.hasUserData && !local.isEmpty) {
-        await pushToSupabase(manual);
+        await pushToSupabase(false, pushOpts);
         return;
       }
 
-      // 3) Sky har innhold, lokal nettleser har ingen overrides → alltid hent sky
-      if (!cloud.isEmpty && !local.hasUserData) {
-        await applyCloudRow(data, manual);
+      // 3) Sky har innhold, lokal er tom / mangler overrides → alltid hent sky
+      //    (viktig: tom lokal med «ny» saved_at etter wipe skal IKKE pushe over sky)
+      if (!cloud.isEmpty && (local.isEmpty || !local.hasUserData)) {
+        await applyCloudRow(data, notify);
         return;
       }
 
-      // 4) Begge har data → nyeste vinner
-      if (!cloud.isEmpty && local.hasUserData) {
-        if (isLocalNewerThanCloud(local.savedAt, cloud.updatedAt)) {
-          await pushToSupabase(manual);
+      // 4) Begge har meningsfull data → nyeste / rikere lokal vinner ved behov
+      if (!cloud.isEmpty && !local.isEmpty) {
+        if (shouldPushLocalOverCloud(local, cloud, reason)) {
+          await pushToSupabase(false, pushOpts);
         } else if (manual || reason === "login" || !lastSyncedIso || data.updated_at !== lastSyncedIso) {
-          await applyCloudRow(data, manual);
+          await applyCloudRow(data, notify);
         }
         return;
       }
 
       // 5) Begge «tomme»: ved login/manuell, seed sky; ved poll, hopp over
       if (manual || reason === "login") {
-        await pushToSupabase(manual);
+        await pushToSupabase(false, { notify, successMsg: TXT.statusSaved });
       } else if (!lastSyncedIso || data.updated_at !== lastSyncedIso) {
         // Hold lastSynced i sync uten å tømme noe meningsfullt
         lastSyncedIso = data.updated_at || lastSyncedIso;
@@ -832,9 +876,9 @@ end $$;`;
           if (!newRow.updated_at || newRow.updated_at === lastSyncedIso) return;
           const cloud = cloudSignal(newRow);
           const local = readLocalBrowserSignal();
-          // Ikke la en tom sky-rad fra en annen enhet slette lokal portefølje
-          if (cloud.isEmpty && local.hasUserData && !local.isEmpty) {
-            pushToSupabase(false);
+          // Ikke la en tom/fattigere sky-rad slette nyere lokal portefølje
+          if (shouldPushLocalOverCloud(local, cloud, "realtime")) {
+            pushToSupabase(false, { notify: false });
             return;
           }
           lastSyncedIso = newRow.updated_at;

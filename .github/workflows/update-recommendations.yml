@@ -32,6 +32,12 @@ jobs:
           python-version: "3.12"
 
       - name: Hent siste kurser, porteføljeverdi, børsmeldinger og megleranbefalinger
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_PORTFOLIO_USER_ID: ${{ secrets.SUPABASE_PORTFOLIO_USER_ID }}
+          SUPABASE_PORTFOLIO_SITE: ${{ secrets.SUPABASE_PORTFOLIO_SITE }}
+          SUPABASE_SYNC_REQUIRED: "true"
         run: python3 scripts/fetch_recommendations.py
 
       - name: Commit og push oppdatert recommendations.json

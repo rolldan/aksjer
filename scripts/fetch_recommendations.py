@@ -14,6 +14,7 @@ import json
 import os
 import re
 import statistics
+import sys
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -335,6 +336,170 @@ def ensure_candidates_and_watchlist(data: dict):
             existing_tickers.add(wt_up)
 
 
+def upsert_stock_from_cloud(data: dict, position: dict):
+    stocks = data.setdefault("stocks", [])
+    ticker = (position.get("ticker") or "").strip().upper()
+    if not ticker:
+        return
+
+    existing = None
+    for s in stocks:
+        if (s.get("ticker") or "").upper() == ticker:
+            existing = s
+            break
+
+    if existing is None:
+        existing = {
+            "ticker": ticker,
+            "name": position.get("name") or ticker,
+            "exchange": position.get("exchange") or ("OSE" if ticker.endswith(".OL") else "NORDIC"),
+            "currency": position.get("currency") or ("NOK" if ticker.endswith(".OL") else "SEK"),
+            "sector": position.get("sector") or "Annet",
+            "recommendations": [],
+        }
+        stocks.append(existing)
+
+    existing["name"] = position.get("name") or existing.get("name") or ticker
+    existing["exchange"] = position.get("exchange") or existing.get("exchange") or "OSE"
+    existing["currency"] = position.get("currency") or existing.get("currency") or "NOK"
+    existing["sector"] = position.get("sector") or existing.get("sector") or "Annet"
+    existing["in_portfolio"] = bool(position.get("in_portfolio"))
+    existing["shares"] = float(position.get("shares") or 0.0)
+    existing["gav"] = float(position.get("gav") or 0.0)
+
+    # Bruk skyens pris som fallback inntil Yahoo oppdaterer.
+    cloud_price = float(position.get("price") or 0.0)
+    cloud_prev = float(position.get("prev_close") or cloud_price or 0.0)
+    if cloud_price > 0:
+        existing["price"] = cloud_price
+        existing["prev_close"] = cloud_prev
+    existing["day_change_pct"] = float(position.get("day_change_pct") or existing.get("day_change_pct") or 0.0)
+
+    if position.get("seasonality"):
+        existing["seasonality"] = position.get("seasonality")
+    if position.get("portfolio_action"):
+        existing["portfolio_action"] = position.get("portfolio_action")
+    if position.get("portfolio_rationale"):
+        existing["portfolio_rationale"] = position.get("portfolio_rationale")
+
+
+def sync_portfolio_from_supabase(data: dict, now_oslo: datetime.datetime):
+    """
+    Synker portefølje-tilstand fra Supabase (source of truth) inn i recommendations.json.
+    Krever service role key pga RLS.
+    """
+    supabase_url = (os.getenv("SUPABASE_URL") or "").rstrip("/")
+    service_key = os.getenv("SUPABASE_SERVICE_ROLE_KEY") or ""
+    sync_user = os.getenv("SUPABASE_PORTFOLIO_USER_ID") or ""
+    sync_site = os.getenv("SUPABASE_PORTFOLIO_SITE") or "aksjer"
+
+    meta = data.setdefault("metadata", {})
+    required_env = os.getenv("SUPABASE_SYNC_REQUIRED")
+    if required_env is None:
+        required = os.getenv("GITHUB_ACTIONS", "").lower() == "true"
+    else:
+        required = required_env.strip().lower() in {"1", "true", "yes", "on"}
+
+    if not (supabase_url and service_key and sync_user):
+        msg = "Supabase-sync hoppet over (mangler SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY/SUPABASE_PORTFOLIO_USER_ID)."
+        print(f"[WARN] {msg}")
+        meta["supabase_sync"] = {
+            "status": "skipped_missing_env",
+            "required": required,
+            "site": sync_site,
+            "synced_at": now_oslo.isoformat(timespec="seconds"),
+            "message": msg,
+        }
+        return False, required
+
+    query = (
+        f"{supabase_url}/rest/v1/user_portfolios"
+        f"?select=user_id,site,cash,watchlist,positions,updated_at"
+        f"&user_id=eq.{urllib.parse.quote(sync_user)}"
+        f"&site=eq.{urllib.parse.quote(sync_site)}"
+        f"&limit=1"
+    )
+    req = urllib.request.Request(
+        query,
+        headers={
+            "apikey": service_key,
+            "Authorization": f"Bearer {service_key}",
+            "Accept": "application/json",
+        },
+        method="GET",
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            payload = json.loads(resp.read())
+    except Exception as e:
+        msg = f"Supabase-sync feilet: {e}"
+        print(f"[WARN] {msg}")
+        meta["supabase_sync"] = {
+            "status": "error",
+            "required": required,
+            "site": sync_site,
+            "synced_at": now_oslo.isoformat(timespec="seconds"),
+            "message": msg,
+        }
+        return False, required
+
+    if not isinstance(payload, list) or len(payload) == 0:
+        msg = "Fant ingen Supabase-rad for valgt user/site."
+        print(f"[WARN] {msg}")
+        meta["supabase_sync"] = {
+            "status": "no_row",
+            "required": required,
+            "site": sync_site,
+            "synced_at": now_oslo.isoformat(timespec="seconds"),
+            "message": msg,
+        }
+        return False, required
+
+    row = payload[0]
+    positions = row.get("positions") if isinstance(row.get("positions"), list) else []
+    watchlist = row.get("watchlist") if isinstance(row.get("watchlist"), list) else []
+    cash = float(row.get("cash") or 0.0)
+
+    cloud_tickers = set()
+    for p in positions:
+        t = (p.get("ticker") or "").strip().upper()
+        if not t:
+            continue
+        cloud_tickers.add(t)
+        upsert_stock_from_cloud(data, p)
+
+    # Supabase er source-of-truth: alt som ikke finnes i cloud settes ut av aktiv portefølje.
+    for s in data.get("stocks", []):
+        t = (s.get("ticker") or "").strip().upper()
+        if not t:
+            continue
+        if t not in cloud_tickers:
+            s["in_portfolio"] = False
+            s["shares"] = 0
+            s["value_nok"] = 0.0
+            s["weight_pct"] = 0.0
+            s["day_change_nok"] = 0.0
+
+    data["watchlist"] = [str(w).strip().upper() for w in watchlist if str(w).strip()]
+    meta["cash_nok"] = cash
+    meta["supabase_sync"] = {
+        "status": "ok",
+        "required": required,
+        "site": sync_site,
+        "user_id": sync_user,
+        "row_updated_at": row.get("updated_at"),
+        "synced_at": now_oslo.isoformat(timespec="seconds"),
+        "positions_count": len(positions),
+        "watchlist_count": len(data["watchlist"]),
+    }
+    print(
+        f"[OK] Synket portefølje fra Supabase ({sync_site}): "
+        f"{len(positions)} posisjoner, {len(data['watchlist'])} watchlist, cash {cash:.2f} NOK."
+    )
+    return True, required
+
+
 def fetch_yahoo_quote(symbol: str, timeout: int = 8):
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?interval=1d&range=5d"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -584,7 +749,12 @@ def update_prices_and_portfolio(data: dict, now_oslo: datetime.datetime):
 
     meta = data.setdefault("metadata", {})
     cash_nok = float(meta.get("cash_nok") or 33.15)
-    cost_basis_nok = float(meta.get("cost_basis_nok") or 378828.17)
+    # Når Supabase er source-of-truth må kostpris følge aktive beholdninger.
+    cost_basis_nok = round(
+        sum(float(s.get("cost_nok") or 0.0) for s in stocks if s.get("in_portfolio") and float(s.get("shares") or 0) > 0),
+        2,
+    )
+    meta["cost_basis_nok"] = cost_basis_nok
     day_change_nok = round(total_portfolio_nok - total_prev_nok, 2)
     day_change_pct = round(((total_portfolio_nok / total_prev_nok) - 1.0) * 100.0, 2) if total_prev_nok > 0 else 0.0
 
@@ -880,6 +1050,11 @@ def main():
         data = json.load(f)
 
     now_oslo = datetime.datetime.now(OSLO_TZ)
+    sync_ok, sync_required = sync_portfolio_from_supabase(data, now_oslo)
+    if sync_required and not sync_ok:
+        print("[ERROR] Avbryter: Supabase-sync er påkrevd for å unngå stale overskriving av portefølje.")
+        return 2
+
     ensure_candidates_and_watchlist(data)
     update_prices_and_portfolio(data, now_oslo)
     update_oslo_bors_meldinger(data)
@@ -896,7 +1071,8 @@ def main():
         print(f"[WARN] Kunne ikke oppdatere nordic_stocks/chart_history: {e}")
 
     print(f"[FERDIG] Lagret oppdatert data i {DATA_PATH}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

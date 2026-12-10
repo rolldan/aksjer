@@ -7,11 +7,11 @@ Oversiktlig nettside og automatisert oppdateringsløsning for megleranbefalinger
 ## Funksjoner
 
 1. **Aktuell daglig porteføljeverdi og time-for-time-oppdatering:**
-   - `.github/workflows/update-recommendations.yml` kjører **hver time** (`cron: "5 * * * *"`) hele uken og oppdaterer aksjekurser og valutakurser (`NOK`, `SEK`, `DKK`, `EUR`), total porteføljeverdi i NOK, dagens endring i NOK og %, urealisert gevinst/tap, porteføljevekter og oppside til kursmål.
+   - `.github/workflows/update-recommendations.yml` kjører **omtrent hver time** (`cron: "5 * * * *"` og `"35 * * * *"`) hele uken og oppdaterer aksjekurser og valutakurser (`NOK`, `SEK`, `DKK`, `EUR`), total porteføljeverdi i NOK, dagens endring i NOK og %, urealisert gevinst/tap, porteføljevekter, børsmeldinger og oppside til kursmål. (GitHub kan forsinke planlagte jobber i offentlige repo; dobbelt cron øker treffsikkerheten.)
    - Daglig verdiutvikling logges automatisk i `daily_values` og vises under fanen **Porteføljegrep & Daglig verdi**.
    - **Kilde for aktive holdings:** Supabase (`public.user_portfolios`) er source of truth for beholdning/kontanter/watchlist før beregning av `metadata`/`daily_values`. Hvis Supabase-sync mangler eller feiler, brukes en eksplisitt `SOLGT`-fail-safe (bl.a. `LSG.OL` / Lerøy) så solgte posisjoner ikke skrives tilbake, og sektorvekter rekalkuleres fra aktive holdings.
 2. **Siste børsmeldinger fra Oslo Børs (NewsWeb):**
-   - Egen fane **Børsmeldinger (Oslo Børs)** som henter meldinger direkte fra Oslo Børs NewsWeb API.
+   - Egen fane **Børsmeldinger (Oslo Børs)** som henter meldinger direkte fra Oslo Børs NewsWeb API med **7 dagers datofilter** (samme mønster som NewsWeb-UI; uten dato returnerer API bare et lite utdrag).
    - Filtrer på **Kun mine porteføljeaksjer**, **Mine aksjer + kandidataksjer**, **Kun kandidataksjer** eller **Øvrige selskaper på Oslo Børs**, samt kategorifilter for **Meldepliktig handel (Innsidehandel)**, **Resultat- og kvartalsrapporter**, **Flagging / Kapitalendringer** og **Kontrakter / øvrige børsmeldinger**.
 3. **Manuell oppdatering av aksjelisten direkte på nettsiden:**
    - Under fanen **Rediger aksjeliste / Portefølje** kan du endre antall aksjer, GAV (snittkurs), kurs, sektor og kontantbeløp, legge til nye aksjer, fjerne aksjer eller hurtigimportere linjer (`TICKER ANTALL GAV`).

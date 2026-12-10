@@ -60,6 +60,25 @@ DEFAULT_WATCHLIST = [
     "NOD.OL",
 ]
 
+# Eksplisitt solgte posisjoner (fail-safe når Supabase-secrets mangler, og belte+bukseseler etter sync).
+# Oppdater når bruker bekrefter nye salg uten at sky-synk er tilgjengelig.
+EXPLICITLY_SOLD_TICKERS = {
+    "ENVIP.OL": "Solgt/fjernet ~2026-12-04 (Europe/Oslo).",
+    "QEC.OL": "Solgt/fjernet ~2026-12-04 (Europe/Oslo).",
+    "LSG.OL": "Solgt ~2026-12-10 (Europe/Oslo). Bruker bekreftet at Lerøy (LSG.OL) er solgt; fjernet fra aktiv portefølje.",
+}
+
+SECTOR_BUCKETS = [
+    ("Samlet Industri (inkl. Forsvar og Miljø/Kompositt)", ("industri", "forsvar", "miljø", "kompositt")),
+    ("Teknologi (Halvledere og Medieteknologi)", ("teknologi", "halvleder", "medieteknologi")),
+    ("Telekom", ("telekom",)),
+    ("Sjømat", ("sjømat", "seafood", "fisk")),
+    ("Energi, Offshore og Vindservice", ("energi", "offshore", "vind")),
+    ("Helse og Medtech", ("helse", "medtech")),
+    ("Konsum / Detaljhandel", ("konsum", "detalj")),
+    ("Finans / Bank / Investeringsselskaper", ("finans", "bank", "invest")),
+]
+
 ADDITIONAL_CANDIDATES = [
     {
         "ticker": "MOWI.OL",
@@ -500,6 +519,130 @@ def sync_portfolio_from_supabase(data: dict, now_oslo: datetime.datetime):
     return True, required
 
 
+def apply_explicit_sold_positions(data: dict, now_oslo: datetime.datetime):
+    """
+    Fail-safe: marker eksplisitt solgte tickere utenfor porteføljen.
+    Brukes når Supabase ikke er tilgjengelig, og alltid etter sync som ekstra sikkerhet.
+    """
+    meta = data.setdefault("metadata", {})
+    sold_today = []
+    realized_delta = 0.0
+
+    for s in data.get("stocks", []):
+        ticker = (s.get("ticker") or "").strip().upper()
+        if ticker not in EXPLICITLY_SOLD_TICKERS:
+            continue
+
+        was_active = bool(s.get("in_portfolio")) and float(s.get("shares") or 0) > 0
+        if was_active:
+            # Bokfør sist kjente markeds-PnL som realisert når posisjonen lukkes her.
+            realized_delta += float(s.get("unrealized_nok") or 0.0)
+            sold_today.append(ticker)
+
+        note = EXPLICITLY_SOLD_TICKERS[ticker]
+        s["in_portfolio"] = False
+        s["shares"] = 0
+        s["value_nok"] = 0.0
+        s["weight_pct"] = 0.0
+        s["day_change_nok"] = 0.0
+        s["rule_status"] = "Solgt / fjernet"
+        s["portfolio_action"] = "SOLGT"
+        if was_active or not (s.get("portfolio_rationale") or "").strip():
+            s["portfolio_rationale"] = note
+
+    if realized_delta:
+        meta["realized_pnl_nok"] = round(float(meta.get("realized_pnl_nok") or 0.0) + realized_delta, 2)
+
+    # Fjern aktive rebalanseringssteg for solgte tickere.
+    plan = data.get("rebalancing_plan") or []
+    if plan:
+        data["rebalancing_plan"] = [
+            step
+            for step in plan
+            if (step.get("ticker") or "").strip().upper() not in EXPLICITLY_SOLD_TICKERS
+        ]
+
+    meta["explicit_sold_failsafe"] = {
+        "applied_at": now_oslo.isoformat(timespec="seconds"),
+        "tickers": sorted(EXPLICITLY_SOLD_TICKERS.keys()),
+        "newly_marked_sold": sold_today,
+        "realized_pnl_delta_nok": round(realized_delta, 2),
+    }
+    if sold_today:
+        print(f"[OK] Fail-safe SOLGT markert for: {', '.join(sold_today)}")
+    else:
+        print("[OK] Fail-safe SOLGT-liste sjekket (ingen aktive treff).")
+    return True
+
+
+def _sector_bucket_name(raw_sector: str) -> str:
+    text = (raw_sector or "").strip().lower()
+    if not text:
+        return "Annet"
+    for name, needles in SECTOR_BUCKETS:
+        if any(n in text for n in needles):
+            return name
+    return raw_sector.strip() or "Annet"
+
+
+def recalculate_sectors(data: dict):
+    """Rekalkuler sektorvekter fra aktive holdings (etter sync/sold-fail-safe og kursoppdatering)."""
+    stocks = data.get("stocks", [])
+    active = [s for s in stocks if s.get("in_portfolio") and float(s.get("shares") or 0) > 0]
+    total = sum(float(s.get("value_nok") or 0.0) for s in active)
+
+    totals = {}
+    for s in active:
+        bucket = _sector_bucket_name(s.get("sector") or "")
+        totals[bucket] = totals.get(bucket, 0.0) + float(s.get("value_nok") or 0.0)
+
+    # Behold post_rebalance_pct fra eksisterende sektorrader der navn matcher; ellers = nåværende vekt.
+    prev_post = {
+        (row.get("name") or ""): float(row.get("post_rebalance_pct") or 0.0)
+        for row in (data.get("sectors") or [])
+        if row.get("name")
+    }
+
+    ordered_names = [name for name, _ in SECTOR_BUCKETS]
+    for extra in totals:
+        if extra not in ordered_names:
+            ordered_names.append(extra)
+
+    sectors = []
+    for name in ordered_names:
+        value = round(float(totals.get(name, 0.0)), 2)
+        weight = round((value / total) * 100.0, 2) if total > 0 else 0.0
+        post = prev_post.get(name, weight)
+        if value <= 0 and weight <= 0:
+            status = "Ingen eksponering (0 %)" if name == "Sjømat" else "Undervektet (0 %)"
+        elif weight > 30.0:
+            status = "BRUDD (> 30 %)"
+        else:
+            status = "Innenfor (< 30 %)"
+        # Ta med 0 %-sektorer som UI allerede forventer (Sjømat/Finans), hopp over øvrige tomme.
+        if value <= 0 and name not in prev_post and name not in ("Sjømat", "Finans / Bank / Investeringsselskaper"):
+            continue
+        sectors.append(
+            {
+                "name": name,
+                "value_nok": value,
+                "weight_pct": weight,
+                "post_rebalance_pct": round(post, 2),
+                "status": status,
+            }
+        )
+
+    # Sorter aktive sektorer etter vekt, behold 0 %-rader nederst i fast rekkefølge.
+    active_rows = [r for r in sectors if r["value_nok"] > 0]
+    zero_rows = [r for r in sectors if r["value_nok"] <= 0]
+    active_rows.sort(key=lambda r: r["weight_pct"], reverse=True)
+    data["sectors"] = active_rows + zero_rows
+    sjomat = next((r for r in data["sectors"] if r["name"] == "Sjømat"), None)
+    if sjomat:
+        print(f"[OK] Sektor Sjømat: {sjomat['weight_pct']:.2f} % ({sjomat['value_nok']:.2f} NOK)")
+    return data["sectors"]
+
+
 def fetch_yahoo_quote(symbol: str, timeout: int = 8):
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?interval=1d&range=5d"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -795,6 +938,8 @@ def update_prices_and_portfolio(data: dict, now_oslo: datetime.datetime):
     by_date[today_str] = today_entry
     data["daily_values"] = sorted(by_date.values(), key=lambda x: x["date"], reverse=True)[:60]
 
+    recalculate_sectors(data)
+
     print(
         f"[OK] Oppdaterte kurser for {updated_count} aksjer og sesongmønster for {seasonality_count} aksjer. "
         f"Mobilverdi: {mobile_portfolio_nok:,.2f} NOK | Inkl. Cadeler: {total_portfolio_nok:,.2f} NOK"
@@ -1051,9 +1196,14 @@ def main():
 
     now_oslo = datetime.datetime.now(OSLO_TZ)
     sync_ok, sync_required = sync_portfolio_from_supabase(data, now_oslo)
+    # Alltid anvend eksplisitt SOLGT-liste (LSG.OL m.fl.) — beskytter Pages når secrets mangler.
+    apply_explicit_sold_positions(data, now_oslo)
     if sync_required and not sync_ok:
-        print("[ERROR] Avbryter: Supabase-sync er påkrevd for å unngå stale overskriving av portefølje.")
-        return 2
+        print(
+            "[WARN] Supabase-sync mangler/feilet; fortsetter med eksplisitt SOLGT-fail-safe "
+            "for å unngå at solgte posisjoner (f.eks. LSG.OL) blir skrevet tilbake. "
+            "Sett GitHub Secrets for full live-sync."
+        )
 
     ensure_candidates_and_watchlist(data)
     update_prices_and_portfolio(data, now_oslo)

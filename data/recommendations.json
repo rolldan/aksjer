@@ -1,14 +1,14 @@
 {
   "metadata": {
-    "updated_at": "2026-12-10T07:46:59+01:00",
+    "updated_at": "2026-12-10T10:23:33+01:00",
     "timezone": "Europe/Oslo (CET)",
-    "portfolio_value_nok": 351242.47,
+    "portfolio_value_nok": 322284.63,
     "cash_nok": 33.15,
-    "total_value_nok": 351275.62,
-    "cost_basis_nok": 354892.17,
-    "unrealized_pnl_nok": -3649.7,
-    "unrealized_pnl_pct": -1.03,
-    "realized_pnl_nok": 132909.32,
+    "total_value_nok": 322317.78,
+    "cost_basis_nok": 313626.28,
+    "unrealized_pnl_nok": 8658.35,
+    "unrealized_pnl_pct": 2.76,
+    "realized_pnl_nok": 131468.44,
     "rules": {
       "max_single_stock_pct": 15.0,
       "max_sector_pct": 30.0,
@@ -26,16 +26,16 @@
       "Nordea",
       "Danske Bank"
     ],
-    "last_rss_check": "2026-12-10T07:46:59+01:00",
+    "last_rss_check": "2026-12-10T10:23:33+01:00",
     "fx_rates": {
       "NOK": 1.0,
-      "SEK": 0.9518,
-      "DKK": 1.4313,
-      "EUR": 10.71
+      "SEK": 0.9473,
+      "DKK": 1.4279,
+      "EUR": 10.68
     },
-    "day_change_nok": 725.16,
-    "day_change_pct": 0.21,
-    "mobile_visible_value_nok": 325537.67,
+    "day_change_nok": 1477.77,
+    "day_change_pct": 0.46,
+    "mobile_visible_value_nok": 296579.83,
     "cadeler_squeeze_out_nok": 25704.8,
     "model_portfolios_updated": "2026-12-03",
     "model_portfolios_week": 49,
@@ -44,6 +44,25 @@
       "dnb_carnegie_week_49_pdf": "https://content.dnb.no/docs/11439512/anbefalte-aksjer-uke-49.pdf",
       "pareto_december_2026": "https://paretosec.no/manedsportefoljen/paretoportefoljen-desember-2026",
       "abg_best_ideas_dec_2026": "https://www.finansavisen.no/finans/2026/12/01/8399839/abg-sundal-collier-dette-er-de-beste-aksjene-pa-oslo-bors"
+    },
+    "supabase_sync": {
+      "status": "skipped_missing_env",
+      "required": false,
+      "site": "aksjer",
+      "synced_at": "2026-12-10T10:23:33+01:00",
+      "message": "Supabase-sync hoppet over (mangler SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY/SUPABASE_PORTFOLIO_USER_ID)."
+    },
+    "explicit_sold_failsafe": {
+      "applied_at": "2026-12-10T10:23:33+01:00",
+      "tickers": [
+        "ENVIP.OL",
+        "LSG.OL",
+        "QEC.OL"
+      ],
+      "newly_marked_sold": [
+        "LSG.OL"
+      ],
+      "realized_pnl_delta_nok": -1440.88
     }
   },
   "model_portfolios": [
@@ -133,50 +152,50 @@
   "sectors": [
     {
       "name": "Samlet Industri (inkl. Forsvar og Miljø/Kompositt)",
-      "value_nok": 113105.55,
-      "weight_pct": 32.39,
+      "value_nok": 115355.89,
+      "weight_pct": 35.79,
       "post_rebalance_pct": 22.72,
       "status": "BRUDD (> 30 %)"
     },
     {
       "name": "Teknologi (Halvledere og Medieteknologi)",
-      "value_nok": 59183.8,
-      "weight_pct": 16.95,
+      "value_nok": 59415.0,
+      "weight_pct": 18.44,
       "post_rebalance_pct": 16.47,
       "status": "Innenfor (< 30 %)"
     },
     {
       "name": "Telekom",
-      "value_nok": 48800.5,
-      "weight_pct": 13.98,
+      "value_nok": 48362.5,
+      "weight_pct": 15.01,
       "post_rebalance_pct": 13.58,
       "status": "Innenfor (< 30 %)"
     },
     {
-      "name": "Sjømat",
-      "value_nok": 47920.64,
-      "weight_pct": 13.72,
-      "post_rebalance_pct": 13.34,
-      "status": "Innenfor (< 30 %)"
-    },
-    {
       "name": "Energi, Offshore og Vindservice",
-      "value_nok": 35995.8,
-      "weight_pct": 10.31,
+      "value_nok": 36139.3,
+      "weight_pct": 11.21,
       "post_rebalance_pct": 10.02,
       "status": "Innenfor (< 30 %)"
     },
     {
       "name": "Helse og Medtech",
-      "value_nok": 31244.77,
-      "weight_pct": 8.95,
+      "value_nok": 31249.13,
+      "weight_pct": 9.7,
       "post_rebalance_pct": 14.19,
       "status": "Innenfor (< 30 %)"
     },
     {
+      "name": "Sjømat",
+      "value_nok": 18292.2,
+      "weight_pct": 5.68,
+      "post_rebalance_pct": 5.68,
+      "status": "Innenfor (< 30 %)"
+    },
+    {
       "name": "Konsum / Detaljhandel",
-      "value_nok": 12942.25,
-      "weight_pct": 3.71,
+      "value_nok": 13470.61,
+      "weight_pct": 4.18,
       "post_rebalance_pct": 5.6,
       "status": "Innenfor (< 30 %)"
     },
@@ -201,7 +220,7 @@
       "amount_nok": 31477,
       "weight_before_pct": 23.93,
       "weight_after_pct": 14.49,
-      "rationale": "Tar gevinst og eliminerer brudd på 15 %- og 30 %-reglene; beholder 134 aksjer mot kursmål 400–554 NOK. (ENVIP/QEC/PLCS er allerede solgt/fjernet ~2026-12-04.)"
+      "rationale": "Tar gevinst og eliminerer brudd på 15 %- og 30 %-reglene; beholder 134 aksjer mot kursmål 400–554 NOK. (ENVIP/QEC/PLCS er allerede solgt/fjernet ~2026-12-04.). (LSG.OL/Lerøy markert SOLGT ~2026-12-10; ENVIP/QEC/PLCS allerede fjernet.)"
     },
     {
       "step": 2,
@@ -256,10 +275,10 @@
       "in_portfolio": true,
       "shares": 215,
       "gav": 294.33,
-      "price": 395.4,
-      "value_nok": 85011.0,
-      "weight_pct": 24.2,
-      "rule_status": "BRUDD (> 15 %: 24.20 %)",
+      "price": 398.9,
+      "value_nok": 85763.5,
+      "weight_pct": 26.61,
+      "rule_status": "BRUDD (> 15 %: 26.61 %)",
       "portfolio_action": "REDUSER (Trim til ~13 %)",
       "portfolio_rationale": "Sterk kjøpskonsensus etter Q3 (+50 % inntektsvekst), men 20,87 % vekt bryter 15 %-regelen og driver Industri til 32,46 %. Selg 81 aksjer, behold 134.",
       "recommendations": [
@@ -267,7 +286,7 @@
           "broker": "Pareto Securities",
           "rating": "KJØP",
           "target": 554.0,
-          "upside_pct": 40.1,
+          "upside_pct": 38.9,
           "date": "2026-10-30",
           "source": "Finansavisen / TDN Direkt & Pareto Research (i november-porteføljen)"
         },
@@ -275,7 +294,7 @@
           "broker": "Danske Bank",
           "rating": "KJØP",
           "target": 500.0,
-          "upside_pct": 26.5,
+          "upside_pct": 25.3,
           "date": "2026-09-24",
           "source": "Bloomberg / MarketScreener (oppjustert fra 490 NOK)"
         },
@@ -283,7 +302,7 @@
           "broker": "SB1 Markets",
           "rating": "KJØP",
           "target": 425.0,
-          "upside_pct": 7.5,
+          "upside_pct": 6.5,
           "date": "2026-10-30",
           "source": "Finansavisen / TDN Direkt (oppjustert etter Q3)"
         },
@@ -291,7 +310,7 @@
           "broker": "Nordea",
           "rating": "KJØP",
           "target": 425.0,
-          "upside_pct": 7.5,
+          "upside_pct": 6.5,
           "date": "2026-10-30",
           "source": "Finwire / MarketScreener (oppjustert fra 400 NOK)"
         },
@@ -299,7 +318,7 @@
           "broker": "DNB Carnegie",
           "rating": "KJØP",
           "target": 420.0,
-          "upside_pct": 6.2,
+          "upside_pct": 5.3,
           "date": "2026-10-30",
           "source": "Finwire / DNB Nyheter (i ukesporteføljen uke 48)"
         },
@@ -307,7 +326,7 @@
           "broker": "SEB",
           "rating": "KJØP",
           "target": 420.0,
-          "upside_pct": 6.2,
+          "upside_pct": 5.3,
           "date": "2026-10-30",
           "source": "Finwire / MarketScreener (oppjustert fra 380 NOK)"
         },
@@ -315,18 +334,18 @@
           "broker": "Arctic Securities",
           "rating": "KJØP",
           "target": 400.0,
-          "upside_pct": 1.2,
+          "upside_pct": 0.3,
           "date": "2026-10-30",
           "source": "Finansavisen / TDN Direkt (gjentar Kjøp etter Q3)"
         }
       ],
-      "prev_close": 391.2,
-      "day_change_pct": 1.07,
-      "price_updated_at": "2026-12-10 07:46 CET",
-      "day_change_nok": 903.0,
+      "prev_close": 395.4,
+      "day_change_pct": 0.89,
+      "price_updated_at": "2026-12-10 10:23 CET",
+      "day_change_nok": 752.5,
       "cost_nok": 63280.95,
-      "unrealized_nok": 21730.05,
-      "unrealized_pct": 34.34,
+      "unrealized_nok": 22482.55,
+      "unrealized_pct": 35.53,
       "seasonality": {
         "years_analyzed": 10,
         "best_months": [
@@ -357,7 +376,7 @@
             "count": 10
           }
         ],
-        "best_3m_window": "Des–Feb (+19.2 %)",
+        "best_3m_window": "Des–Feb (+19.3 %)",
         "weakest_3m_window": "Jun–Aug (+0.7 %)",
         "months": [
           {
@@ -451,13 +470,13 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 4.19,
-            "median_pct": 3.16,
+            "avg_pct": 4.29,
+            "median_pct": 3.62,
             "win_rate_pct": 60,
             "count": 10
           }
         ],
-        "summary_no": "Basert på 10 år med kursdata har Jan (+11.3 %, positiv i 100 % av årene) og Sep (+5.0 %) vært de historisk sterkeste månedene, mens Jul (-1.1 %) og Apr (-1.0 %) har vært svakest. Beste 3-månedersperiode historisk er Des–Feb (+19.2 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
+        "summary_no": "Basert på 10 år med kursdata har Jan (+11.3 %, positiv i 100 % av årene) og Sep (+5.0 %) vært de historisk sterkeste månedene, mens Jul (-1.1 %) og Apr (-1.0 %) har vært svakest. Beste 3-månedersperiode historisk er Des–Feb (+19.3 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       }
     },
     {
@@ -469,10 +488,10 @@
       "in_portfolio": true,
       "shares": 282,
       "gav": 172.54,
-      "price": 181.0,
-      "value_nok": 51042.0,
-      "weight_pct": 14.53,
-      "rule_status": "Nær taket (12–15 %)",
+      "price": 180.5,
+      "value_nok": 50901.0,
+      "weight_pct": 15.79,
+      "rule_status": "BRUDD (> 15 %: 15.79 %)",
       "portfolio_action": "HOLD",
       "portfolio_rationale": "Bred kjøpskonsensus (210–250 NOK), men med 14,16 % vekt er posisjonen fullt vektet opp mot 15 %-grensen.",
       "recommendations": [
@@ -480,7 +499,7 @@
           "broker": "DNB Carnegie",
           "rating": "KJØP",
           "target": 250.0,
-          "upside_pct": 38.1,
+          "upside_pct": 38.5,
           "date": "2026-10-22",
           "source": "DNB Nyheter / Paul Harpers ukesportefølje (uke 48)"
         },
@@ -488,7 +507,7 @@
           "broker": "ABG Sundal Collier",
           "rating": "KJØP",
           "target": 250.0,
-          "upside_pct": 38.1,
+          "upside_pct": 38.5,
           "date": "2026-10-07",
           "source": "Finansavisen / TDN Direkt (55 % BLE design-win andel)"
         },
@@ -496,7 +515,7 @@
           "broker": "SB1 Markets",
           "rating": "KJØP",
           "target": 225.0,
-          "upside_pct": 24.3,
+          "upside_pct": 24.7,
           "date": "2026-10-22",
           "source": "Finansavisen (Petter Kongslie etter Q3)"
         },
@@ -504,7 +523,7 @@
           "broker": "Arctic Securities",
           "rating": "KJØP",
           "target": 220.0,
-          "upside_pct": 21.5,
+          "upside_pct": 21.9,
           "date": "2026-04-29",
           "source": "Finansavisen / TDN Direkt"
         },
@@ -512,7 +531,7 @@
           "broker": "Pareto Securities",
           "rating": "KJØP",
           "target": 215.0,
-          "upside_pct": 18.8,
+          "upside_pct": 19.1,
           "date": "2026-10-22",
           "source": "Pareto Research History (tatt ut av månedsporteføljen 02.11)"
         },
@@ -520,18 +539,18 @@
           "broker": "SEB",
           "rating": "KJØP",
           "target": 210.0,
-          "upside_pct": 16.0,
+          "upside_pct": 16.3,
           "date": "2026-10-23",
           "source": "Finansavisen / TDN Direkt (oppgradert fra Hold til Kjøp)"
         }
       ],
-      "prev_close": 182.5,
-      "day_change_pct": -0.82,
-      "price_updated_at": "2026-12-10 07:46 CET",
-      "day_change_nok": -423.0,
+      "prev_close": 181.0,
+      "day_change_pct": -0.28,
+      "price_updated_at": "2026-12-10 10:23 CET",
+      "day_change_nok": -141.0,
       "cost_nok": 48656.28,
-      "unrealized_nok": 2385.72,
-      "unrealized_pct": 4.9,
+      "unrealized_nok": 2244.72,
+      "unrealized_pct": 4.61,
       "seasonality": {
         "years_analyzed": 10,
         "best_months": [
@@ -656,8 +675,8 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": -0.96,
-            "median_pct": -1.53,
+            "avg_pct": -0.99,
+            "median_pct": -1.66,
             "win_rate_pct": 40,
             "count": 10
           }
@@ -674,10 +693,10 @@
       "in_portfolio": true,
       "shares": 365,
       "gav": 137.73,
-      "price": 131.2,
-      "value_nok": 47888.0,
-      "weight_pct": 13.63,
-      "rule_status": "Nær taket (12–15 %)",
+      "price": 132.5,
+      "value_nok": 48362.5,
+      "weight_pct": 15.01,
+      "rule_status": "BRUDD (> 15 %: 15.01 %)",
       "portfolio_action": "HOLD",
       "portfolio_rationale": "Defensiv utbyttebærebjelke (~7,5 % yield) med 1,2x gjeldsgrad. Med 14,11 % vekt er posten fullt vektet.",
       "recommendations": [
@@ -685,7 +704,7 @@
           "broker": "DNB Carnegie",
           "rating": "KJØP",
           "target": 166.0,
-          "upside_pct": 26.5,
+          "upside_pct": 25.3,
           "date": "2026-10-29",
           "source": "Finansavisen / TDN Direkt (hevet fra 164 NOK etter Q3)"
         },
@@ -693,7 +712,7 @@
           "broker": "SEB",
           "rating": "KJØP",
           "target": 165.0,
-          "upside_pct": 25.8,
+          "upside_pct": 24.5,
           "date": "2026-10-06",
           "source": "Finansavisen / TDN Direkt"
         },
@@ -701,7 +720,7 @@
           "broker": "Pareto Securities",
           "rating": "KJØP",
           "target": 150.0,
-          "upside_pct": 14.3,
+          "upside_pct": 13.2,
           "date": "2026-10-29",
           "source": "Finansavisen / TDN Direkt & Pareto Research"
         },
@@ -709,7 +728,7 @@
           "broker": "Nordea",
           "rating": "KJØP",
           "target": 148.0,
-          "upside_pct": 12.8,
+          "upside_pct": 11.7,
           "date": "2026-10-19",
           "source": "Finwire / Placera"
         },
@@ -717,24 +736,24 @@
           "broker": "ABG Sundal Collier",
           "rating": "HOLD",
           "target": 135.0,
-          "upside_pct": 2.9,
+          "upside_pct": 1.9,
           "date": "2026-10-29",
           "source": "Finansavisen / TDN Direkt (lavere Lyse-roaming 2027–28)"
         }
       ],
-      "prev_close": 134.7,
-      "day_change_pct": -2.6,
-      "price_updated_at": "2026-12-10 07:46 CET",
-      "day_change_nok": -1277.5,
+      "prev_close": 131.2,
+      "day_change_pct": 0.99,
+      "price_updated_at": "2026-12-10 10:23 CET",
+      "day_change_nok": 474.5,
       "cost_nok": 50271.45,
-      "unrealized_nok": -2383.45,
-      "unrealized_pct": -4.74,
+      "unrealized_nok": -1908.95,
+      "unrealized_pct": -3.8,
       "seasonality": {
         "years_analyzed": 10,
         "best_months": [
           {
             "name": "Des",
-            "avg_pct": 3.86,
+            "avg_pct": 3.96,
             "win_rate_pct": 70,
             "count": 10
           },
@@ -759,7 +778,7 @@
             "count": 10
           }
         ],
-        "best_3m_window": "Des–Feb (+7.2 %)",
+        "best_3m_window": "Des–Feb (+7.3 %)",
         "weakest_3m_window": "Sep–Nov (-4.2 %)",
         "months": [
           {
@@ -853,13 +872,13 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 3.86,
+            "avg_pct": 3.96,
             "median_pct": 4.21,
             "win_rate_pct": 70,
             "count": 10
           }
         ],
-        "summary_no": "Basert på 10 år med kursdata har Des (+3.9 %, positiv i 70 % av årene) og Feb (+2.2 %) vært de historisk sterkeste månedene, mens Sep (-3.8 %) og Apr (-3.1 %) har vært svakest. Beste 3-månedersperiode historisk er Des–Feb (+7.2 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
+        "summary_no": "Basert på 10 år med kursdata har Des (+4.0 %, positiv i 70 % av årene) og Feb (+2.2 %) vært de historisk sterkeste månedene, mens Sep (-3.8 %) og Apr (-3.1 %) har vært svakest. Beste 3-månedersperiode historisk er Des–Feb (+7.3 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       }
     },
     {
@@ -868,21 +887,21 @@
       "exchange": "OSE",
       "currency": "NOK",
       "sector": "Sjømat",
-      "in_portfolio": true,
-      "shares": 664,
+      "in_portfolio": false,
+      "shares": 0,
       "gav": 47.71,
-      "price": 45.54,
-      "value_nok": 30238.56,
-      "weight_pct": 8.61,
-      "rule_status": "Innenfor (< 15 %)",
-      "portfolio_action": "HOLD",
-      "portfolio_rationale": "90 % EBITDA-vekst i Q3 2026 og bedre biologi. Samlet sjømat er 13,83 %, så 8,49 % vekt holdes uendret.",
+      "price": 45.68,
+      "value_nok": 0.0,
+      "weight_pct": 0.0,
+      "rule_status": "Solgt / fjernet",
+      "portfolio_action": "SOLGT",
+      "portfolio_rationale": "Solgt ~2026-12-10 (Europe/Oslo). Bruker bekreftet at Lerøy (LSG.OL) er solgt; fjernet fra aktiv portefølje.",
       "recommendations": [
         {
           "broker": "ABG Sundal Collier",
           "rating": "KJØP",
           "target": 56.0,
-          "upside_pct": 23.0,
+          "upside_pct": 22.6,
           "date": "2026-10-30",
           "source": "Finansavisen / TDN Direkt (sektorrapport sjømat)"
         },
@@ -890,7 +909,7 @@
           "broker": "DNB Carnegie",
           "rating": "KJØP",
           "target": 55.0,
-          "upside_pct": 20.8,
+          "upside_pct": 20.4,
           "date": "2026-11-09",
           "source": "DNB Nyheter (EPS 5–19 % over konsensus 2027–28)"
         },
@@ -898,7 +917,7 @@
           "broker": "Fearnley Securities",
           "rating": "KJØP",
           "target": 52.0,
-          "upside_pct": 14.2,
+          "upside_pct": 13.8,
           "date": "2026-11-11",
           "source": "Finansavisen / TDN Direkt (hevet fra 49 NOK etter Q3)"
         },
@@ -906,7 +925,7 @@
           "broker": "Pareto Securities",
           "rating": "HOLD",
           "target": 46.0,
-          "upside_pct": 1.0,
+          "upside_pct": 0.7,
           "date": "2026-11-11",
           "source": "Finansavisen & Pareto Research (nedgradert fra Kjøp)"
         },
@@ -914,15 +933,15 @@
           "broker": "SEB",
           "rating": "HOLD",
           "target": 45.0,
-          "upside_pct": -1.2,
+          "upside_pct": -1.5,
           "date": "2026-11-18",
           "source": "Finansavisen (foretrekker SalMar og Mowi)"
         }
       ],
-      "prev_close": 44.94,
-      "day_change_pct": 1.34,
-      "price_updated_at": "2026-12-10 07:46 CET",
-      "day_change_nok": 398.4,
+      "prev_close": 45.54,
+      "day_change_pct": 0.31,
+      "price_updated_at": "2026-12-10 10:23 CET",
+      "day_change_nok": 0.0,
       "cost_nok": 31679.44,
       "unrealized_nok": -1440.88,
       "unrealized_pct": -4.55,
@@ -1050,7 +1069,7 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 1.57,
+            "avg_pct": 1.6,
             "median_pct": 1.53,
             "win_rate_pct": 70,
             "count": 10
@@ -1071,7 +1090,7 @@
       "price": 58.42,
       "squeeze_out_price": 58.42,
       "value_nok": 25704.8,
-      "weight_pct": 7.32,
+      "weight_pct": 7.98,
       "rule_status": "Innenfor (< 15 %)",
       "portfolio_action": "UTBETALES KONTANT (58,42 NOK)",
       "portfolio_rationale": "Cadeler A/S tvangsinnløses av Cadeler plc mot 58,42 NOK/aksje i kontanter (= 25 704,80 NOK via DNB Carnegie etter fristen 07.12.2026, jf. børsmelding #685971). Handelen i gamle Cadeler A/S-aksjer er suspendert siden 05.11, og derfor viser DNB-mobilappen ~314 000 NOK uten denne posten.",
@@ -1150,9 +1169,9 @@
       "in_portfolio": true,
       "shares": 50,
       "gav": 281.88,
-      "price": 285.15,
-      "value_nok": 20406.76,
-      "weight_pct": 5.81,
+      "price": 289.3,
+      "value_nok": 20654.57,
+      "weight_pct": 6.41,
       "rule_status": "Innenfor (< 15 %)",
       "portfolio_action": "KJØP (ØK til ~11 %)",
       "portfolio_rationale": "Handles til P/E ~10,5x med >40 % EBIT-margin og sterk støtte fra 5 av 6 meglerhus. Øk med ~18 500 NOK (+48 aksjer).",
@@ -1161,7 +1180,7 @@
           "broker": "SEB",
           "rating": "KJØP",
           "target": 440.0,
-          "upside_pct": 54.3,
+          "upside_pct": 52.1,
           "date": "2026-11-20",
           "source": "Smart Investering / MarketScreener"
         },
@@ -1169,7 +1188,7 @@
           "broker": "DNB Carnegie",
           "rating": "KJØP",
           "target": 400.0,
-          "upside_pct": 40.3,
+          "upside_pct": 38.3,
           "date": "2026-09-25",
           "source": "Euroinvestor / TargetWatch (gjentar Kjøp etter CMD)"
         },
@@ -1177,7 +1196,7 @@
           "broker": "Nordea",
           "rating": "KJØP",
           "target": 390.0,
-          "upside_pct": 36.8,
+          "upside_pct": 34.8,
           "date": "2026-11-05",
           "source": "TargetWatch (hevet fra 380 DKK etter Q3)"
         },
@@ -1185,7 +1204,7 @@
           "broker": "SB1 Markets",
           "rating": "KJØP",
           "target": 345.0,
-          "upside_pct": 21.0,
+          "upside_pct": 19.3,
           "date": "2026-11-06",
           "source": "TargetWatch (hevet fra 335 DKK etter Q3)"
         },
@@ -1193,7 +1212,7 @@
           "broker": "Danske Bank",
           "rating": "KJØP",
           "target": 345.0,
-          "upside_pct": 21.0,
+          "upside_pct": 19.3,
           "date": "2026-10-07",
           "source": "TargetWatch / MarketScreener"
         },
@@ -1201,18 +1220,18 @@
           "broker": "ABG Sundal Collier",
           "rating": "SELG",
           "target": 250.0,
-          "upside_pct": -12.3,
+          "upside_pct": -13.6,
           "date": "2026-11-05",
           "source": "Unge Investorer / Finwire (hevet fra 230 DKK)"
         }
       ],
-      "prev_close": 282.75,
-      "day_change_pct": 0.85,
-      "price_updated_at": "2026-12-10 07:46 CET",
-      "day_change_nok": 171.76,
-      "cost_nok": 20172.74,
-      "unrealized_nok": 234.02,
-      "unrealized_pct": 1.16,
+      "prev_close": 285.15,
+      "day_change_pct": 1.46,
+      "price_updated_at": "2026-12-10 10:23 CET",
+      "day_change_nok": 296.29,
+      "cost_nok": 20124.82,
+      "unrealized_nok": 529.75,
+      "unrealized_pct": 2.63,
       "seasonality": {
         "years_analyzed": 10,
         "best_months": [
@@ -1337,8 +1356,8 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 2.11,
-            "median_pct": 0.86,
+            "avg_pct": 2.25,
+            "median_pct": 1.32,
             "win_rate_pct": 60,
             "count": 10
           }
@@ -1355,18 +1374,18 @@
       "in_portfolio": true,
       "shares": 43,
       "gav": 464.36,
-      "price": 423.6,
-      "value_nok": 18214.8,
-      "weight_pct": 5.19,
+      "price": 425.4,
+      "value_nok": 18292.2,
+      "weight_pct": 5.68,
       "rule_status": "Innenfor (< 15 %)",
       "portfolio_action": "HOLD",
-      "portfolio_rationale": "Sterk biologi på Færøyene og med i Paretos november-portefølje. 5,34 % vekt komplementerer Lerøy godt.",
+      "portfolio_rationale": "Bakkafrost beholdes. Lerøy (LSG.OL) er solgt ~2026-12-10; Sjømat-sektor er nå kun BAKKA (5.68 % av porteføljen).",
       "recommendations": [
         {
           "broker": "Fearnley Securities",
           "rating": "KJØP",
           "target": 510.0,
-          "upside_pct": 20.4,
+          "upside_pct": 19.9,
           "date": "2026-11-04",
           "source": "Nordnet / Bloomberg"
         },
@@ -1374,7 +1393,7 @@
           "broker": "ABG Sundal Collier",
           "rating": "KJØP",
           "target": 505.0,
-          "upside_pct": 19.2,
+          "upside_pct": 18.7,
           "date": "2026-11-03",
           "source": "Finansavisen / TDN Direkt (oppgradert til Kjøp)"
         },
@@ -1382,7 +1401,7 @@
           "broker": "Arctic Securities",
           "rating": "KJØP",
           "target": 500.0,
-          "upside_pct": 18.0,
+          "upside_pct": 17.5,
           "date": "2026-11-03",
           "source": "Finansavisen / TDN Direkt"
         },
@@ -1390,7 +1409,7 @@
           "broker": "Pareto Securities",
           "rating": "KJØP",
           "target": 490.0,
-          "upside_pct": 15.7,
+          "upside_pct": 15.2,
           "date": "2026-11-03",
           "source": "Pareto Research (i november-porteføljen)"
         },
@@ -1398,7 +1417,7 @@
           "broker": "SEB",
           "rating": "HOLD",
           "target": 475.0,
-          "upside_pct": 12.1,
+          "upside_pct": 11.7,
           "date": "2026-11-03",
           "source": "Nordnet / Finansavisen"
         },
@@ -1406,18 +1425,18 @@
           "broker": "DNB Carnegie",
           "rating": "HOLD",
           "target": 430.0,
-          "upside_pct": 1.5,
+          "upside_pct": 1.1,
           "date": "2026-11-03",
           "source": "Finansavisen / TDN Direkt (nedgradert grunnet Skottland)"
         }
       ],
-      "prev_close": 425.8,
-      "day_change_pct": -0.52,
-      "price_updated_at": "2026-12-10 07:46 CET",
-      "day_change_nok": -94.6,
+      "prev_close": 423.6,
+      "day_change_pct": 0.42,
+      "price_updated_at": "2026-12-10 10:23 CET",
+      "day_change_nok": 77.4,
       "cost_nok": 19967.48,
-      "unrealized_nok": -1752.68,
-      "unrealized_pct": -8.78,
+      "unrealized_nok": -1675.28,
+      "unrealized_pct": -8.39,
       "seasonality": {
         "years_analyzed": 10,
         "best_months": [
@@ -1448,7 +1467,7 @@
             "count": 10
           }
         ],
-        "best_3m_window": "Nov–Jan (+7.2 %)",
+        "best_3m_window": "Nov–Jan (+7.3 %)",
         "weakest_3m_window": "Aug–Okt (-1.8 %)",
         "months": [
           {
@@ -1542,13 +1561,13 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 0.2,
-            "median_pct": 0.84,
+            "avg_pct": 0.24,
+            "median_pct": 1.06,
             "win_rate_pct": 70,
             "count": 10
           }
         ],
-        "summary_no": "Basert på 10 år med kursdata har Mar (+4.9 %, positiv i 80 % av årene) og Nov (+4.6 %) vært de historisk sterkeste månedene, mens Okt (-3.7 %) og Mai (-2.8 %) har vært svakest. Beste 3-månedersperiode historisk er Nov–Jan (+7.2 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
+        "summary_no": "Basert på 10 år med kursdata har Mar (+4.9 %, positiv i 80 % av årene) og Nov (+4.6 %) vært de historisk sterkeste månedene, mens Okt (-3.7 %) og Mai (-2.8 %) har vært svakest. Beste 3-månedersperiode historisk er Nov–Jan (+7.3 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       }
     },
     {
@@ -1560,9 +1579,9 @@
       "in_portfolio": true,
       "shares": 225,
       "gav": 60.22,
-      "price": 62.5,
-      "value_nok": 13384.69,
-      "weight_pct": 3.81,
+      "price": 63.2,
+      "value_nok": 13470.61,
+      "weight_pct": 4.18,
       "rule_status": "Innenfor (< 15 %)",
       "portfolio_action": "KJØP (ØK til ~5,9 %)",
       "portfolio_rationale": "Sterk Q3 (7,6 % organisk vekst, 73,6 % bruttomargin), lav P/E (~14x 2027e) og undervektet konsumsektor. Øk med ~7 200 NOK.",
@@ -1571,7 +1590,7 @@
           "broker": "DNB Carnegie",
           "rating": "KJØP",
           "target": 87.0,
-          "upside_pct": 39.2,
+          "upside_pct": 37.7,
           "date": "2026-11-13",
           "source": "Placera / Finwire & Börskollen (hevet fra 83 SEK etter Q3)"
         },
@@ -1579,7 +1598,7 @@
           "broker": "Danske Bank",
           "rating": "KJØP",
           "target": 85.0,
-          "upside_pct": 36.0,
+          "upside_pct": 34.5,
           "date": "2026-08-24",
           "source": "Börskollen (hevet fra 80 SEK)"
         },
@@ -1587,7 +1606,7 @@
           "broker": "Nordea",
           "rating": "HOLD",
           "target": 62.0,
-          "upside_pct": -0.8,
+          "upside_pct": -1.9,
           "date": "2026-11-16",
           "source": "Placera / Finwire (hevet fra 60 SEK)"
         },
@@ -1595,18 +1614,18 @@
           "broker": "SEB",
           "rating": "HOLD",
           "target": 60.0,
-          "upside_pct": -4.0,
+          "upside_pct": -5.1,
           "date": "2026-05-11",
           "source": "Börskollen"
         }
       ],
-      "prev_close": 62.3,
-      "day_change_pct": 0.32,
-      "price_updated_at": "2026-12-10 07:46 CET",
-      "day_change_nok": 42.83,
-      "cost_nok": 12896.41,
-      "unrealized_nok": 488.28,
-      "unrealized_pct": 3.79,
+      "prev_close": 62.5,
+      "day_change_pct": 1.12,
+      "price_updated_at": "2026-12-10 10:23 CET",
+      "day_change_nok": 149.2,
+      "cost_nok": 12835.44,
+      "unrealized_nok": 635.17,
+      "unrealized_pct": 4.95,
       "seasonality": {
         "years_analyzed": 6,
         "best_months": [
@@ -1637,7 +1656,7 @@
             "count": 5
           }
         ],
-        "best_3m_window": "Okt–Des (+6.2 %)",
+        "best_3m_window": "Okt–Des (+6.4 %)",
         "weakest_3m_window": "Jul–Sep (-7.0 %)",
         "months": [
           {
@@ -1731,13 +1750,13 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 0.91,
-            "median_pct": 0.84,
+            "avg_pct": 1.1,
+            "median_pct": 1.41,
             "win_rate_pct": 67,
             "count": 6
           }
         ],
-        "summary_no": "Basert på 6 år med kursdata har Apr (+4.4 %, positiv i 60 % av årene) og Okt (+3.7 %) vært de historisk sterkeste månedene, mens Mar (-4.0 %) og Aug (-3.8 %) har vært svakest. Beste 3-månedersperiode historisk er Okt–Des (+6.2 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
+        "summary_no": "Basert på 6 år med kursdata har Apr (+4.4 %, positiv i 60 % av årene) og Okt (+3.7 %) vært de historisk sterkeste månedene, mens Mar (-4.0 %) og Aug (-3.8 %) har vært svakest. Beste 3-månedersperiode historisk er Okt–Des (+6.4 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       }
     },
     {
@@ -1749,9 +1768,9 @@
       "in_portfolio": true,
       "shares": 1050,
       "gav": 15.63,
-      "price": 12.73,
-      "value_nok": 13366.5,
-      "weight_pct": 3.81,
+      "price": 12.8,
+      "value_nok": 13440.0,
+      "weight_pct": 4.17,
       "rule_status": "Innenfor (< 15 %)",
       "portfolio_action": "HOLD",
       "portfolio_rationale": "Operasjonelt vendepunkt i Q3 (+73 % omsetning, 108 MNOK EBITDA). Hold 3,57 % vekt, avvent positiv FCF før bijkjøp.",
@@ -1760,7 +1779,7 @@
           "broker": "Pareto Securities",
           "rating": "KJØP",
           "target": 19.0,
-          "upside_pct": 49.3,
+          "upside_pct": 48.4,
           "date": "2026-11-04",
           "source": "Finansavisen / TDN Direkt & Pareto Research"
         },
@@ -1768,18 +1787,18 @@
           "broker": "DNB Carnegie",
           "rating": "KJØP",
           "target": 16.0,
-          "upside_pct": 25.7,
+          "upside_pct": 25.0,
           "date": "2026-11-06",
           "source": "DNB Nyheter (vekst i Mobile Pipeline og RNG/CNG)"
         }
       ],
-      "prev_close": 12.17,
-      "day_change_pct": 4.6,
-      "price_updated_at": "2026-12-10 07:46 CET",
-      "day_change_nok": 588.0,
+      "prev_close": 12.73,
+      "day_change_pct": 0.55,
+      "price_updated_at": "2026-12-10 10:23 CET",
+      "day_change_nok": 73.5,
       "cost_nok": 16411.5,
-      "unrealized_nok": -3045.0,
-      "unrealized_pct": -18.55,
+      "unrealized_nok": -2971.5,
+      "unrealized_pct": -18.11,
       "seasonality": {
         "years_analyzed": 10,
         "best_months": [
@@ -1811,7 +1830,7 @@
           }
         ],
         "best_3m_window": "Mai–Jul (+15.7 %)",
-        "weakest_3m_window": "Des–Feb (-9.4 %)",
+        "weakest_3m_window": "Des–Feb (-9.3 %)",
         "months": [
           {
             "month": 1,
@@ -1904,8 +1923,8 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": -1.28,
-            "median_pct": -4.56,
+            "avg_pct": -1.23,
+            "median_pct": -4.29,
             "win_rate_pct": 40,
             "count": 10
           }
@@ -1922,9 +1941,9 @@
       "in_portfolio": true,
       "shares": 61,
       "gav": 236.3,
-      "price": 201.0,
-      "value_nok": 11670.02,
-      "weight_pct": 3.32,
+      "price": 202.2,
+      "value_nok": 11684.19,
+      "weight_pct": 3.63,
       "rule_status": "Innenfor (< 15 %)",
       "portfolio_action": "HOLD",
       "portfolio_rationale": "40 % inntektsvekst i Q3 og gjeldfri balanse. Sterk meglerstøtte (280–350 SEK), hold 3,40 % vekt.",
@@ -1933,7 +1952,7 @@
           "broker": "SEB",
           "rating": "KJØP",
           "target": 350.0,
-          "upside_pct": 74.1,
+          "upside_pct": 73.1,
           "date": "2026-07-01",
           "source": "Börskollen konsensusoversikt"
         },
@@ -1941,7 +1960,7 @@
           "broker": "DNB Carnegie",
           "rating": "KJØP",
           "target": 330.0,
-          "upside_pct": 64.2,
+          "upside_pct": 63.2,
           "date": "2026-09-29",
           "source": "Börskollen (hevet fra 320 SEK)"
         },
@@ -1949,7 +1968,7 @@
           "broker": "Nordea",
           "rating": "KJØP",
           "target": 315.0,
-          "upside_pct": 56.7,
+          "upside_pct": 55.8,
           "date": "2026-11-02",
           "source": "Börskollen (etter Q3)"
         },
@@ -1957,7 +1976,7 @@
           "broker": "Danske Bank",
           "rating": "KJØP",
           "target": 300.0,
-          "upside_pct": 49.3,
+          "upside_pct": 48.4,
           "date": "2026-11-03",
           "source": "Börskollen"
         },
@@ -1965,7 +1984,7 @@
           "broker": "SB1 Markets",
           "rating": "KJØP",
           "target": 285.0,
-          "upside_pct": 41.8,
+          "upside_pct": 40.9,
           "date": "2026-11-03",
           "source": "Börskollen"
         },
@@ -1973,7 +1992,7 @@
           "broker": "Pareto Securities",
           "rating": "KJØP",
           "target": 280.0,
-          "upside_pct": 39.3,
+          "upside_pct": 38.5,
           "date": "2026-11-03",
           "source": "Börskollen & Pareto Research"
         },
@@ -1981,18 +2000,18 @@
           "broker": "ABG Sundal Collier",
           "rating": "HOLD",
           "target": 220.0,
-          "upside_pct": 9.5,
+          "upside_pct": 8.8,
           "date": "2026-11-04",
           "source": "Börskollen"
         }
       ],
-      "prev_close": 197.4,
-      "day_change_pct": 1.82,
-      "price_updated_at": "2026-12-10 07:46 CET",
-      "day_change_nok": 209.02,
-      "cost_nok": 13719.53,
-      "unrealized_nok": -2049.51,
-      "unrealized_pct": -14.94,
+      "prev_close": 201.0,
+      "day_change_pct": 0.6,
+      "price_updated_at": "2026-12-10 10:23 CET",
+      "day_change_nok": 69.34,
+      "cost_nok": 13654.67,
+      "unrealized_nok": -1970.48,
+      "unrealized_pct": -14.43,
       "seasonality": {
         "years_analyzed": 10,
         "best_months": [
@@ -2023,7 +2042,7 @@
             "count": 10
           }
         ],
-        "best_3m_window": "Nov–Jan (+14.7 %)",
+        "best_3m_window": "Nov–Jan (+14.8 %)",
         "weakest_3m_window": "Mai–Jul (-6.9 %)",
         "months": [
           {
@@ -2117,13 +2136,13 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 2.27,
-            "median_pct": 0.79,
-            "win_rate_pct": 50,
+            "avg_pct": 2.33,
+            "median_pct": 1.09,
+            "win_rate_pct": 60,
             "count": 10
           }
         ],
-        "summary_no": "Basert på 10 år med kursdata har Jan (+7.8 %, positiv i 70 % av årene) og Apr (+5.8 %) vært de historisk sterkeste månedene, mens Mai (-5.0 %) og Jul (-2.9 %) har vært svakest. Beste 3-månedersperiode historisk er Nov–Jan (+14.7 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
+        "summary_no": "Basert på 10 år med kursdata har Jan (+7.8 %, positiv i 70 % av årene) og Apr (+5.8 %) vært de historisk sterkeste månedene, mens Mai (-5.0 %) og Jul (-2.9 %) har vært svakest. Beste 3-månedersperiode historisk er Nov–Jan (+14.8 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       }
     },
     {
@@ -2135,7 +2154,7 @@
       "in_portfolio": false,
       "shares": 0,
       "gav": 61.85,
-      "price": 29.75,
+      "price": 29.8,
       "value_nok": 0.0,
       "weight_pct": 0.0,
       "rule_status": "Solgt / fjernet",
@@ -2146,7 +2165,7 @@
           "broker": "Pareto Securities",
           "rating": "KJØP",
           "target": 82.0,
-          "upside_pct": 175.6,
+          "upside_pct": 175.2,
           "date": "2026-11-12",
           "source": "Finansavisen (tatt ut av månedsporteføljen 02.11; tilrettelegger i emisjon 17.11)"
         },
@@ -2154,7 +2173,7 @@
           "broker": "SEB",
           "rating": "KJØP",
           "target": 80.0,
-          "upside_pct": 168.9,
+          "upside_pct": 168.5,
           "date": "2026-11-17",
           "source": "Finansavisen (tilrettelegger i 30 MEUR rettet emisjon)"
         },
@@ -2162,7 +2181,7 @@
           "broker": "Fearnley Securities",
           "rating": "KJØP",
           "target": 56.0,
-          "upside_pct": 88.2,
+          "upside_pct": 87.9,
           "date": "2026-11-12",
           "source": "Finansavisen / TDN Direkt (49 % UK-markedsandel)"
         },
@@ -2170,14 +2189,14 @@
           "broker": "DNB Carnegie",
           "rating": "KJØP",
           "target": 55.0,
-          "upside_pct": 84.9,
+          "upside_pct": 84.6,
           "date": "2026-11-12",
           "source": "DNB Nyheter (9x 2027e P/E)"
         }
       ],
-      "prev_close": 28.9,
-      "day_change_pct": 2.94,
-      "price_updated_at": "2026-12-10 07:46 CET",
+      "prev_close": 29.75,
+      "day_change_pct": 0.17,
+      "price_updated_at": "2026-12-10 10:23 CET",
       "day_change_nok": 0.0,
       "cost_nok": 0.0,
       "unrealized_nok": 0.0,
@@ -2212,7 +2231,7 @@
             "count": 6
           }
         ],
-        "best_3m_window": "Okt–Des (+18.7 %)",
+        "best_3m_window": "Okt–Des (+18.8 %)",
         "weakest_3m_window": "Jul–Sep (-11.1 %)",
         "months": [
           {
@@ -2306,13 +2325,13 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 3.41,
-            "median_pct": 6.06,
+            "avg_pct": 3.44,
+            "median_pct": 6.15,
             "win_rate_pct": 83,
             "count": 6
           }
         ],
-        "summary_no": "Basert på 6 år med kursdata har Nov (+9.5 %, positiv i 100 % av årene) og Okt (+5.8 %) vært de historisk sterkeste månedene, mens Aug (-5.3 %) og Sep (-3.9 %) har vært svakest. Beste 3-månedersperiode historisk er Okt–Des (+18.7 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
+        "summary_no": "Basert på 6 år med kursdata har Nov (+9.5 %, positiv i 100 % av årene) og Okt (+5.8 %) vært de historisk sterkeste månedene, mens Aug (-5.3 %) og Sep (-3.9 %) har vært svakest. Beste 3-månedersperiode historisk er Okt–Des (+18.8 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       }
     },
     {
@@ -2324,9 +2343,9 @@
       "in_portfolio": true,
       "shares": 100,
       "gav": 15.23,
-      "price": 10.04,
-      "value_nok": 10752.84,
-      "weight_pct": 3.06,
+      "price": 9.92,
+      "value_nok": 10594.56,
+      "weight_pct": 3.29,
       "rule_status": "Innenfor (< 15 %)",
       "portfolio_action": "HOLD (Avvent integrasjon)",
       "portfolio_rationale": "Visionix-oppkjøpet har midlertidig økt gjeldsgraden til 5,1x EBITDA. Hold 2,86 % vekt, men ikke øk før synergier vises.",
@@ -2335,7 +2354,7 @@
           "broker": "DNB Carnegie",
           "rating": "KJØP",
           "target": 21.6,
-          "upside_pct": 115.1,
+          "upside_pct": 117.7,
           "date": "2026-09-07",
           "source": "DNB Nyheter (venter Visionix-synergier)"
         },
@@ -2343,18 +2362,18 @@
           "broker": "Nordea",
           "rating": "KJØP",
           "target": 12.0,
-          "upside_pct": 19.5,
+          "upside_pct": 21.0,
           "date": "2026-11-13",
           "source": "Placera / Finwire & TargetWatch (etter Q3)"
         }
       ],
-      "prev_close": 9.89,
-      "day_change_pct": 1.52,
-      "price_updated_at": "2026-12-10 07:46 CET",
-      "day_change_nok": 160.65,
-      "cost_nok": 16311.33,
-      "unrealized_nok": -5558.49,
-      "unrealized_pct": -34.08,
+      "prev_close": 10.04,
+      "day_change_pct": -1.2,
+      "price_updated_at": "2026-12-10 10:23 CET",
+      "day_change_nok": -128.16,
+      "cost_nok": 16265.64,
+      "unrealized_nok": -5671.08,
+      "unrealized_pct": -34.87,
       "seasonality": {
         "years_analyzed": 10,
         "best_months": [
@@ -2479,9 +2498,9 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 0.92,
-            "median_pct": 0.55,
-            "win_rate_pct": 50,
+            "avg_pct": 0.8,
+            "median_pct": -0.05,
+            "win_rate_pct": 40,
             "count": 10
           }
         ],
@@ -2497,9 +2516,9 @@
       "in_portfolio": true,
       "shares": 205,
       "gav": 49.19,
-      "price": 51.2,
-      "value_nok": 10496.0,
-      "weight_pct": 2.99,
+      "price": 50.9,
+      "value_nok": 10434.5,
+      "weight_pct": 3.24,
       "rule_status": "Innenfor (< 15 %)",
       "portfolio_action": "HOLD",
       "portfolio_rationale": "Petrobras-forlengelser til 2032 støtter ~19 % direkteavkastning (0,22 USD/kvartal). 2,81 % vekt er passe.",
@@ -2508,7 +2527,7 @@
           "broker": "DNB Carnegie",
           "rating": "KJØP",
           "target": 65.0,
-          "upside_pct": 27.0,
+          "upside_pct": 27.7,
           "date": "2026-11-09",
           "source": "DNB Nyheter & Finansavisen"
         },
@@ -2516,7 +2535,7 @@
           "broker": "ABG Sundal Collier",
           "rating": "KJØP",
           "target": 60.0,
-          "upside_pct": 17.2,
+          "upside_pct": 17.9,
           "date": "2026-08-10",
           "source": "Finansavisen konsensusoversikt"
         },
@@ -2524,7 +2543,7 @@
           "broker": "Fearnley Securities",
           "rating": "KJØP",
           "target": 58.0,
-          "upside_pct": 13.3,
+          "upside_pct": 13.9,
           "date": "2026-08-10",
           "source": "Finansavisen"
         },
@@ -2532,18 +2551,18 @@
           "broker": "Pareto Securities",
           "rating": "HOLD",
           "target": 52.0,
-          "upside_pct": 1.6,
+          "upside_pct": 2.2,
           "date": "2026-09-18",
           "source": "Pareto Research History"
         }
       ],
-      "prev_close": 50.9,
-      "day_change_pct": 0.59,
-      "price_updated_at": "2026-12-10 07:46 CET",
-      "day_change_nok": 61.5,
+      "prev_close": 51.2,
+      "day_change_pct": -0.59,
+      "price_updated_at": "2026-12-10 10:23 CET",
+      "day_change_nok": -61.5,
       "cost_nok": 10083.95,
-      "unrealized_nok": 412.05,
-      "unrealized_pct": 4.09,
+      "unrealized_nok": 350.55,
+      "unrealized_pct": 3.48,
       "seasonality": {
         "years_analyzed": 3,
         "best_months": [
@@ -2668,8 +2687,8 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 0.61,
-            "median_pct": -0.58,
+            "avg_pct": 0.42,
+            "median_pct": -1.17,
             "win_rate_pct": 33,
             "count": 3
           }
@@ -2686,9 +2705,9 @@
       "in_portfolio": true,
       "shares": 215,
       "gav": 63.1,
-      "price": 39.9,
-      "value_nok": 8578.5,
-      "weight_pct": 2.44,
+      "price": 39.6,
+      "value_nok": 8514.0,
+      "weight_pct": 2.64,
       "rule_status": "Innenfor (< 15 %)",
       "portfolio_action": "HOLD (Under oppsyn)",
       "portfolio_rationale": "Gjeldfri balanse og 70,1 % bruttomargin, men svak EMEA i 2026. Hold 2,19 % vekt, avvent snuoperasjon i 2027.",
@@ -2697,7 +2716,7 @@
           "broker": "ABG Sundal Collier",
           "rating": "KJØP",
           "target": 70.0,
-          "upside_pct": 75.4,
+          "upside_pct": 76.8,
           "date": "2026-08-03",
           "source": "Finansavisen / TDN Direkt"
         },
@@ -2705,7 +2724,7 @@
           "broker": "DNB Carnegie",
           "rating": "KJØP",
           "target": 51.0,
-          "upside_pct": 27.8,
+          "upside_pct": 28.8,
           "date": "2026-10-19",
           "source": "Finansavisen / TDN Direkt"
         },
@@ -2713,7 +2732,7 @@
           "broker": "Arctic Securities",
           "rating": "KJØP",
           "target": 50.0,
-          "upside_pct": 25.3,
+          "upside_pct": 26.3,
           "date": "2026-10-26",
           "source": "Finansavisen / TDN Direkt"
         },
@@ -2721,24 +2740,24 @@
           "broker": "SB1 Markets",
           "rating": "KJØP",
           "target": 50.0,
-          "upside_pct": 25.3,
+          "upside_pct": 26.3,
           "date": "2026-10-13",
           "source": "Finansavisen / TDN Direkt"
         }
       ],
-      "prev_close": 40.0,
-      "day_change_pct": -0.25,
-      "price_updated_at": "2026-12-10 07:46 CET",
-      "day_change_nok": -21.5,
+      "prev_close": 39.9,
+      "day_change_pct": -0.75,
+      "price_updated_at": "2026-12-10 10:23 CET",
+      "day_change_nok": -64.5,
       "cost_nok": 13566.5,
-      "unrealized_nok": -4988.0,
-      "unrealized_pct": -36.77,
+      "unrealized_nok": -5052.5,
+      "unrealized_pct": -37.24,
       "seasonality": {
         "years_analyzed": 2,
         "best_months": [
           {
             "name": "Des",
-            "avg_pct": -6.11,
+            "avg_pct": -6.49,
             "win_rate_pct": 50,
             "count": 2
           }
@@ -2746,7 +2765,7 @@
         "weakest_months": [
           {
             "name": "Des",
-            "avg_pct": -6.11,
+            "avg_pct": -6.49,
             "win_rate_pct": 50,
             "count": 2
           }
@@ -2845,13 +2864,13 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": -6.11,
-            "median_pct": -6.11,
+            "avg_pct": -6.49,
+            "median_pct": -6.49,
             "win_rate_pct": 50,
             "count": 2
           }
         ],
-        "summary_no": "Basert på 2 år med kursdata har Des (-6.1 %, positiv i 50 % av årene) og Des (-6.1 %) vært de historisk sterkeste månedene, mens Des (-6.1 %) og Des (-6.1 %) har vært svakest. Beste 3-månedersperiode historisk er Mar–Mai (+23.1 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
+        "summary_no": "Basert på 2 år med kursdata har Des (-6.5 %, positiv i 50 % av årene) og Des (-6.5 %) vært de historisk sterkeste månedene, mens Des (-6.5 %) og Des (-6.5 %) har vært svakest. Beste 3-månedersperiode historisk er Mar–Mai (+23.1 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       }
     },
     {
@@ -2863,9 +2882,9 @@
       "in_portfolio": true,
       "shares": 330,
       "gav": 16.44,
-      "price": 13.6,
-      "value_nok": 4488.0,
-      "weight_pct": 1.28,
+      "price": 13.54,
+      "value_nok": 4468.2,
+      "weight_pct": 1.39,
       "rule_status": "Innenfor (< 15 %)",
       "portfolio_action": "HOLD",
       "portfolio_rationale": "19 % valutajustert vekst i Q3 og 18 % EBITA-margin YTD. Enstemmig kjøp med 60–81 % oppside.",
@@ -2874,7 +2893,7 @@
           "broker": "DNB Carnegie",
           "rating": "KJØP",
           "target": 27.0,
-          "upside_pct": 98.5,
+          "upside_pct": 99.4,
           "date": "2026-11-12",
           "source": "DNB Nyheter"
         },
@@ -2882,7 +2901,7 @@
           "broker": "Arctic Securities",
           "rating": "KJØP",
           "target": 25.0,
-          "upside_pct": 83.8,
+          "upside_pct": 84.6,
           "date": "2026-11-13",
           "source": "Finansavisen / TDN Direkt (etter Q3)"
         },
@@ -2890,18 +2909,18 @@
           "broker": "ABG Sundal Collier",
           "rating": "KJØP",
           "target": 24.0,
-          "upside_pct": 76.5,
+          "upside_pct": 77.3,
           "date": "2026-11-18",
           "source": "Finansavisen / TDN Direkt"
         }
       ],
-      "prev_close": 13.58,
-      "day_change_pct": 0.15,
-      "price_updated_at": "2026-12-10 07:46 CET",
-      "day_change_nok": 6.6,
+      "prev_close": 13.6,
+      "day_change_pct": -0.44,
+      "price_updated_at": "2026-12-10 10:23 CET",
+      "day_change_nok": -19.8,
       "cost_nok": 5425.2,
-      "unrealized_nok": -937.2,
-      "unrealized_pct": -17.27,
+      "unrealized_nok": -957.0,
+      "unrealized_pct": -17.64,
       "seasonality": {
         "years_analyzed": 1,
         "best_months": [
@@ -3026,8 +3045,8 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 0.89,
-            "median_pct": 0.89,
+            "avg_pct": 0.45,
+            "median_pct": 0.45,
             "win_rate_pct": 100,
             "count": 1
           }
@@ -3060,9 +3079,9 @@
           "source": "Finansavisen (nedjustert fra 3,00 NOK etter Q3)"
         }
       ],
-      "prev_close": 1.708,
-      "day_change_pct": 0.12,
-      "price_updated_at": "2026-12-10 07:46 CET",
+      "prev_close": 1.71,
+      "day_change_pct": -0.0,
+      "price_updated_at": "2026-12-10 10:23 CET",
       "day_change_nok": 0.0,
       "cost_nok": 0.0,
       "unrealized_nok": 0.0,
@@ -3209,7 +3228,7 @@
       "in_portfolio": false,
       "shares": 0,
       "gav": 0,
-      "price": 329.8,
+      "price": 326.4,
       "value_nok": 0.0,
       "weight_pct": 0.0,
       "rule_status": "Kandidat (Finans 0 %)",
@@ -3220,7 +3239,7 @@
           "broker": "Pareto Securities",
           "rating": "KJØP",
           "target": 360.0,
-          "upside_pct": 9.2,
+          "upside_pct": 10.3,
           "date": "2026-11-19",
           "source": "Finansavisen / TDN Direkt (i november-porteføljen)"
         },
@@ -3228,7 +3247,7 @@
           "broker": "ABG Sundal Collier",
           "rating": "KJØP",
           "target": 352.0,
-          "upside_pct": 6.7,
+          "upside_pct": 7.8,
           "date": "2026-10-13",
           "source": "Finansavisen / TDN Direkt (foretrukket storbank)"
         },
@@ -3236,7 +3255,7 @@
           "broker": "SB1 Markets",
           "rating": "KJØP",
           "target": 350.0,
-          "upside_pct": 6.1,
+          "upside_pct": 7.2,
           "date": "2026-10-22",
           "source": "Placera / Finwire"
         },
@@ -3244,7 +3263,7 @@
           "broker": "Arctic Securities",
           "rating": "KJØP",
           "target": 345.0,
-          "upside_pct": 4.6,
+          "upside_pct": 5.7,
           "date": "2026-10-26",
           "source": "Finansavisen / TDN Direkt (sektorfavoritt)"
         },
@@ -3252,7 +3271,7 @@
           "broker": "Nordea",
           "rating": "KJØP",
           "target": 340.0,
-          "upside_pct": 3.1,
+          "upside_pct": 4.2,
           "date": "2026-10-22",
           "source": "Placera / Finwire"
         },
@@ -3260,14 +3279,14 @@
           "broker": "Danske Bank",
           "rating": "HOLD",
           "target": 320.0,
-          "upside_pct": -3.0,
+          "upside_pct": -2.0,
           "date": "2026-10-22",
           "source": "Placera / Finwire"
         }
       ],
-      "prev_close": 329.1,
-      "day_change_pct": 0.21,
-      "price_updated_at": "2026-12-10 07:46 CET",
+      "prev_close": 329.8,
+      "day_change_pct": -1.03,
+      "price_updated_at": "2026-12-10 10:23 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -3393,9 +3412,9 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 0.91,
-            "median_pct": 0.11,
-            "win_rate_pct": 50,
+            "avg_pct": 0.81,
+            "median_pct": -0.41,
+            "win_rate_pct": 40,
             "count": 10
           }
         ],
@@ -3411,7 +3430,7 @@
       "in_portfolio": false,
       "shares": 0,
       "gav": 0,
-      "price": 417.55,
+      "price": 407.35,
       "value_nok": 0.0,
       "weight_pct": 0.0,
       "rule_status": "Kandidat (Finans 0 %)",
@@ -3422,7 +3441,7 @@
           "broker": "DNB Carnegie",
           "rating": "KJØP",
           "target": 465.0,
-          "upside_pct": 11.4,
+          "upside_pct": 14.2,
           "date": "2026-10-19",
           "source": "Börskollen / Placera (hevet fra 440 SEK)"
         },
@@ -3430,7 +3449,7 @@
           "broker": "ABG Sundal Collier",
           "rating": "KJØP",
           "target": 460.0,
-          "upside_pct": 10.2,
+          "upside_pct": 12.9,
           "date": "2026-10-19",
           "source": "Börskollen"
         },
@@ -3438,7 +3457,7 @@
           "broker": "Pareto Securities",
           "rating": "HOLD",
           "target": 425.0,
-          "upside_pct": 1.8,
+          "upside_pct": 4.3,
           "date": "2026-10-19",
           "source": "Pareto Research & EFN"
         },
@@ -3446,14 +3465,14 @@
           "broker": "SEB",
           "rating": "HOLD",
           "target": 425.0,
-          "upside_pct": 1.8,
+          "upside_pct": 4.3,
           "date": "2026-10-19",
           "source": "EFN / Placera"
         }
       ],
-      "prev_close": 419.55,
-      "day_change_pct": -0.48,
-      "price_updated_at": "2026-12-10 07:46 CET",
+      "prev_close": 417.55,
+      "day_change_pct": -2.44,
+      "price_updated_at": "2026-12-10 10:23 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -3485,7 +3504,7 @@
             "count": 10
           }
         ],
-        "best_3m_window": "Okt–Des (+6.0 %)",
+        "best_3m_window": "Okt–Des (+5.8 %)",
         "weakest_3m_window": "Jul–Sep (+2.2 %)",
         "months": [
           {
@@ -3579,13 +3598,13 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 2.66,
+            "avg_pct": 2.42,
             "median_pct": 3.6,
             "win_rate_pct": 80,
             "count": 10
           }
         ],
-        "summary_no": "Basert på 10 år med kursdata har Jun (+3.6 %, positiv i 80 % av årene) og Mar (+3.1 %) vært de historisk sterkeste månedene, mens Apr (-0.4 %) og Jul (-0.1 %) har vært svakest. Beste 3-månedersperiode historisk er Okt–Des (+6.0 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
+        "summary_no": "Basert på 10 år med kursdata har Jun (+3.6 %, positiv i 80 % av årene) og Mar (+3.1 %) vært de historisk sterkeste månedene, mens Apr (-0.4 %) og Jul (-0.1 %) har vært svakest. Beste 3-månedersperiode historisk er Okt–Des (+5.8 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       }
     },
     {
@@ -3597,7 +3616,7 @@
       "in_portfolio": false,
       "shares": 0,
       "gav": 0,
-      "price": 221.25,
+      "price": 219.25,
       "value_nok": 0.0,
       "weight_pct": 0.0,
       "rule_status": "Kandidat (Finans 0 %)",
@@ -3608,7 +3627,7 @@
           "broker": "Pareto Securities",
           "rating": "KJØP",
           "target": 245.0,
-          "upside_pct": 10.7,
+          "upside_pct": 11.7,
           "date": "2026-11-19",
           "source": "Finansavisen / TDN Direkt (oppgradert fra Hold)"
         },
@@ -3616,7 +3635,7 @@
           "broker": "ABG Sundal Collier",
           "rating": "KJØP",
           "target": 235.0,
-          "upside_pct": 6.2,
+          "upside_pct": 7.2,
           "date": "2026-10-13",
           "source": "Finansavisen / TDN Direkt (oppgradert fra Hold)"
         },
@@ -3624,14 +3643,14 @@
           "broker": "Arctic Securities",
           "rating": "HOLD",
           "target": 215.0,
-          "upside_pct": -2.8,
+          "upside_pct": -1.9,
           "date": "2026-10-26",
           "source": "Finansavisen / TDN Direkt"
         }
       ],
-      "prev_close": 221.8,
-      "day_change_pct": -0.25,
-      "price_updated_at": "2026-12-10 07:46 CET",
+      "prev_close": 221.25,
+      "day_change_pct": -0.9,
+      "price_updated_at": "2026-12-10 10:23 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -3663,8 +3682,8 @@
             "count": 10
           }
         ],
-        "best_3m_window": "Nov–Jan (+8.4 %)",
-        "weakest_3m_window": "Des–Feb (-2.7 %)",
+        "best_3m_window": "Nov–Jan (+8.3 %)",
+        "weakest_3m_window": "Des–Feb (-2.8 %)",
         "months": [
           {
             "month": 1,
@@ -3757,13 +3776,13 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 1.27,
+            "avg_pct": 1.18,
             "median_pct": 1.26,
             "win_rate_pct": 60,
             "count": 10
           }
         ],
-        "summary_no": "Basert på 10 år med kursdata har Mar (+4.4 %, positiv i 80 % av årene) og Nov (+4.2 %) vært de historisk sterkeste månedene, mens Feb (-6.9 %) og Aug (-0.5 %) har vært svakest. Beste 3-månedersperiode historisk er Nov–Jan (+8.4 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
+        "summary_no": "Basert på 10 år med kursdata har Mar (+4.4 %, positiv i 80 % av årene) og Nov (+4.2 %) vært de historisk sterkeste månedene, mens Feb (-6.9 %) og Aug (-0.5 %) har vært svakest. Beste 3-månedersperiode historisk er Nov–Jan (+8.3 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       }
     },
     {
@@ -3775,7 +3794,7 @@
       "in_portfolio": false,
       "shares": 0,
       "gav": 0,
-      "price": 205.8,
+      "price": 203.2,
       "value_nok": 0.0,
       "weight_pct": 0.0,
       "rule_status": "Kandidat (Finans 0 %)",
@@ -3786,7 +3805,7 @@
           "broker": "Danske Bank",
           "rating": "KJØP",
           "target": 245.0,
-          "upside_pct": 19.0,
+          "upside_pct": 20.6,
           "date": "2026-09-09",
           "source": "TargetWatch"
         },
@@ -3794,7 +3813,7 @@
           "broker": "Pareto Securities",
           "rating": "KJØP",
           "target": 220.0,
-          "upside_pct": 6.9,
+          "upside_pct": 8.3,
           "date": "2026-10-22",
           "source": "Pareto Research & TargetWatch"
         },
@@ -3802,7 +3821,7 @@
           "broker": "Nordea",
           "rating": "KJØP",
           "target": 217.0,
-          "upside_pct": 5.4,
+          "upside_pct": 6.8,
           "date": "2026-10-22",
           "source": "Placera / Finwire"
         },
@@ -3810,14 +3829,14 @@
           "broker": "SB1 Markets",
           "rating": "KJØP",
           "target": 215.0,
-          "upside_pct": 4.5,
+          "upside_pct": 5.8,
           "date": "2026-10-22",
           "source": "Placera / Finwire"
         }
       ],
-      "prev_close": 206.4,
-      "day_change_pct": -0.29,
-      "price_updated_at": "2026-12-10 07:46 CET",
+      "prev_close": 205.8,
+      "day_change_pct": -1.26,
+      "price_updated_at": "2026-12-10 10:23 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -3943,7 +3962,7 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 3.38,
+            "avg_pct": 3.26,
             "median_pct": 3.23,
             "win_rate_pct": 80,
             "count": 10
@@ -3961,7 +3980,7 @@
       "in_portfolio": false,
       "shares": 0,
       "gav": 0,
-      "price": 597.0,
+      "price": 602.0,
       "value_nok": 0.0,
       "weight_pct": 0.0,
       "rule_status": "Overvåkes",
@@ -3972,7 +3991,7 @@
           "broker": "SEB",
           "rating": "KJØP",
           "target": 670.0,
-          "upside_pct": 12.2,
+          "upside_pct": 11.3,
           "date": "2026-11-18",
           "source": "Finansavisen (toppvalg i sjømat)"
         },
@@ -3980,7 +3999,7 @@
           "broker": "ABG Sundal Collier",
           "rating": "KJØP",
           "target": 664.0,
-          "upside_pct": 11.2,
+          "upside_pct": 10.3,
           "date": "2026-10-30",
           "source": "Finansavisen / TDN Direkt"
         },
@@ -3988,14 +4007,14 @@
           "broker": "Pareto Securities",
           "rating": "HOLD",
           "target": 550.0,
-          "upside_pct": -7.9,
+          "upside_pct": -8.6,
           "date": "2026-11-03",
           "source": "Pareto Research History"
         }
       ],
-      "prev_close": 576.0,
-      "day_change_pct": 3.65,
-      "price_updated_at": "2026-12-10 07:46 CET",
+      "prev_close": 597.0,
+      "day_change_pct": 0.84,
+      "price_updated_at": "2026-12-10 10:23 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -4121,8 +4140,8 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 1.78,
-            "median_pct": 1.67,
+            "avg_pct": 1.86,
+            "median_pct": 2.09,
             "win_rate_pct": 70,
             "count": 10
           }
@@ -4139,7 +4158,7 @@
       "in_portfolio": false,
       "shares": 0,
       "gav": 0,
-      "price": 318.3,
+      "price": 316.1,
       "value_nok": 0.0,
       "weight_pct": 0.0,
       "rule_status": "Overvåkes",
@@ -4150,7 +4169,7 @@
           "broker": "Pareto Securities",
           "rating": "KJØP",
           "target": 430.0,
-          "upside_pct": 35.1,
+          "upside_pct": 36.0,
           "date": "2026-10-30",
           "source": "Pareto Research (i november-porteføljen)"
         },
@@ -4158,7 +4177,7 @@
           "broker": "Nordea",
           "rating": "KJØP",
           "target": 420.0,
-          "upside_pct": 32.0,
+          "upside_pct": 32.9,
           "date": "2026-10-19",
           "source": "Investorprat / Placera"
         },
@@ -4166,7 +4185,7 @@
           "broker": "Arctic Securities",
           "rating": "HOLD",
           "target": 400.0,
-          "upside_pct": 25.7,
+          "upside_pct": 26.5,
           "date": "2026-11-02",
           "source": "Investorprat"
         },
@@ -4174,7 +4193,7 @@
           "broker": "SB1 Markets",
           "rating": "KJØP",
           "target": 395.0,
-          "upside_pct": 24.1,
+          "upside_pct": 25.0,
           "date": "2026-11-10",
           "source": "Börskollen / Investorprat"
         },
@@ -4182,7 +4201,7 @@
           "broker": "Fearnley Securities",
           "rating": "HOLD",
           "target": 365.0,
-          "upside_pct": 14.7,
+          "upside_pct": 15.5,
           "date": "2026-11-03",
           "source": "Investorprat"
         },
@@ -4190,7 +4209,7 @@
           "broker": "ABG Sundal Collier",
           "rating": "HOLD",
           "target": 325.0,
-          "upside_pct": 2.1,
+          "upside_pct": 2.8,
           "date": "2026-11-20",
           "source": "Finansavisen (oppgradert til Hold)"
         },
@@ -4198,14 +4217,14 @@
           "broker": "SEB",
           "rating": "HOLD",
           "target": 318.0,
-          "upside_pct": -0.1,
+          "upside_pct": 0.6,
           "date": "2026-11-10",
           "source": "Börskollen / Investorprat"
         }
       ],
-      "prev_close": 319.4,
-      "day_change_pct": -0.34,
-      "price_updated_at": "2026-12-10 07:46 CET",
+      "prev_close": 318.3,
+      "day_change_pct": -0.69,
+      "price_updated_at": "2026-12-10 10:23 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -4218,8 +4237,8 @@
           },
           {
             "name": "Des",
-            "avg_pct": 5.34,
-            "win_rate_pct": 60,
+            "avg_pct": 5.27,
+            "win_rate_pct": 50,
             "count": 10
           }
         ],
@@ -4238,7 +4257,7 @@
           }
         ],
         "best_3m_window": "Jul–Sep (+7.0 %)",
-        "weakest_3m_window": "Nov–Jan (-0.2 %)",
+        "weakest_3m_window": "Nov–Jan (-0.3 %)",
         "months": [
           {
             "month": 1,
@@ -4331,9 +4350,9 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 5.34,
-            "median_pct": 3.57,
-            "win_rate_pct": 60,
+            "avg_pct": 5.27,
+            "median_pct": 3.23,
+            "win_rate_pct": 50,
             "count": 10
           }
         ],
@@ -4349,7 +4368,7 @@
       "in_portfolio": false,
       "shares": 0,
       "gav": 0,
-      "price": 391.1,
+      "price": 389.9,
       "value_nok": 0.0,
       "weight_pct": 0.0,
       "rule_status": "Overvåkes",
@@ -4360,7 +4379,7 @@
           "broker": "Nordea",
           "rating": "KJØP",
           "target": 480.0,
-          "upside_pct": 22.7,
+          "upside_pct": 23.1,
           "date": "2026-10-19",
           "source": "Placera / Finwire"
         },
@@ -4368,7 +4387,7 @@
           "broker": "Pareto Securities",
           "rating": "HOLD",
           "target": 430.0,
-          "upside_pct": 9.9,
+          "upside_pct": 10.3,
           "date": "2026-10-30",
           "source": "Pareto Research History"
         },
@@ -4376,7 +4395,7 @@
           "broker": "ABG Sundal Collier",
           "rating": "SELG",
           "target": 360.0,
-          "upside_pct": -8.0,
+          "upside_pct": -7.7,
           "date": "2026-11-20",
           "source": "Finansavisen"
         },
@@ -4384,14 +4403,14 @@
           "broker": "SEB",
           "rating": "SELG",
           "target": 356.0,
-          "upside_pct": -9.0,
+          "upside_pct": -8.7,
           "date": "2026-11-10",
           "source": "Börskollen / Finwire"
         }
       ],
-      "prev_close": 394.7,
-      "day_change_pct": -0.91,
-      "price_updated_at": "2026-12-10 07:46 CET",
+      "prev_close": 391.1,
+      "day_change_pct": -0.31,
+      "price_updated_at": "2026-12-10 10:23 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -4517,9 +4536,9 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 0.59,
+            "avg_pct": 0.56,
             "median_pct": 2.92,
-            "win_rate_pct": 70,
+            "win_rate_pct": 60,
             "count": 10
           }
         ],
@@ -4535,7 +4554,7 @@
       "in_portfolio": false,
       "shares": 0,
       "gav": 0,
-      "price": 388.0,
+      "price": 387.4,
       "value_nok": 0.0,
       "weight_pct": 0.0,
       "rule_status": "Overvåkes",
@@ -4546,7 +4565,7 @@
           "broker": "DNB Carnegie",
           "rating": "KJØP",
           "target": 400.0,
-          "upside_pct": 3.1,
+          "upside_pct": 3.3,
           "date": "2026-08-18",
           "source": "Investorprat"
         },
@@ -4554,7 +4573,7 @@
           "broker": "Fearnley Securities",
           "rating": "KJØP",
           "target": 390.0,
-          "upside_pct": 0.5,
+          "upside_pct": 0.7,
           "date": "2026-11-20",
           "source": "Finansavisen / TDN Direkt"
         },
@@ -4562,7 +4581,7 @@
           "broker": "SEB",
           "rating": "HOLD",
           "target": 348.0,
-          "upside_pct": -10.3,
+          "upside_pct": -10.2,
           "date": "2026-11-10",
           "source": "Börskollen"
         },
@@ -4570,7 +4589,7 @@
           "broker": "ABG Sundal Collier",
           "rating": "HOLD",
           "target": 335.0,
-          "upside_pct": -13.7,
+          "upside_pct": -13.5,
           "date": "2026-10-08",
           "source": "Investorprat"
         },
@@ -4578,7 +4597,7 @@
           "broker": "SB1 Markets",
           "rating": "HOLD",
           "target": 315.0,
-          "upside_pct": -18.8,
+          "upside_pct": -18.7,
           "date": "2026-11-04",
           "source": "Investorprat"
         },
@@ -4586,14 +4605,14 @@
           "broker": "Pareto Securities",
           "rating": "HOLD",
           "target": 290.0,
-          "upside_pct": -25.3,
+          "upside_pct": -25.1,
           "date": "2026-11-20",
           "source": "Finansavisen / TDN Direkt"
         }
       ],
-      "prev_close": 377.6,
-      "day_change_pct": 2.75,
-      "price_updated_at": "2026-12-10 07:46 CET",
+      "prev_close": 388.0,
+      "day_change_pct": -0.15,
+      "price_updated_at": "2026-12-10 10:23 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -4719,8 +4738,8 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 3.45,
-            "median_pct": 2.65,
+            "avg_pct": 3.43,
+            "median_pct": 2.57,
             "win_rate_pct": 60,
             "count": 10
           }
@@ -4737,7 +4756,7 @@
       "in_portfolio": false,
       "shares": 0,
       "gav": 0,
-      "price": 92.15,
+      "price": 92.4,
       "value_nok": 0.0,
       "weight_pct": 0.0,
       "rule_status": "Kandidat",
@@ -4748,7 +4767,7 @@
           "broker": "Pareto Securities",
           "rating": "KJØP",
           "target": 130.0,
-          "upside_pct": 41.1,
+          "upside_pct": 40.7,
           "date": "2026-11-02",
           "source": "Pareto Research (i november-porteføljen)"
         },
@@ -4756,14 +4775,14 @@
           "broker": "Arctic Securities",
           "rating": "KJØP",
           "target": 128.0,
-          "upside_pct": 38.9,
+          "upside_pct": 38.5,
           "date": "2026-10-22",
           "source": "Placera / Finwire"
         }
       ],
-      "prev_close": 91.95,
-      "day_change_pct": 0.22,
-      "price_updated_at": "2026-12-10 07:46 CET",
+      "prev_close": 92.15,
+      "day_change_pct": 0.27,
+      "price_updated_at": "2026-12-10 10:23 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -4889,8 +4908,8 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 1.93,
-            "median_pct": 0.32,
+            "avg_pct": 1.96,
+            "median_pct": 0.45,
             "win_rate_pct": 50,
             "count": 10
           }
@@ -4907,7 +4926,7 @@
       "in_portfolio": false,
       "shares": 0,
       "gav": 0,
-      "price": 95.05,
+      "price": 95.3,
       "value_nok": 0.0,
       "weight_pct": 0.0,
       "rule_status": "Kandidat",
@@ -4918,7 +4937,7 @@
           "broker": "SEB",
           "rating": "KJØP",
           "target": 113.0,
-          "upside_pct": 18.9,
+          "upside_pct": 18.6,
           "date": "2026-11-19",
           "source": "Placera / Finwire"
         },
@@ -4926,7 +4945,7 @@
           "broker": "Arctic Securities",
           "rating": "KJØP",
           "target": 111.0,
-          "upside_pct": 16.8,
+          "upside_pct": 16.5,
           "date": "2026-11-19",
           "source": "Placera / Finwire"
         },
@@ -4934,14 +4953,14 @@
           "broker": "DNB Carnegie",
           "rating": "HOLD",
           "target": 95.0,
-          "upside_pct": -0.1,
+          "upside_pct": -0.3,
           "date": "2026-11-19",
           "source": "Placera / Finwire"
         }
       ],
-      "prev_close": 91.45,
-      "day_change_pct": 3.94,
-      "price_updated_at": "2026-12-10 07:46 CET",
+      "prev_close": 95.05,
+      "day_change_pct": 0.26,
+      "price_updated_at": "2026-12-10 10:23 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 8,
@@ -5067,8 +5086,8 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": -1.38,
-            "median_pct": 0.78,
+            "avg_pct": -1.34,
+            "median_pct": 0.91,
             "win_rate_pct": 50,
             "count": 8
           }
@@ -5085,7 +5104,7 @@
       "in_portfolio": false,
       "shares": 0,
       "gav": 0,
-      "price": 231.6,
+      "price": 229.6,
       "value_nok": 0.0,
       "weight_pct": 0.0,
       "rule_status": "Kandidat",
@@ -5096,14 +5115,14 @@
           "broker": "Pareto Securities",
           "rating": "KJØP",
           "target": 320.0,
-          "upside_pct": 38.2,
+          "upside_pct": 39.4,
           "date": "2026-11-02",
           "source": "Finansavisen (i november-porteføljen)"
         }
       ],
-      "prev_close": 235.6,
-      "day_change_pct": -1.7,
-      "price_updated_at": "2026-12-10 07:46 CET",
+      "prev_close": 231.6,
+      "day_change_pct": -0.86,
+      "price_updated_at": "2026-12-10 10:23 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -5136,7 +5155,7 @@
           }
         ],
         "best_3m_window": "Mai–Jul (+13.1 %)",
-        "weakest_3m_window": "Des–Feb (-8.7 %)",
+        "weakest_3m_window": "Des–Feb (-8.8 %)",
         "months": [
           {
             "month": 1,
@@ -5229,8 +5248,8 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": -0.68,
-            "median_pct": 0.19,
+            "avg_pct": -0.76,
+            "median_pct": -0.24,
             "win_rate_pct": 50,
             "count": 10
           }
@@ -5247,7 +5266,7 @@
       "in_portfolio": false,
       "shares": 0,
       "gav": 0,
-      "price": 184.7,
+      "price": 185.3,
       "value_nok": 0.0,
       "weight_pct": 0.0,
       "rule_status": "Overvåkes",
@@ -5258,7 +5277,7 @@
           "broker": "Pareto Securities",
           "rating": "KJØP",
           "target": 245.0,
-          "upside_pct": 32.6,
+          "upside_pct": 32.2,
           "date": "2026-11-13",
           "source": "Finansavisen (etter sterke Q3-tall)"
         },
@@ -5266,14 +5285,14 @@
           "broker": "DNB Carnegie",
           "rating": "HOLD",
           "target": 187.0,
-          "upside_pct": 1.2,
+          "upside_pct": 0.9,
           "date": "2026-11-17",
           "source": "Finansavisen / TDN Direkt"
         }
       ],
-      "prev_close": 178.5,
-      "day_change_pct": 3.47,
-      "price_updated_at": "2026-12-10 07:46 CET",
+      "prev_close": 184.7,
+      "day_change_pct": 0.32,
+      "price_updated_at": "2026-12-10 10:23 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 8,
@@ -5399,8 +5418,8 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 3.81,
-            "median_pct": 2.64,
+            "avg_pct": 3.85,
+            "median_pct": 2.8,
             "win_rate_pct": 62,
             "count": 8
           }
@@ -5417,7 +5436,7 @@
       "in_portfolio": false,
       "shares": 0,
       "gav": 0,
-      "price": 236.2,
+      "price": 236.4,
       "rule_status": "Kandidat",
       "portfolio_action": "KANDIDAT",
       "portfolio_rationale": "Kjøp hos SEB (250 NOK) og inne i DNB Carnegies ukesportefølje.",
@@ -5434,7 +5453,7 @@
           "broker": "Pareto Securities",
           "rating": "HOLD",
           "target": 230.0,
-          "upside_pct": -2.6,
+          "upside_pct": -2.7,
           "date": "2026-11-04",
           "source": "Pareto Research History"
         }
@@ -5563,17 +5582,17 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 2.09,
-            "median_pct": 1.31,
+            "avg_pct": 2.1,
+            "median_pct": 1.35,
             "win_rate_pct": 60,
             "count": 10
           }
         ],
         "summary_no": "Basert på 10 år med kursdata har Sep (+3.7 %, positiv i 70 % av årene) og Mar (+3.2 %) vært de historisk sterkeste månedene, mens Mai (-3.8 %) og Aug (-3.4 %) har vært svakest. Beste 3-månedersperiode historisk er Sep–Nov (+5.4 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       },
-      "prev_close": 231.0,
-      "day_change_pct": 2.25,
-      "price_updated_at": "2026-12-10 07:46 CET",
+      "prev_close": 236.2,
+      "day_change_pct": 0.08,
+      "price_updated_at": "2026-12-10 10:23 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -5587,7 +5606,7 @@
       "in_portfolio": false,
       "shares": 0,
       "gav": 0,
-      "price": 90.7,
+      "price": 91.6,
       "rule_status": "Kandidat",
       "portfolio_action": "KANDIDAT",
       "portfolio_rationale": "Tatt inn i DNB Carnegies ukesportefølje 09.11.2026 etter kursfall på Q3-tallene.",
@@ -5596,7 +5615,7 @@
           "broker": "DNB Carnegie",
           "rating": "HOLD",
           "target": 103.0,
-          "upside_pct": 13.6,
+          "upside_pct": 12.4,
           "date": "2026-11-09",
           "source": "Finansavisen / TDN Direkt (i DNB Carnegies ukesportefølje)"
         },
@@ -5604,7 +5623,7 @@
           "broker": "Pareto Securities",
           "rating": "HOLD",
           "target": 90.44,
-          "upside_pct": -0.3,
+          "upside_pct": -1.3,
           "date": "2026-10-23",
           "source": "Pareto Research History"
         }
@@ -5639,7 +5658,7 @@
             "count": 10
           }
         ],
-        "best_3m_window": "Nov–Jan (+19.0 %)",
+        "best_3m_window": "Nov–Jan (+19.1 %)",
         "weakest_3m_window": "Jul–Sep (-2.7 %)",
         "months": [
           {
@@ -5733,17 +5752,17 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 1.75,
+            "avg_pct": 1.85,
             "median_pct": -2.52,
             "win_rate_pct": 40,
             "count": 10
           }
         ],
-        "summary_no": "Basert på 10 år med kursdata har Jan (+8.7 %, positiv i 90 % av årene) og Nov (+8.6 %) vært de historisk sterkeste månedene, mens Aug (-2.1 %) og Jul (-1.3 %) har vært svakest. Beste 3-månedersperiode historisk er Nov–Jan (+19.0 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
+        "summary_no": "Basert på 10 år med kursdata har Jan (+8.7 %, positiv i 90 % av årene) og Nov (+8.6 %) vært de historisk sterkeste månedene, mens Aug (-2.1 %) og Jul (-1.3 %) har vært svakest. Beste 3-månedersperiode historisk er Nov–Jan (+19.1 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       },
-      "prev_close": 90.2,
-      "day_change_pct": 0.55,
-      "price_updated_at": "2026-12-10 07:46 CET",
+      "prev_close": 90.7,
+      "day_change_pct": 0.99,
+      "price_updated_at": "2026-12-10 10:23 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -5757,7 +5776,7 @@
       "in_portfolio": false,
       "shares": 0,
       "gav": 0,
-      "price": 147.0,
+      "price": 145.9,
       "rule_status": "Kandidat",
       "portfolio_action": "KANDIDAT",
       "portfolio_rationale": "Petrobras-forlengelser for tre PLSV-fartøy til 2032; Kjøp hos DNB Carnegie og Fearnley.",
@@ -5766,7 +5785,7 @@
           "broker": "DNB Carnegie",
           "rating": "KJØP",
           "target": 150.0,
-          "upside_pct": 2.0,
+          "upside_pct": 2.8,
           "date": "2026-11-09",
           "source": "DNB Nyheter"
         },
@@ -5774,7 +5793,7 @@
           "broker": "Fearnley Securities",
           "rating": "KJØP",
           "target": 148.0,
-          "upside_pct": 0.7,
+          "upside_pct": 1.4,
           "date": "2026-08-10",
           "source": "Finansavisen"
         }
@@ -5809,7 +5828,7 @@
             "count": 3
           }
         ],
-        "best_3m_window": "Des–Feb (+23.8 %)",
+        "best_3m_window": "Des–Feb (+23.6 %)",
         "weakest_3m_window": "Aug–Okt (-1.0 %)",
         "months": [
           {
@@ -5903,17 +5922,17 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 8.19,
+            "avg_pct": 8.0,
             "median_pct": 6.83,
-            "win_rate_pct": 100,
+            "win_rate_pct": 75,
             "count": 4
           }
         ],
-        "summary_no": "Basert på 4 år med kursdata har Jun (+11.0 %, positiv i 100 % av årene) og Feb (+8.4 %) vært de historisk sterkeste månedene, mens Aug (-2.4 %) og Mai (-1.6 %) har vært svakest. Beste 3-månedersperiode historisk er Des–Feb (+23.8 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
+        "summary_no": "Basert på 4 år med kursdata har Jun (+11.0 %, positiv i 100 % av årene) og Feb (+8.4 %) vært de historisk sterkeste månedene, mens Aug (-2.4 %) og Mai (-1.6 %) har vært svakest. Beste 3-månedersperiode historisk er Des–Feb (+23.6 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       },
-      "prev_close": 143.0,
-      "day_change_pct": 2.8,
-      "price_updated_at": "2026-12-10 07:46 CET",
+      "prev_close": 147.0,
+      "day_change_pct": -0.75,
+      "price_updated_at": "2026-12-10 10:23 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -5927,7 +5946,7 @@
       "in_portfolio": false,
       "shares": 0,
       "gav": 0,
-      "price": 63.02,
+      "price": 63.22,
       "rule_status": "Kandidat",
       "portfolio_action": "KANDIDAT",
       "portfolio_rationale": "Inne i Paretos månedsportefølje for november 2026.",
@@ -5936,14 +5955,14 @@
           "broker": "Pareto Securities",
           "rating": "KJØP",
           "target": 80.0,
-          "upside_pct": 26.9,
+          "upside_pct": 26.5,
           "date": "2026-11-02",
           "source": "Pareto Research History (i november-porteføljen)"
         }
       ],
-      "prev_close": 59.62,
-      "day_change_pct": 5.7,
-      "price_updated_at": "2026-12-10 07:46 CET",
+      "prev_close": 63.02,
+      "day_change_pct": 0.32,
+      "price_updated_at": "2026-12-10 10:23 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0,
@@ -6071,8 +6090,8 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 5.03,
-            "median_pct": 5.03,
+            "avg_pct": 5.37,
+            "median_pct": 5.37,
             "win_rate_pct": 100,
             "count": 1
           }
@@ -6089,7 +6108,7 @@
       "in_portfolio": false,
       "shares": 0,
       "gav": 0,
-      "price": 108.0,
+      "price": 107.6,
       "rule_status": "Kandidat",
       "portfolio_action": "KANDIDAT",
       "portfolio_rationale": "Inne i Paretos månedsportefølje for november 2026.",
@@ -6098,7 +6117,7 @@
           "broker": "Pareto Securities",
           "rating": "KJØP",
           "target": 120.0,
-          "upside_pct": 11.1,
+          "upside_pct": 11.5,
           "date": "2026-11-03",
           "source": "Pareto Research History (i november-porteføljen)"
         }
@@ -6227,17 +6246,17 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 2.76,
-            "median_pct": 0.75,
+            "avg_pct": 2.72,
+            "median_pct": 0.57,
             "win_rate_pct": 60,
             "count": 10
           }
         ],
         "summary_no": "Basert på 10 år med kursdata har Jul (+7.3 %, positiv i 70 % av årene) og Nov (+6.3 %) vært de historisk sterkeste månedene, mens Feb (-2.4 %) og Mai (-0.9 %) har vært svakest. Beste 3-månedersperiode historisk er Nov–Jan (+14.0 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       },
-      "prev_close": 107.0,
-      "day_change_pct": 0.93,
-      "price_updated_at": "2026-12-10 07:46 CET",
+      "prev_close": 108.0,
+      "day_change_pct": -0.37,
+      "price_updated_at": "2026-12-10 10:23 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -6251,7 +6270,7 @@
       "in_portfolio": false,
       "shares": 0,
       "gav": 0,
-      "price": 25.3,
+      "price": 24.98,
       "rule_status": "Kandidat",
       "portfolio_action": "KANDIDAT",
       "portfolio_rationale": "Inne i Paretos november-portefølje (~11–13 % FCF-yield 2027–2028e).",
@@ -6260,7 +6279,7 @@
           "broker": "Pareto Securities",
           "rating": "KJØP",
           "target": 35.0,
-          "upside_pct": 38.3,
+          "upside_pct": 40.1,
           "date": "2026-11-04",
           "source": "Pareto Research History (i november-porteføljen)"
         }
@@ -6389,7 +6408,7 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": -0.24,
+            "avg_pct": -0.42,
             "median_pct": 1.74,
             "win_rate_pct": 57,
             "count": 7
@@ -6397,9 +6416,9 @@
         ],
         "summary_no": "Basert på 7 år med kursdata har Jun (+9.4 %, positiv i 100 % av årene) og Apr (+4.8 %) vært de historisk sterkeste månedene, mens Aug (-6.9 %) og Mai (-5.6 %) har vært svakest. Beste 3-månedersperiode historisk er Apr–Jun (+8.7 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       },
-      "prev_close": 24.78,
-      "day_change_pct": 2.1,
-      "price_updated_at": "2026-12-10 07:46 CET",
+      "prev_close": 25.3,
+      "day_change_pct": -1.26,
+      "price_updated_at": "2026-12-10 10:23 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -6413,7 +6432,7 @@
       "in_portfolio": false,
       "shares": 0,
       "gav": 0,
-      "price": 384.5,
+      "price": 383.6,
       "rule_status": "Overvåkes",
       "portfolio_action": "OVERBLIKK",
       "portfolio_rationale": "Uenighet blant meglerhusene: Kjøp hos Pareto (500 NOK), Hold hos SEB (420 NOK) og Selg hos DNB Carnegie (350 NOK).",
@@ -6422,7 +6441,7 @@
           "broker": "Pareto Securities",
           "rating": "KJØP",
           "target": 500.0,
-          "upside_pct": 30.0,
+          "upside_pct": 30.3,
           "date": "2026-10-23",
           "source": "Finansavisen / TDN Direkt"
         },
@@ -6430,7 +6449,7 @@
           "broker": "SEB",
           "rating": "HOLD",
           "target": 420.0,
-          "upside_pct": 9.2,
+          "upside_pct": 9.5,
           "date": "2026-10-08",
           "source": "Finansavisen / TDN Direkt"
         },
@@ -6438,7 +6457,7 @@
           "broker": "DNB Carnegie",
           "rating": "SELG",
           "target": 350.0,
-          "upside_pct": -9.0,
+          "upside_pct": -8.8,
           "date": "2026-10-23",
           "source": "Finansavisen / TDN Direkt"
         }
@@ -6454,7 +6473,7 @@
           },
           {
             "name": "Des",
-            "avg_pct": 2.79,
+            "avg_pct": 2.77,
             "win_rate_pct": 60,
             "count": 10
           }
@@ -6567,7 +6586,7 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 2.79,
+            "avg_pct": 2.77,
             "median_pct": 2.4,
             "win_rate_pct": 60,
             "count": 10
@@ -6575,9 +6594,9 @@
         ],
         "summary_no": "Basert på 10 år med kursdata har Jun (+4.0 %, positiv i 80 % av årene) og Des (+2.8 %) vært de historisk sterkeste månedene, mens Mai (-2.9 %) og Okt (-1.5 %) har vært svakest. Beste 3-månedersperiode historisk er Des–Feb (+4.1 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       },
-      "prev_close": 390.6,
-      "day_change_pct": -1.56,
-      "price_updated_at": "2026-12-10 07:46 CET",
+      "prev_close": 384.5,
+      "day_change_pct": -0.23,
+      "price_updated_at": "2026-12-10 10:23 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -6745,9 +6764,9 @@
         ],
         "summary_no": "Basert på 10 år med kursdata har Feb (+1.8 %, positiv i 60 % av årene) og Nov (+1.6 %) vært de historisk sterkeste månedene, mens Jan (-1.1 %) og Mar (-0.9 %) har vært svakest. Beste 3-månedersperiode historisk er Okt–Des (+3.0 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       },
-      "prev_close": 110.8,
-      "day_change_pct": -1.62,
-      "price_updated_at": "2026-12-10 07:46 CET",
+      "prev_close": 109.0,
+      "day_change_pct": 0.0,
+      "price_updated_at": "2026-12-10 10:23 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -6761,7 +6780,7 @@
       "in_portfolio": false,
       "shares": 0,
       "gav": 0,
-      "price": 45.24,
+      "price": 45.0,
       "rule_status": "Overvåkes",
       "portfolio_action": "UNNGÅ",
       "portfolio_rationale": "Kjøp hos Nordea (62 NOK), men Selg hos ABG (45 NOK) og SEB (41 NOK).",
@@ -6770,7 +6789,7 @@
           "broker": "Nordea",
           "rating": "KJØP",
           "target": 62.0,
-          "upside_pct": 37.0,
+          "upside_pct": 37.8,
           "date": "2026-10-19",
           "source": "Placera / Finwire"
         },
@@ -6778,7 +6797,7 @@
           "broker": "ABG Sundal Collier",
           "rating": "SELG",
           "target": 45.0,
-          "upside_pct": -0.5,
+          "upside_pct": 0.0,
           "date": "2026-11-20",
           "source": "Finansavisen"
         },
@@ -6786,7 +6805,7 @@
           "broker": "SEB",
           "rating": "SELG",
           "target": 41.0,
-          "upside_pct": -9.4,
+          "upside_pct": -8.9,
           "date": "2026-11-10",
           "source": "Börskollen / Finwire"
         }
@@ -6822,7 +6841,7 @@
           }
         ],
         "best_3m_window": "Feb–Apr (+11.5 %)",
-        "weakest_3m_window": "Okt–Des (-10.8 %)",
+        "weakest_3m_window": "Okt–Des (-10.9 %)",
         "months": [
           {
             "month": 1,
@@ -6915,17 +6934,17 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": -2.02,
+            "avg_pct": -2.13,
             "median_pct": -1.45,
-            "win_rate_pct": 40,
+            "win_rate_pct": 20,
             "count": 5
           }
         ],
         "summary_no": "Basert på 5 år med kursdata har Feb (+11.4 %, positiv i 75 % av årene) og Sep (+8.9 %) vært de historisk sterkeste månedene, mens Okt (-6.8 %) og Aug (-5.1 %) har vært svakest. Beste 3-månedersperiode historisk er Feb–Apr (+11.5 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       },
-      "prev_close": 45.01,
-      "day_change_pct": 0.51,
-      "price_updated_at": "2026-12-10 07:46 CET",
+      "prev_close": 45.24,
+      "day_change_pct": -0.53,
+      "price_updated_at": "2026-12-10 10:23 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -6939,7 +6958,7 @@
       "in_portfolio": false,
       "shares": 0,
       "gav": 0,
-      "price": 293.4,
+      "price": 290.8,
       "rule_status": "Overvåkes",
       "portfolio_action": "OVERBLIKK",
       "portfolio_rationale": "Hold hos Pareto (280 NOK).",
@@ -6948,7 +6967,7 @@
           "broker": "Pareto Securities",
           "rating": "HOLD",
           "target": 280.0,
-          "upside_pct": -4.6,
+          "upside_pct": -3.7,
           "date": "2026-10-26",
           "source": "Pareto Research History"
         }
@@ -6984,7 +7003,7 @@
           }
         ],
         "best_3m_window": "Sep–Nov (+6.4 %)",
-        "weakest_3m_window": "Des–Feb (-2.6 %)",
+        "weakest_3m_window": "Des–Feb (-2.7 %)",
         "months": [
           {
             "month": 1,
@@ -7077,23 +7096,33 @@
           {
             "month": 12,
             "name": "Des",
-            "avg_pct": 0.48,
-            "median_pct": 0.57,
+            "avg_pct": 0.39,
+            "median_pct": 0.13,
             "win_rate_pct": 50,
             "count": 10
           }
         ],
         "summary_no": "Basert på 10 år med kursdata har Nov (+3.0 %, positiv i 90 % av årene) og Okt (+2.5 %) vært de historisk sterkeste månedene, mens Feb (-2.3 %) og Aug (-1.2 %) har vært svakest. Beste 3-månedersperiode historisk er Sep–Nov (+6.4 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       },
-      "prev_close": 294.6,
-      "day_change_pct": -0.41,
-      "price_updated_at": "2026-12-10 07:46 CET",
+      "prev_close": 293.4,
+      "day_change_pct": -0.89,
+      "price_updated_at": "2026-12-10 10:23 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
     }
   ],
   "news_feed": [
+    {
+      "published": "2026-12-10",
+      "source": "DNB",
+      "broker": null,
+      "title": "DNB Carnegies anbefaling på nordisk lavpris detaljhandel - DNB",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNdFRMaU1ORnVLb19uVV9xNzhQM284MTAyRGFUd20xSy1weDZYUTdqZ1NSTFBCMmtSMDRMbW1jaW85UjYxYmg2eG9zTmMzVGl5UFhaSkRsUHFieEFmZF9ucFFOTktfd25lb3hXSmcwV3JXTVhzVFl4UmRRU0xTRWtTd3pRNEVYTlJzZ2ROd2dkOW5uVWdkRDdYTG5BRmxOaXZJV0U5SVFLbw?oc=5",
+      "detected_ticker": "DNB.OL",
+      "detected_rating": null,
+      "detected_target": null
+    },
     {
       "published": "2026-12-09",
       "source": "E24 Børs og Finans RSS",
@@ -7121,6 +7150,16 @@
       "title": "DNB Carnegies anbefaling på Biogaia og Vestas - DNB",
       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPNnhxd091RjVMREhPYWt1b2IxcDlKaGRRa3dIS1RRTEZzai1yNFdEUThkSm5weFVOeG91T2xWMFZORXpicmtCME9wcFprSGliamY3SlhtcGNGVXF3VkNoSzNiMkIzc2dYUEVNNDNJcHh2NnNjT0JtMHV4aE5ILVpVemhVSHk4cUtKSlgtc0NOcDdMV0d0eW04SA?oc=5",
       "detected_ticker": "DNB.OL",
+      "detected_rating": null,
+      "detected_target": null
+    },
+    {
+      "published": "2026-12-08",
+      "source": "Traders Union",
+      "broker": "SB1 Markets",
+      "title": "SB1 Markets løfter oljeserviceaksjer, nedgraderer Equinor foran neste år - Traders Union",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPb1ZwdVZ0SjZqTzJvdEl2UDZJQVZyRWpjdXhoQjFmMUlxYTFid0xtTzE5RWhiR2NnOFRKekNsd0hlWkdaV21uNms5SGcwTEstSmZTMWdlQ1lhSHkxQUp6VXVpX2x4NC0weU1RalFUYjJnaWI2bWU4MW9DeWt5QmQtd0pjUzczdWh6dXNhNmF5Ui1ORHEzTUtF?oc=5",
+      "detected_ticker": "EQNR.OL",
       "detected_rating": null,
       "detected_target": null
     },
@@ -7305,6 +7344,26 @@
       "detected_target": null
     },
     {
+      "published": "2026-11-25",
+      "source": "Finansavisen",
+      "broker": "Pareto Securities",
+      "title": "TOMRA: ABG NEDGRADERER TIL HOLD, PARETO OG ARCTIC SENKER KURSMÅL - Finansavisen",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbnJRX3Z6YzhWWC1ZRU5xalpzOUg0RUNsc3dGQUZEMjVTOW1NeHM2ZU9XTU9QQWNwQXFvSkFIOW5QaUVfZkwwdkZla0RudnhleEtrX090TTNxOE00YllLRnYzV091N21EOWwtaU5MNnpkVjFUMWNnZ2F0djZMY0JfUUU5VjU0UU0zZ0pVOThkYjZJYzhXQm1vdWRtMEFJUmZjMHlJamVxUFRHUkktTGt1ZllYWjI?oc=5",
+      "detected_ticker": null,
+      "detected_rating": "HOLD",
+      "detected_target": null
+    },
+    {
+      "published": "2026-11-25",
+      "source": "Finansavisen",
+      "broker": "DNB Carnegie",
+      "title": "GRIEG SEAFOOD: DNB CARNEGIE NEDGRADERER TIL HOLD, KURSMÅL 23 (30) - Finansavisen",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQNVBiUVB3Yi1WTVgyWTB2ZFBLTXFWV1ZBeC12aExrck1PUnllNDhxUHhLQzNuMGlRVWxtQTRzZXppNkxMSEhJVENUNzVkek12ZEg3OTBUN3VyWUZtUElKMGd0YktIdHJScUJTN2NqNUVzR3R0NGkxUU5PSFMwT3FycDI5d1lqMjI3TGtiMVFRZGlIY0JTWHVEVm5vcUo1YnE5X0pGV1FSMjF5ZUxYSW1ocEw1cw?oc=5",
+      "detected_ticker": "DNB.OL",
+      "detected_rating": "HOLD",
+      "detected_target": 23.0
+    },
+    {
       "published": "2026-11-24",
       "source": "E24 Børs og Finans RSS",
       "broker": null,
@@ -7435,6 +7494,16 @@
       "detected_target": null
     },
     {
+      "published": "2026-11-20",
+      "source": "Finansavisen",
+      "broker": "SB1 Markets",
+      "title": "SUBSEA 7: SB1 MARKETS OPPGRADERER TIL KJØP, KURSMÅL 375 (315) - Finansavisen",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNV9wLTRIOG5tUkVIQUwtTVA2bGVOWFdOOWNraUUwaGFfQjg1a1BzcFJOc3Z1TlI0Mko0Q29adXh2aGZjUVhCOEJxU3hieHhRZW5ac21ERTdMUmNBQVJySl9WQWlGMFBMS2JBcndtMWpUcW1VQ0ZMbFR2R2ItaWZiR0lITlF0Rmc0MWNIYlhMZlM3aTR5dG11M1ZBdTJ6TlJLY2FXU0twNHdBaGFVVmc?oc=5",
+      "detected_ticker": null,
+      "detected_rating": "KJØP",
+      "detected_target": 375.0
+    },
+    {
       "published": "2026-11-19",
       "source": "DNB",
       "broker": null,
@@ -7443,68 +7512,18 @@
       "detected_ticker": "DNB.OL",
       "detected_rating": null,
       "detected_target": null
-    },
-    {
-      "published": "2026-11-19",
-      "source": "Finansavisen",
-      "broker": "ABG Sundal Collier",
-      "title": "Hafnia: Tre meglerhus nedjusterer kursmål, ABG oppjusterer - Finansavisen",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPN0w2ZTVyc1dXX2pUYThTRnZRcnBrVVU5WHZkQ3psa250WWN3bFk2WnQ4QUpfWVJ5N3VwZF9NcE55M3oxTTZhNW5SS3E4bUpOOVJxX0hDM28zRmdzMVNHQ3JEM3M3X0pXRE9ITmVOTVVFbWNzaktnWl9fM0x3RjdKM2hkM3NINU9wUms1WHl2NC1nd3VDVzFJeGwxQ1U4WXJNLWtjazlIQllobXM5?oc=5",
-      "detected_ticker": "HAFNI.OL",
-      "detected_rating": null,
-      "detected_target": null
-    },
-    {
-      "published": "2026-11-18",
-      "source": "iLaks",
-      "broker": null,
-      "title": "Høvler ned Grieg-kursmål etter algetap - iLaks",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBXektUVDF4a3Y5akh0b3NDbXZOLVoyaDdXekk0TkNBM3l5UVJKcnlVRG01Nl9sMWUyd1hlWVBzM0oyWnZMcG5NVUVocjQ2dURyTG5TREFJNGl6RjJKMHpVb2U3TVo2Nm8?oc=5",
-      "detected_ticker": null,
-      "detected_rating": null,
-      "detected_target": null
-    },
-    {
-      "published": "2026-11-18",
-      "source": "Finansavisen",
-      "broker": "Fearnley Securities",
-      "title": "GRIEG SEAFOOD: FEARNLEY SECURITIES NEDGRADERER TIL HOLD, KURSMÅL 24 (30) - Finansavisen",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNcXhESVY4YnVXbGZMNmdVWHZIMDRKVmU4SEhQRFNURVhwOVhvVGtFLUNsMHJ2eF9DMmxCN0NJUkxSb2pCMzNDMm5tbG1CUFA4WTQ1YmNEcmJkaUNMa1RBdmN1UmZMMkdTRms1VkJjc1JDMHBYcW9aRk1PQlFPd0F6U3dMVjFTaS1nQldVc29JVElKVHo3UFZlTERaQ20yc2dJNTBfMFRrNHNTakdjWjNGLVVSZ2laLTFrSUtvRQ?oc=5",
-      "detected_ticker": null,
-      "detected_rating": "HOLD",
-      "detected_target": 24.0
-    },
-    {
-      "published": "2026-11-17",
-      "source": "DNB",
-      "broker": null,
-      "title": "DNB Carnegies anbefaling på FLSmidth og SKF - DNB",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOc2VuUl9YYkh1dVJqSXAyNzV2OG9HbkZQVHZxMjUxQV9GQUZnbWhTa1NGM205MnlKZklKNEVKaENnZ0J4UExENDh2YjN1eUIyNFBjTmZmSnE3c2hGc05ndlFhbFh6SUZKQlk5Y0h0MzNqQlUzdXltejU4SlRBNVZkTUVMWWg3Y25Wb0RONmR3OGlPcmpaM0E?oc=5",
-      "detected_ticker": "DNB.OL",
-      "detected_rating": null,
-      "detected_target": null
-    },
-    {
-      "published": "2026-11-17",
-      "source": "Finansavisen",
-      "broker": "DNB Carnegie",
-      "title": "NORBIT: DNB CARNEGIE NEDGRADERER TIL HOLD, KURSMÅL 187 (184) - Finansavisen",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQYU9iMS1WbzkzeHJ1SmlWeV8yRUNScHd4QzBQUmp0SVZjRUsySDJDS0dDS0hwczBZNVFEVlVQRFZUc0FFS01UelQtMmFSTWpyTDA3a190RldRYXpCbkJ6TEdGZzFIamhRNTUtMjJ1QzY4ekFJSHhtT2ZoVUdGVGRMYkFzdTR2dXpvMEZwVHNEU3kzWmg2Qm1iVm1zY0d2enRKUjZfTW1EVXU3YVJ3?oc=5",
-      "detected_ticker": "DNB.OL",
-      "detected_rating": "HOLD",
-      "detected_target": 187.0
     }
   ],
   "daily_values": [
     {
       "date": "2026-12-10",
-      "updated_at": "07:46 CET",
-      "portfolio_value_nok": 351242.47,
-      "mobile_visible_value_nok": 325537.67,
-      "total_value_nok": 351275.62,
-      "day_change_nok": 725.16,
-      "day_change_pct": 0.21,
-      "unrealized_pnl_nok": -3649.7
+      "updated_at": "10:23 CET",
+      "portfolio_value_nok": 322284.63,
+      "mobile_visible_value_nok": 296579.83,
+      "total_value_nok": 322317.78,
+      "day_change_nok": 1477.77,
+      "day_change_pct": 0.46,
+      "unrealized_pnl_nok": 8658.35
     },
     {
       "date": "2026-12-09",
@@ -7666,6 +7685,240 @@
     }
   ],
   "borsmeldinger": [
+    {
+      "id": 688552,
+      "published": "2026-12-10 10:15",
+      "published_raw": "2026-12-10T09:15:00.000Z",
+      "ticker": "NYKD",
+      "issuer_name": "Nykode Therapeutics ASA",
+      "category": "IKKE-INFORMASJONSPLIKTIGE PRESSEMELDINGER",
+      "title": "Nykode Therapeutics Establishes Scientific Advisory Board to Advance Development Strategy for Abipapogene Suvaplasmid (Abi-Suva)",
+      "url": "https://newsweb.oslobors.no/message/688552",
+      "in_portfolio": false,
+      "is_candidate": false,
+      "relevance": "OSLO_BORS_ELLERS"
+    },
+    {
+      "id": 688551,
+      "published": "2026-12-10 10:06",
+      "published_raw": "2026-12-10T09:06:18.321Z",
+      "ticker": "SAGA",
+      "issuer_name": "Saga Pure ASA",
+      "category": "ANNEN INFORMASJONSPLIKTIG REGULATORISK INFORMASJON",
+      "title": "Financial calendar",
+      "url": "https://newsweb.oslobors.no/message/688551",
+      "in_portfolio": false,
+      "is_candidate": false,
+      "relevance": "OSLO_BORS_ELLERS"
+    },
+    {
+      "id": 688550,
+      "published": "2026-12-10 10:00",
+      "published_raw": "2026-12-10T09:00:00.000Z",
+      "ticker": "AFG",
+      "issuer_name": "AF Gruppen ASA",
+      "category": "IKKE-INFORMASJONSPLIKTIGE PRESSEMELDINGER",
+      "title": "Innstilt til å bygge verksted- og vedlikeholdsbygg for Forsvarsbygg",
+      "url": "https://newsweb.oslobors.no/message/688550",
+      "in_portfolio": false,
+      "is_candidate": false,
+      "relevance": "OSLO_BORS_ELLERS"
+    },
+    {
+      "id": 688549,
+      "published": "2026-12-10 10:00",
+      "published_raw": "2026-12-10T09:00:00.000Z",
+      "ticker": "AFG",
+      "issuer_name": "AF Gruppen ASA",
+      "category": "IKKE-INFORMASJONSPLIKTIGE PRESSEMELDINGER",
+      "title": "Nominated to build workshop and maintenance facility for Forsvarsbygg",
+      "url": "https://newsweb.oslobors.no/message/688549",
+      "in_portfolio": false,
+      "is_candidate": false,
+      "relevance": "OSLO_BORS_ELLERS"
+    },
+    {
+      "id": 688548,
+      "published": "2026-12-10 10:00",
+      "published_raw": "2026-12-10T09:00:00.000Z",
+      "ticker": "SB1NO",
+      "issuer_name": "SpareBank 1 Sør-Norge ASA",
+      "category": "IKKE-INFORMASJONSPLIKTIGE PRESSEMELDINGER",
+      "title": "Verdipapirisering med vesentlig risikooverføring (SRT)",
+      "url": "https://newsweb.oslobors.no/message/688548",
+      "in_portfolio": false,
+      "is_candidate": false,
+      "relevance": "OSLO_BORS_ELLERS"
+    },
+    {
+      "id": 688547,
+      "published": "2026-12-10 10:00",
+      "published_raw": "2026-12-10T09:00:00.000Z",
+      "ticker": "SB1NO",
+      "issuer_name": "SpareBank 1 Sør-Norge ASA",
+      "category": "IKKE-INFORMASJONSPLIKTIGE PRESSEMELDINGER",
+      "title": "Securitisation with significant risk transfer (SRT)",
+      "url": "https://newsweb.oslobors.no/message/688547",
+      "in_portfolio": false,
+      "is_candidate": false,
+      "relevance": "OSLO_BORS_ELLERS"
+    },
+    {
+      "id": 688546,
+      "published": "2026-12-10 09:59",
+      "published_raw": "2026-12-10T08:59:13.557Z",
+      "ticker": "NOHAL",
+      "issuer_name": "Nordic Halibut AS",
+      "category": "ANNEN INFORMASJONSPLIKTIG REGULATORISK INFORMASJON",
+      "title": "Nordic Halibut AS - Last day of the subscription period in the Subsequent Offering",
+      "url": "https://newsweb.oslobors.no/message/688546",
+      "in_portfolio": false,
+      "is_candidate": false,
+      "relevance": "OSLO_BORS_ELLERS"
+    },
+    {
+      "id": 688545,
+      "published": "2026-12-10 08:47",
+      "published_raw": "2026-12-10T07:47:07.918Z",
+      "ticker": "TINDE",
+      "issuer_name": "Tinde Sparebank",
+      "category": "UTSTEDERS MELDEPLIKT VED HANDEL I EGNE AKSJER",
+      "title": "TINDE SPAREBANK - TILDELING AV EGENKAPITALBEVIS",
+      "url": "https://newsweb.oslobors.no/message/688545",
+      "in_portfolio": false,
+      "is_candidate": false,
+      "relevance": "OSLO_BORS_ELLERS"
+    },
+    {
+      "id": 688544,
+      "published": "2026-12-10 08:30",
+      "published_raw": "2026-12-10T07:30:00.000Z",
+      "ticker": "5PG",
+      "issuer_name": "5th Planet Games A/S",
+      "category": "IKKE-INFORMASJONSPLIKTIGE PRESSEMELDINGER",
+      "title": "62-2026 5th PLANET GAMES INVESTOR UPDATE (OAX: 5PG):",
+      "url": "https://newsweb.oslobors.no/message/688544",
+      "in_portfolio": false,
+      "is_candidate": false,
+      "relevance": "OSLO_BORS_ELLERS"
+    },
+    {
+      "id": 688543,
+      "published": "2026-12-10 08:11",
+      "published_raw": "2026-12-10T07:11:41.557Z",
+      "ticker": "COSH",
+      "issuer_name": "Constellation Oil Services Holding S.A.",
+      "category": "INNSIDEINFORMASJON",
+      "title": "Constellation and Foresea to Combine in All-Share Merger",
+      "url": "https://newsweb.oslobors.no/message/688543",
+      "in_portfolio": false,
+      "is_candidate": false,
+      "relevance": "OSLO_BORS_ELLERS"
+    },
+    {
+      "id": 688542,
+      "published": "2026-12-10 08:11",
+      "published_raw": "2026-12-10T07:11:41.556Z",
+      "ticker": "COSH",
+      "issuer_name": "Constellation Oil Services Holding S.A.",
+      "category": "INNSIDEINFORMASJON",
+      "title": "Constellation and Foresea to Combine in All-Share Merger",
+      "url": "https://newsweb.oslobors.no/message/688542",
+      "in_portfolio": false,
+      "is_candidate": false,
+      "relevance": "OSLO_BORS_ELLERS"
+    },
+    {
+      "id": 688541,
+      "published": "2026-12-10 08:09",
+      "published_raw": "2026-12-10T07:09:48.054Z",
+      "ticker": "JDSEN",
+      "issuer_name": "Jadestone Energy U.K. plc",
+      "category": "IKKE-INFORMASJONSPLIKTIGE PRESSEMELDINGER",
+      "title": "Glass Lewis Supports Jadestone Board's Recommendation to VOTE AGAINST Prima Energy's Resolutions",
+      "url": "https://newsweb.oslobors.no/message/688541",
+      "in_portfolio": false,
+      "is_candidate": false,
+      "relevance": "OSLO_BORS_ELLERS"
+    },
+    {
+      "id": 688540,
+      "published": "2026-12-10 08:00",
+      "published_raw": "2026-12-10T07:00:20.569Z",
+      "ticker": "CTUS",
+      "issuer_name": "Cetus Maritime Holdings Limited",
+      "category": "ANNEN INFORMASJONSPLIKTIG REGULATORISK INFORMASJON",
+      "title": "Financial calendar",
+      "url": "https://newsweb.oslobors.no/message/688540",
+      "in_portfolio": false,
+      "is_candidate": false,
+      "relevance": "OSLO_BORS_ELLERS"
+    },
+    {
+      "id": 688539,
+      "published": "2026-12-10 08:00",
+      "published_raw": "2026-12-10T07:00:09.439Z",
+      "ticker": "HSHP",
+      "issuer_name": "Himalaya Shipping Ltd",
+      "category": "ANNEN INFORMASJONSPLIKTIG REGULATORISK INFORMASJON",
+      "title": "Himalaya Shipping Ltd. (HSHP)   Commercial Update and Key Information Relating to the Cash Dividends for November 2026",
+      "url": "https://newsweb.oslobors.no/message/688539",
+      "in_portfolio": false,
+      "is_candidate": false,
+      "relevance": "OSLO_BORS_ELLERS"
+    },
+    {
+      "id": 688538,
+      "published": "2026-12-10 08:00",
+      "published_raw": "2026-12-10T07:00:09.048Z",
+      "ticker": "GKP",
+      "issuer_name": "Gulf Keystone Petroleum Ltd.",
+      "category": "IKKE-INFORMASJONSPLIKTIGE PRESSEMELDINGER",
+      "title": "Notice of Special General Meeting",
+      "url": "https://newsweb.oslobors.no/message/688538",
+      "in_portfolio": false,
+      "is_candidate": false,
+      "relevance": "OSLO_BORS_ELLERS"
+    },
+    {
+      "id": 688537,
+      "published": "2026-12-10 08:00",
+      "published_raw": "2026-12-10T07:00:08.082Z",
+      "ticker": "GKP",
+      "issuer_name": "Gulf Keystone Petroleum Ltd.",
+      "category": "IKKE-INFORMASJONSPLIKTIGE PRESSEMELDINGER",
+      "title": "Operational & Corporate Update",
+      "url": "https://newsweb.oslobors.no/message/688537",
+      "in_portfolio": false,
+      "is_candidate": false,
+      "relevance": "OSLO_BORS_ELLERS"
+    },
+    {
+      "id": 688536,
+      "published": "2026-12-10 08:00",
+      "published_raw": "2026-12-10T07:00:07.672Z",
+      "ticker": "GKP",
+      "issuer_name": "Gulf Keystone Petroleum Ltd.",
+      "category": "IKKE-INFORMASJONSPLIKTIGE PRESSEMELDINGER",
+      "title": "Kallelse till extra bolagsstämma",
+      "url": "https://newsweb.oslobors.no/message/688536",
+      "in_portfolio": false,
+      "is_candidate": false,
+      "relevance": "OSLO_BORS_ELLERS"
+    },
+    {
+      "id": 688535,
+      "published": "2026-12-10 08:00",
+      "published_raw": "2026-12-10T07:00:00.000Z",
+      "ticker": "JAREN",
+      "issuer_name": "Jæren Sparebank",
+      "category": "ANNEN INFORMASJONSPLIKTIG REGULATORISK INFORMASJON",
+      "title": "Jæren Sparebank - måltall for strategiperioden 2027-2029",
+      "url": "https://newsweb.oslobors.no/message/688535",
+      "in_portfolio": false,
+      "is_candidate": false,
+      "relevance": "OSLO_BORS_ELLERS"
+    },
     {
       "id": 688534,
       "published": "2026-12-10 07:40",
@@ -7925,32 +8178,6 @@
       "in_portfolio": false,
       "is_candidate": true,
       "relevance": "KANDIDATER"
-    },
-    {
-      "id": 688358,
-      "published": "2026-12-08 09:04",
-      "published_raw": "2026-12-08T08:04:56.137Z",
-      "ticker": "LSG",
-      "issuer_name": "Lerøy Seafood Group ASA",
-      "category": "ANNEN INFORMASJONSPLIKTIG REGULATORISK INFORMASJON",
-      "title": "Financial calendar",
-      "url": "https://newsweb.oslobors.no/message/688358",
-      "in_portfolio": true,
-      "is_candidate": false,
-      "relevance": "MINE_AKSJER"
-    },
-    {
-      "id": 688357,
-      "published": "2026-12-08 09:04",
-      "published_raw": "2026-12-08T08:04:55.900Z",
-      "ticker": "LSG",
-      "issuer_name": "Lerøy Seafood Group ASA",
-      "category": "ANNEN INFORMASJONSPLIKTIG REGULATORISK INFORMASJON",
-      "title": "Finansiell kalender",
-      "url": "https://newsweb.oslobors.no/message/688357",
-      "in_portfolio": true,
-      "is_candidate": false,
-      "relevance": "MINE_AKSJER"
     },
     {
       "id": 688353,
@@ -8224,32 +8451,6 @@
       "in_portfolio": false,
       "is_candidate": true,
       "relevance": "KANDIDATER"
-    },
-    {
-      "id": 688161,
-      "published": "2026-12-03 17:03",
-      "published_raw": "2026-12-03T16:03:50.065Z",
-      "ticker": "LSG",
-      "issuer_name": "Lerøy Seafood Group ASA",
-      "category": "KAPITAL- OG STEMMERETTSENDRINGER",
-      "title": "Lerøy Seafood Group ASA: New share capital registered",
-      "url": "https://newsweb.oslobors.no/message/688161",
-      "in_portfolio": true,
-      "is_candidate": false,
-      "relevance": "MINE_AKSJER"
-    },
-    {
-      "id": 688160,
-      "published": "2026-12-03 17:03",
-      "published_raw": "2026-12-03T16:03:49.987Z",
-      "ticker": "LSG",
-      "issuer_name": "Lerøy Seafood Group ASA",
-      "category": "KAPITAL- OG STEMMERETTSENDRINGER",
-      "title": "Lerøy Seafood Group ASA: Ny aksjekapital registrert",
-      "url": "https://newsweb.oslobors.no/message/688160",
-      "in_portfolio": true,
-      "is_candidate": false,
-      "relevance": "MINE_AKSJER"
     },
     {
       "id": 688063,
@@ -8588,188 +8789,6 @@
       "in_portfolio": false,
       "is_candidate": true,
       "relevance": "KANDIDATER"
-    },
-    {
-      "id": 687265,
-      "published": "2026-11-24 09:44",
-      "published_raw": "2026-11-24T08:44:33.273Z",
-      "ticker": "DOFG",
-      "issuer_name": "DOF Group ASA",
-      "category": "IKKE-INFORMASJONSPLIKTIGE PRESSEMELDINGER",
-      "title": "DOF Group ASA - Sale of vessel",
-      "url": "https://newsweb.oslobors.no/message/687265",
-      "in_portfolio": false,
-      "is_candidate": true,
-      "relevance": "KANDIDATER"
-    },
-    {
-      "id": 687236,
-      "published": "2026-11-23 21:00",
-      "published_raw": "2026-11-23T20:00:00.000Z",
-      "ticker": "ENDUR",
-      "issuer_name": "Endúr ASA",
-      "category": "IKKE-INFORMASJONSPLIKTIGE PRESSEMELDINGER",
-      "title": "Endúr ASA - Closure of ship maintenance operations",
-      "url": "https://newsweb.oslobors.no/message/687236",
-      "in_portfolio": false,
-      "is_candidate": true,
-      "relevance": "KANDIDATER"
-    },
-    {
-      "id": 687227,
-      "published": "2026-11-23 18:14",
-      "published_raw": "2026-11-23T17:14:07.690Z",
-      "ticker": "ENVIP",
-      "issuer_name": "Envipco Holding N.V.",
-      "category": "MELDEPLIKTIG HANDEL FOR PRIMÆRINNSIDERE",
-      "title": "Mandatory notification of trade   Redelivery of shares in Envipco Holding N.V.",
-      "url": "https://newsweb.oslobors.no/message/687227",
-      "in_portfolio": false,
-      "is_candidate": true,
-      "relevance": "KANDIDATER"
-    },
-    {
-      "id": 687192,
-      "published": "2026-11-23 13:49",
-      "published_raw": "2026-11-23T12:49:12.658Z",
-      "ticker": "ELK",
-      "issuer_name": "Elkem ASA",
-      "category": "RENTEREGULERING",
-      "title": "Rentefastsettelse",
-      "url": "https://newsweb.oslobors.no/message/687192",
-      "in_portfolio": false,
-      "is_candidate": true,
-      "relevance": "KANDIDATER"
-    },
-    {
-      "id": 687131,
-      "published": "2026-11-23 08:00",
-      "published_raw": "2026-11-23T07:00:00.000Z",
-      "ticker": "CDLR",
-      "issuer_name": "Cadeler plc",
-      "category": "HALVÅRSRAPPORT",
-      "title": "Q3 2026 Earnings Release: Cadeler delivers robust revenue growth alongside continued strong execution and investments in its full-scope foundation installation capabilities",
-      "url": "https://newsweb.oslobors.no/message/687131",
-      "in_portfolio": true,
-      "is_candidate": false,
-      "relevance": "MINE_AKSJER"
-    },
-    {
-      "id": 686907,
-      "published": "2026-11-19 10:55",
-      "published_raw": "2026-11-19T09:55:45.860Z",
-      "ticker": "GJF",
-      "issuer_name": "Gjensidige Forsikring ASA",
-      "category": "ANNEN INFORMASJONSPLIKTIG REGULATORISK INFORMASJON",
-      "title": "Euronext Oslo Børs - GJENSIDIGE FORSIKRING ASA - Mottatt søknad om notering av obligasjonslån",
-      "url": "https://newsweb.oslobors.no/message/686907",
-      "in_portfolio": false,
-      "is_candidate": true,
-      "relevance": "KANDIDATER"
-    },
-    {
-      "id": 686908,
-      "published": "2026-11-19 10:55",
-      "published_raw": "2026-11-19T09:55:45.854Z",
-      "ticker": "GJF",
-      "issuer_name": "Gjensidige Forsikring ASA",
-      "category": "ANNEN INFORMASJONSPLIKTIG REGULATORISK INFORMASJON",
-      "title": "Euronext Oslo Børs - GJENSIDIGE FORSIKRING ASA - Received application for listing of bonds",
-      "url": "https://newsweb.oslobors.no/message/686908",
-      "in_portfolio": false,
-      "is_candidate": true,
-      "relevance": "KANDIDATER"
-    },
-    {
-      "id": 686775,
-      "published": "2026-11-18 07:32",
-      "published_raw": "2026-11-18T06:32:10.982Z",
-      "ticker": "HAFNI",
-      "issuer_name": "Hafnia Limited",
-      "category": "ANNEN INFORMASJONSPLIKTIG REGULATORISK INFORMASJON",
-      "title": "HAFNIA LIMITED: Key information relating to dividend for the third quarter 2026",
-      "url": "https://newsweb.oslobors.no/message/686775",
-      "in_portfolio": false,
-      "is_candidate": true,
-      "relevance": "KANDIDATER"
-    },
-    {
-      "id": 686664,
-      "published": "2026-11-17 08:13",
-      "published_raw": "2026-11-17T07:13:43.786Z",
-      "ticker": "HEX",
-      "issuer_name": "Hexagon Composites ASA",
-      "category": "FLAGGING",
-      "title": "Major Shareholding Disclosure",
-      "url": "https://newsweb.oslobors.no/message/686664",
-      "in_portfolio": true,
-      "is_candidate": false,
-      "relevance": "MINE_AKSJER"
-    },
-    {
-      "id": 686608,
-      "published": "2026-11-16 14:30",
-      "published_raw": "2026-11-16T13:30:39.952Z",
-      "ticker": "GENO",
-      "issuer_name": "General Oceans ASA",
-      "category": "FLAGGING",
-      "title": "Major Shareholder Disclosure Notification",
-      "url": "https://newsweb.oslobors.no/message/686608",
-      "in_portfolio": true,
-      "is_candidate": false,
-      "relevance": "MINE_AKSJER"
-    },
-    {
-      "id": 686603,
-      "published": "2026-11-16 13:16",
-      "published_raw": "2026-11-16T12:16:28.827Z",
-      "ticker": "NOD",
-      "issuer_name": "Nordic Semiconductor ASA",
-      "category": "ANNEN INFORMASJONSPLIKTIG REGULATORISK INFORMASJON",
-      "title": "Financial calendar",
-      "url": "https://newsweb.oslobors.no/message/686603",
-      "in_portfolio": true,
-      "is_candidate": false,
-      "relevance": "MINE_AKSJER"
-    },
-    {
-      "id": 686601,
-      "published": "2026-11-16 13:05",
-      "published_raw": "2026-11-16T12:05:17.619Z",
-      "ticker": "AKRBP",
-      "issuer_name": "Aker BP ASA",
-      "category": "MELDEPLIKTIG HANDEL FOR PRIMÆRINNSIDERE",
-      "title": "LTIP share awards completed and new grants issued",
-      "url": "https://newsweb.oslobors.no/message/686601",
-      "in_portfolio": false,
-      "is_candidate": true,
-      "relevance": "KANDIDATER"
-    },
-    {
-      "id": 686599,
-      "published": "2026-11-16 13:02",
-      "published_raw": "2026-11-16T12:02:44.099Z",
-      "ticker": "AKRBP",
-      "issuer_name": "Aker BP ASA",
-      "category": "MELDEPLIKTIG HANDEL FOR PRIMÆRINNSIDERE",
-      "title": "LTIP share awards completed and new grants issued",
-      "url": "https://newsweb.oslobors.no/message/686599",
-      "in_portfolio": false,
-      "is_candidate": true,
-      "relevance": "KANDIDATER"
-    },
-    {
-      "id": 686262,
-      "published": "2026-11-12 07:00",
-      "published_raw": "2026-11-12T06:00:00.000Z",
-      "ticker": "GENO",
-      "issuer_name": "General Oceans ASA",
-      "category": "HALVÅRSRAPPORT",
-      "title": "General Oceans ASA - Revenue growth of 13 percent in Q3 2026",
-      "url": "https://newsweb.oslobors.no/message/686262",
-      "in_portfolio": true,
-      "is_candidate": false,
-      "relevance": "MINE_AKSJER"
     }
   ],
   "watchlist": [

@@ -9,7 +9,7 @@ Oversiktlig nettside og automatisert oppdateringsløsning for megleranbefalinger
 1. **Aktuell daglig porteføljeverdi og time-for-time-oppdatering:**
    - `.github/workflows/update-recommendations.yml` kjører **hver time** (`cron: "5 * * * *"`) hele uken og oppdaterer aksjekurser og valutakurser (`NOK`, `SEK`, `DKK`, `EUR`), total porteføljeverdi i NOK, dagens endring i NOK og %, urealisert gevinst/tap, porteføljevekter og oppside til kursmål.
    - Daglig verdiutvikling logges automatisk i `daily_values` og vises under fanen **Porteføljegrep & Daglig verdi**.
-   - **Kilde for aktive holdings:** Supabase (`public.user_portfolios`) er source of truth for beholdning/kontanter/watchlist før beregning av `metadata`/`daily_values`. Hvis Supabase-sync feiler i workflowen, avbrytes kjøringen for å unngå at stale JSON overskriver live-porteføljen.
+   - **Kilde for aktive holdings:** Supabase (`public.user_portfolios`) er source of truth for beholdning/kontanter/watchlist før beregning av `metadata`/`daily_values`. Hvis Supabase-sync mangler eller feiler, brukes en eksplisitt `SOLGT`-fail-safe (bl.a. `LSG.OL` / Lerøy) så solgte posisjoner ikke skrives tilbake, og sektorvekter rekalkuleres fra aktive holdings.
 2. **Siste børsmeldinger fra Oslo Børs (NewsWeb):**
    - Egen fane **Børsmeldinger (Oslo Børs)** som henter meldinger direkte fra Oslo Børs NewsWeb API.
    - Filtrer på **Kun mine porteføljeaksjer**, **Mine aksjer + kandidataksjer**, **Kun kandidataksjer** eller **Øvrige selskaper på Oslo Børs**, samt kategorifilter for **Meldepliktig handel (Innsidehandel)**, **Resultat- og kvartalsrapporter**, **Flagging / Kapitalendringer** og **Kontrakter / øvrige børsmeldinger**.
@@ -28,7 +28,9 @@ For at timejobben skal bruke live-porteføljen, må følgende GitHub Secrets set
 - `SUPABASE_PORTFOLIO_USER_ID` (brukerens Supabase `auth.users.id`)
 - `SUPABASE_PORTFOLIO_SITE` (`aksjer` for norsk side, `aktier` for svensk)
 
-Hvis disse ikke er satt korrekt, vil `scripts/fetch_recommendations.py` stoppe i CI med feil for å beskytte mot stale overskriving.
+Hvis disse ikke er satt korrekt, logger workflowen en advarsel og faller tilbake til den eksplisitte `SOLGT`-listen i `scripts/fetch_recommendations.py` (`EXPLICITLY_SOLD_TICKERS`). Det hindrer at solgte aksjer (f.eks. Lerøy) dukker opp igjen, men **full live-portefølje** (alle kjøp/salg i skyen) krever at secretlene over er satt.
+
+Sett secretlene under GitHub → **Settings → Secrets and variables → Actions** for `rolldan/aksjer`.
 
 ## Hvis du må skrive holdings fra UI tilbake til GitHub-kilden manuelt
 

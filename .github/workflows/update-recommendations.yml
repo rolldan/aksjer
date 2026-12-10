@@ -2,8 +2,10 @@ name: Oppdater Megleranbefalinger & Publiser GitHub Pages
 
 on:
   schedule:
-    # Kjører hver time (5 minutter over hel time, hele døgnet) for ferske kurser, porteføljeverdi og børsmeldinger
+    # Hver time + halvtime. GitHub kan forsinke cron i offentlige repo;
+    # to kjøringer øker sjansen for ferske kurser/børsmeldinger omtrent hver time.
     - cron: "5 * * * *"
+    - cron: "35 * * * *"
   workflow_dispatch:
   push:
     branches:
@@ -40,6 +42,33 @@ jobs:
           SUPABASE_SYNC_REQUIRED: "true"
         run: python3 scripts/fetch_recommendations.py
 
+      - name: Verifiser at børsmeldinger ble hentet
+        run: |
+          python3 - <<'PY'
+          import json
+          import sys
+
+          with open("data/recommendations.json", encoding="utf-8") as f:
+              data = json.load(f)
+
+          bm = data.get("borsmeldinger") or []
+          meta = data.get("metadata") or {}
+          status = meta.get("newsweb_status", "?")
+          print(f"borsmeldinger={len(bm)} newsweb_status={status}")
+          if bm:
+              newest = bm[0]
+              print(
+                  f"nyeste={newest.get('published')} "
+                  f"ticker={newest.get('ticker')} "
+                  f"title={newest.get('title', '')[:100]}"
+              )
+          if not bm:
+              print("::error::Ingen børsmeldinger i recommendations.json etter NewsWeb-fetch")
+              sys.exit(1)
+          if status not in ("ok", "beholdt_forrige"):
+              print(f"::warning::Uventet newsweb_status={status}")
+          PY
+
       - name: Commit og push oppdatert recommendations.json
         run: |
           git config user.name "github-actions[bot]"
@@ -50,7 +79,7 @@ jobs:
             git pull --rebase origin main
             git push origin HEAD:main
           else
-            echo "Ingen nye endringer i data/recommendations.json"
+            echo "Ingen nye endringer i data/"
           fi
 
       - name: Konfigurer GitHub Pages

@@ -956,29 +956,90 @@ def format_newsweb_time(iso_str: str) -> str:
         return iso_str[:16].replace("T", " ")
 
 
-def fetch_newsweb_messages(api_base: str, query_suffix: str = "", timeout: int = 10):
-    url = f"{api_base}/v1/newsreader/list{query_suffix}"
+def resolve_newsweb_api_base(timeout: int = 8) -> str:
+    """Hent aktiv NewsWeb API-base fra urls.json (fallback til api3)."""
+    try:
+        req = urllib.request.Request(
+            "https://newsweb.oslobors.no/urls.json",
+            headers={
+                "Accept": "application/json",
+                "User-Agent": "Mozilla/5.0 (compatible; NordiskPortefoljeBot/1.0; +https://github.com/rolldan/aksjer)",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            urls_info = json.loads(resp.read())
+        return urls_info.get("api_large") or "https://api3.oslo.oslobors.no"
+    except Exception as e:
+        print(f"[WARN] Kunne ikke hente NewsWeb urls.json: {e}")
+        return "https://api3.oslo.oslobors.no"
+
+
+def build_newsweb_list_query(
+    *,
+    from_date: str = "",
+    to_date: str = "",
+    issuer: str = "",
+    category: str = "",
+    market: str = "",
+    message_title: str = "",
+) -> str:
+    """Bygg samme query-streng som NewsWeb-UI (fra/til-dato er påkrevd for full liste)."""
+    params = [
+        ("category", category),
+        ("issuer", str(issuer) if issuer is not None else ""),
+        ("fromDate", from_date),
+        ("toDate", to_date),
+        ("market", market),
+        ("messageTitle", message_title),
+    ]
+    return "?" + urllib.parse.urlencode(params, quote_via=urllib.parse.quote)
+
+
+def fetch_newsweb_messages(api_base: str, query_suffix: str = "", timeout: int = 20):
+    url = f"{api_base.rstrip('/')}/v1/newsreader/list{query_suffix}"
     req = urllib.request.Request(
         url,
         data=b"{}",
         headers={
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "Mozilla/5.0",
+            "User-Agent": "Mozilla/5.0 (compatible; NordiskPortefoljeBot/1.0; +https://github.com/rolldan/aksjer)",
         },
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         payload = json.loads(resp.read())
-    return payload.get("data", {}).get("messages", [])
+    data = payload.get("data") or {}
+    return data.get("messages") or [], bool(data.get("overflow"))
 
 
-def update_oslo_bors_meldinger(data: dict):
-    try:
-        urls_info = json.loads(urllib.request.urlopen("https://newsweb.oslobors.no/urls.json", timeout=8).read())
-        api_base = urls_info.get("api_large") or "https://api3.oslo.oslobors.no"
-    except Exception:
-        api_base = "https://api3.oslo.oslobors.no"
+def fetch_newsweb_issuer_map(api_base: str, timeout: int = 20) -> dict:
+    """Kartlegg ticker/issuerSign -> numerisk issuerId (som NewsWeb-UI bruker)."""
+    url = f"{api_base.rstrip('/')}/v1/newsreader/issuers"
+    req = urllib.request.Request(
+        url,
+        data=b"{}",
+        headers={
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "User-Agent": "Mozilla/5.0 (compatible; NordiskPortefoljeBot/1.0; +https://github.com/rolldan/aksjer)",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        payload = json.loads(resp.read())
+    mapping = {}
+    for item in (payload.get("data") or {}).get("issuers") or []:
+        sign = (item.get("issuerSign") or item.get("symbol") or item.get("id") or "").strip().upper()
+        issuer_id = item.get("issuerId")
+        if sign and issuer_id is not None:
+            mapping[sign] = issuer_id
+    return mapping
+
+
+def update_oslo_bors_meldinger(data: dict, now_oslo=None):
+    now_oslo = now_oslo or datetime.datetime.now(OSLO_TZ)
+    api_base = resolve_newsweb_api_base()
 
     stocks = data.get("stocks", [])
     portfolio_issuers = set()
@@ -987,13 +1048,23 @@ def update_oslo_bors_meldinger(data: dict):
     for s in stocks:
         ticker = s.get("ticker", "")
         if ticker.endswith(".OL"):
-            issuer = ticker.split(".")[0]
+            issuer = ticker.split(".")[0].upper()
             if s.get("in_portfolio"):
                 portfolio_issuers.add(issuer)
             else:
                 candidate_issuers.add(issuer)
 
+    # NewsWeb uten fromDate/toDate returnerer bare et lite «siste»-utdrag
+    # (ofte < 30 meldinger lokalt, og enda færre fra GitHub Actions).
+    # Offisiell UI sender alltid datofilter – samme mønster her.
+    to_date = now_oslo.date()
+    # 7 dager gir full liste uten overflow (~500 meldinger); lengre vindu trunkeres av API.
+    from_date = to_date - datetime.timedelta(days=7)
+    from_date_s = from_date.isoformat()
+    to_date_s = to_date.isoformat()
+
     collected = {}
+    fetch_errors = 0
 
     def process_msg(m, default_relevance="OSLO_BORS_ELLERS"):
         msg_id = m.get("messageId") or m.get("id")
@@ -1033,31 +1104,113 @@ def update_oslo_bors_meldinger(data: dict):
             "relevance": relevance,
         }
 
+    general_query = build_newsweb_list_query(from_date=from_date_s, to_date=to_date_s)
     try:
-        general_msgs = fetch_newsweb_messages(api_base, "")
+        general_msgs, overflow = fetch_newsweb_messages(api_base, general_query)
         for m in general_msgs:
             process_msg(m, "OSLO_BORS_ELLERS")
-        print(f"[OK] Hentet {len(general_msgs)} generelle meldinger fra Oslo Børs NewsWeb")
+        print(
+            f"[OK] Hentet {len(general_msgs)} generelle meldinger fra Oslo Børs NewsWeb "
+            f"({from_date_s}–{to_date_s}"
+            f"{', overflow=true' if overflow else ''})"
+        )
     except Exception as e:
+        fetch_errors += 1
         print(f"[WARN] Kunne ikke hente generell NewsWeb-liste: {e}")
-
-    tracked_issuers = sorted(portfolio_issuers) + sorted(candidate_issuers - portfolio_issuers)[:12]
-    for issuer in tracked_issuers:
+        # Fallback uten datofilter (begrenset utdrag) hvis datofilter feiler
         try:
-            issuer_msgs = fetch_newsweb_messages(api_base, f"?issuer={urllib.parse.quote(issuer)}")
-            for m in issuer_msgs[:4]:
+            general_msgs, _ = fetch_newsweb_messages(api_base, "")
+            for m in general_msgs:
+                process_msg(m, "OSLO_BORS_ELLERS")
+            print(f"[OK] Fallback: hentet {len(general_msgs)} meldinger uten datofilter")
+        except Exception as e2:
+            fetch_errors += 1
+            print(f"[WARN] NewsWeb-fallback uten datofilter feilet også: {e2}")
+
+    issuer_ids = {}
+    try:
+        issuer_ids = fetch_newsweb_issuer_map(api_base)
+        print(f"[OK] Hentet {len(issuer_ids)} utstedere fra NewsWeb for ticker→issuerId")
+    except Exception as e:
+        print(f"[WARN] Kunne ikke hente NewsWeb-utstedere (bruker ticker direkte): {e}")
+
+    # Suppler med utsteder-spesifikke kall for portefølje + kandidater, slik at
+    # filtre «Mine aksjer» / «Kandidater» fortsatt treffer selv om den generelle
+    # listen skulle være kort (typisk uten datofilter / ved overflow).
+    tracked_issuers = sorted(portfolio_issuers) + sorted(candidate_issuers - portfolio_issuers)
+    # Begrens antall ekstra API-kall; generell datofilter-liste dekker resten.
+    tracked_issuers = tracked_issuers[:24]
+    issuer_ok = 0
+    for issuer in tracked_issuers:
+        issuer_key = issuer_ids.get(issuer, issuer)
+        query = build_newsweb_list_query(
+            from_date=from_date_s,
+            to_date=to_date_s,
+            issuer=issuer_key,
+        )
+        try:
+            issuer_msgs, _ = fetch_newsweb_messages(api_base, query)
+            for m in issuer_msgs[:12]:
                 process_msg(m)
+            issuer_ok += 1
         except Exception as e:
+            fetch_errors += 1
             print(f"[WARN] Kunne ikke hente NewsWeb for {issuer}: {e}")
 
-    sorted_msgs = sorted(
+    print(f"[OK] Hentet børsmeldinger for {issuer_ok}/{len(tracked_issuers)} fulgte utstedere")
+
+    by_date = sorted(
         collected.values(),
         key=lambda x: x.get("published_raw", ""),
         reverse=True,
-    )[:85]
+    )
+
+    # Prioriter fulgte aksjer i den lagrede listen (ellers drukner de i «øvrige»).
+    mine = [m for m in by_date if m.get("relevance") == "MINE_AKSJER"]
+    candidates = [m for m in by_date if m.get("relevance") == "KANDIDATER"]
+    other = [m for m in by_date if m.get("relevance") == "OSLO_BORS_ELLERS"]
+
+    selected = []
+    selected.extend(mine[:40])
+    selected.extend(candidates[:40])
+    remaining = max(0, 100 - len(selected))
+    selected.extend(other[:remaining])
+    # Dedup + nyeste først
+    dedup = {}
+    for m in selected:
+        dedup[m["id"]] = m
+    sorted_msgs = sorted(
+        dedup.values(),
+        key=lambda x: x.get("published_raw", ""),
+        reverse=True,
+    )
+
+    previous = data.get("borsmeldinger") or []
+    if not sorted_msgs and previous:
+        print(
+            f"[WARN] Ingen nye børsmeldinger hentet (feil={fetch_errors}); "
+            f"beholder {len(previous)} tidligere meldinger."
+        )
+        data.setdefault("metadata", {})["last_newsweb_check"] = now_oslo.isoformat(timespec="seconds")
+        data["metadata"]["newsweb_status"] = "beholdt_forrige"
+        return
 
     data["borsmeldinger"] = sorted_msgs
-    print(f"[OK] Lagret {len(sorted_msgs)} børsmeldinger fra Oslo Børs NewsWeb.")
+    meta = data.setdefault("metadata", {})
+    meta["last_newsweb_check"] = now_oslo.isoformat(timespec="seconds")
+    meta["newsweb_status"] = "ok" if sorted_msgs else "tom"
+    meta["newsweb_window"] = {"from": from_date_s, "to": to_date_s}
+    if sorted_msgs:
+        n_mine = sum(1 for m in sorted_msgs if m.get("relevance") == "MINE_AKSJER")
+        n_cand = sum(1 for m in sorted_msgs if m.get("relevance") == "KANDIDATER")
+        n_other = sum(1 for m in sorted_msgs if m.get("relevance") == "OSLO_BORS_ELLERS")
+        print(
+            f"[OK] Lagret {len(sorted_msgs)} børsmeldinger fra Oslo Børs NewsWeb "
+            f"(mine={n_mine}, kandidater={n_cand}, øvrige={n_other}; "
+            f"nyeste: {sorted_msgs[0].get('published')} – {sorted_msgs[0].get('title', '')[:70]})"
+        )
+    else:
+        print("[WARN] Lagret 0 børsmeldinger fra Oslo Børs NewsWeb.")
 
 
 def detect_broker(text: str):
@@ -1207,7 +1360,7 @@ def main():
 
     ensure_candidates_and_watchlist(data)
     update_prices_and_portfolio(data, now_oslo)
-    update_oslo_bors_meldinger(data)
+    update_oslo_bors_meldinger(data, now_oslo)
     update_rss_news(data, now_oslo)
 
     with open(DATA_PATH, "w", encoding="utf-8") as f:

@@ -66,6 +66,7 @@ EXPLICITLY_SOLD_TICKERS = {
     "ENVIP.OL": "Solgt/fjernet ~2026-12-04 (Europe/Oslo).",
     "QEC.OL": "Solgt/fjernet ~2026-12-04 (Europe/Oslo).",
     "LSG.OL": "Solgt ~2026-12-10 (Europe/Oslo). Bruker bekreftet at Lerøy (LSG.OL) er solgt; fjernet fra aktiv portefølje.",
+    "BAKKA.OL": "Solgt ~2026-12-10 (Europe/Oslo). Bruker bekreftet at Bakkafrost (BAKKA.OL) er solgt; ingen fisk/sjømat igjen i aktiv portefølje.",
 }
 
 SECTOR_BUCKETS = [
@@ -1354,7 +1355,7 @@ def main():
     if sync_required and not sync_ok:
         print(
             "[WARN] Supabase-sync mangler/feilet; fortsetter med eksplisitt SOLGT-fail-safe "
-            "for å unngå at solgte posisjoner (f.eks. LSG.OL) blir skrevet tilbake. "
+            "for å unngå at solgte posisjoner (f.eks. LSG.OL/BAKKA.OL) blir skrevet tilbake. "
             "Sett GitHub Secrets for full live-sync."
         )
 

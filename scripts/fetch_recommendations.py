@@ -14,6 +14,7 @@ import json
 import os
 import re
 import statistics
+import sys
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -57,6 +58,25 @@ DEFAULT_WATCHLIST = [
     "MING.OL",
     "KOG.OL",
     "NOD.OL",
+]
+
+# Eksplisitt solgte posisjoner (fail-safe når Supabase-secrets mangler, og belte+bukseseler etter sync).
+# Oppdater når bruker bekrefter nye salg uten at sky-synk er tilgjengelig.
+EXPLICITLY_SOLD_TICKERS = {
+    "ENVIP.OL": "Solgt/fjernet ~2026-12-04 (Europe/Oslo).",
+    "QEC.OL": "Solgt/fjernet ~2026-12-04 (Europe/Oslo).",
+    "LSG.OL": "Solgt ~2026-12-10 (Europe/Oslo). Bruker bekreftet at Lerøy (LSG.OL) er solgt; fjernet fra aktiv portefølje.",
+}
+
+SECTOR_BUCKETS = [
+    ("Samlet Industri (inkl. Forsvar og Miljø/Kompositt)", ("industri", "forsvar", "miljø", "kompositt")),
+    ("Teknologi (Halvledere og Medieteknologi)", ("teknologi", "halvleder", "medieteknologi")),
+    ("Telekom", ("telekom",)),
+    ("Sjømat", ("sjømat", "seafood", "fisk")),
+    ("Energi, Offshore og Vindservice", ("energi", "offshore", "vind")),
+    ("Helse og Medtech", ("helse", "medtech")),
+    ("Konsum / Detaljhandel", ("konsum", "detalj")),
+    ("Finans / Bank / Investeringsselskaper", ("finans", "bank", "invest")),
 ]
 
 ADDITIONAL_CANDIDATES = [
@@ -335,6 +355,294 @@ def ensure_candidates_and_watchlist(data: dict):
             existing_tickers.add(wt_up)
 
 
+def upsert_stock_from_cloud(data: dict, position: dict):
+    stocks = data.setdefault("stocks", [])
+    ticker = (position.get("ticker") or "").strip().upper()
+    if not ticker:
+        return
+
+    existing = None
+    for s in stocks:
+        if (s.get("ticker") or "").upper() == ticker:
+            existing = s
+            break
+
+    if existing is None:
+        existing = {
+            "ticker": ticker,
+            "name": position.get("name") or ticker,
+            "exchange": position.get("exchange") or ("OSE" if ticker.endswith(".OL") else "NORDIC"),
+            "currency": position.get("currency") or ("NOK" if ticker.endswith(".OL") else "SEK"),
+            "sector": position.get("sector") or "Annet",
+            "recommendations": [],
+        }
+        stocks.append(existing)
+
+    existing["name"] = position.get("name") or existing.get("name") or ticker
+    existing["exchange"] = position.get("exchange") or existing.get("exchange") or "OSE"
+    existing["currency"] = position.get("currency") or existing.get("currency") or "NOK"
+    existing["sector"] = position.get("sector") or existing.get("sector") or "Annet"
+    existing["in_portfolio"] = bool(position.get("in_portfolio"))
+    existing["shares"] = float(position.get("shares") or 0.0)
+    existing["gav"] = float(position.get("gav") or 0.0)
+
+    # Bruk skyens pris som fallback inntil Yahoo oppdaterer.
+    cloud_price = float(position.get("price") or 0.0)
+    cloud_prev = float(position.get("prev_close") or cloud_price or 0.0)
+    if cloud_price > 0:
+        existing["price"] = cloud_price
+        existing["prev_close"] = cloud_prev
+    existing["day_change_pct"] = float(position.get("day_change_pct") or existing.get("day_change_pct") or 0.0)
+
+    if position.get("seasonality"):
+        existing["seasonality"] = position.get("seasonality")
+    if position.get("portfolio_action"):
+        existing["portfolio_action"] = position.get("portfolio_action")
+    if position.get("portfolio_rationale"):
+        existing["portfolio_rationale"] = position.get("portfolio_rationale")
+
+
+def sync_portfolio_from_supabase(data: dict, now_oslo: datetime.datetime):
+    """
+    Synker portefølje-tilstand fra Supabase (source of truth) inn i recommendations.json.
+    Krever service role key pga RLS.
+    """
+    supabase_url = (os.getenv("SUPABASE_URL") or "").rstrip("/")
+    service_key = os.getenv("SUPABASE_SERVICE_ROLE_KEY") or ""
+    sync_user = os.getenv("SUPABASE_PORTFOLIO_USER_ID") or ""
+    sync_site = os.getenv("SUPABASE_PORTFOLIO_SITE") or "aksjer"
+
+    meta = data.setdefault("metadata", {})
+    required_env = os.getenv("SUPABASE_SYNC_REQUIRED")
+    if required_env is None:
+        required = os.getenv("GITHUB_ACTIONS", "").lower() == "true"
+    else:
+        required = required_env.strip().lower() in {"1", "true", "yes", "on"}
+
+    if not (supabase_url and service_key and sync_user):
+        msg = "Supabase-sync hoppet over (mangler SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY/SUPABASE_PORTFOLIO_USER_ID)."
+        print(f"[WARN] {msg}")
+        meta["supabase_sync"] = {
+            "status": "skipped_missing_env",
+            "required": required,
+            "site": sync_site,
+            "synced_at": now_oslo.isoformat(timespec="seconds"),
+            "message": msg,
+        }
+        return False, required
+
+    query = (
+        f"{supabase_url}/rest/v1/user_portfolios"
+        f"?select=user_id,site,cash,watchlist,positions,updated_at"
+        f"&user_id=eq.{urllib.parse.quote(sync_user)}"
+        f"&site=eq.{urllib.parse.quote(sync_site)}"
+        f"&limit=1"
+    )
+    req = urllib.request.Request(
+        query,
+        headers={
+            "apikey": service_key,
+            "Authorization": f"Bearer {service_key}",
+            "Accept": "application/json",
+        },
+        method="GET",
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            payload = json.loads(resp.read())
+    except Exception as e:
+        msg = f"Supabase-sync feilet: {e}"
+        print(f"[WARN] {msg}")
+        meta["supabase_sync"] = {
+            "status": "error",
+            "required": required,
+            "site": sync_site,
+            "synced_at": now_oslo.isoformat(timespec="seconds"),
+            "message": msg,
+        }
+        return False, required
+
+    if not isinstance(payload, list) or len(payload) == 0:
+        msg = "Fant ingen Supabase-rad for valgt user/site."
+        print(f"[WARN] {msg}")
+        meta["supabase_sync"] = {
+            "status": "no_row",
+            "required": required,
+            "site": sync_site,
+            "synced_at": now_oslo.isoformat(timespec="seconds"),
+            "message": msg,
+        }
+        return False, required
+
+    row = payload[0]
+    positions = row.get("positions") if isinstance(row.get("positions"), list) else []
+    watchlist = row.get("watchlist") if isinstance(row.get("watchlist"), list) else []
+    cash = float(row.get("cash") or 0.0)
+
+    cloud_tickers = set()
+    for p in positions:
+        t = (p.get("ticker") or "").strip().upper()
+        if not t:
+            continue
+        cloud_tickers.add(t)
+        upsert_stock_from_cloud(data, p)
+
+    # Supabase er source-of-truth: alt som ikke finnes i cloud settes ut av aktiv portefølje.
+    for s in data.get("stocks", []):
+        t = (s.get("ticker") or "").strip().upper()
+        if not t:
+            continue
+        if t not in cloud_tickers:
+            s["in_portfolio"] = False
+            s["shares"] = 0
+            s["value_nok"] = 0.0
+            s["weight_pct"] = 0.0
+            s["day_change_nok"] = 0.0
+
+    data["watchlist"] = [str(w).strip().upper() for w in watchlist if str(w).strip()]
+    meta["cash_nok"] = cash
+    meta["supabase_sync"] = {
+        "status": "ok",
+        "required": required,
+        "site": sync_site,
+        "user_id": sync_user,
+        "row_updated_at": row.get("updated_at"),
+        "synced_at": now_oslo.isoformat(timespec="seconds"),
+        "positions_count": len(positions),
+        "watchlist_count": len(data["watchlist"]),
+    }
+    print(
+        f"[OK] Synket portefølje fra Supabase ({sync_site}): "
+        f"{len(positions)} posisjoner, {len(data['watchlist'])} watchlist, cash {cash:.2f} NOK."
+    )
+    return True, required
+
+
+def apply_explicit_sold_positions(data: dict, now_oslo: datetime.datetime):
+    """
+    Fail-safe: marker eksplisitt solgte tickere utenfor porteføljen.
+    Brukes når Supabase ikke er tilgjengelig, og alltid etter sync som ekstra sikkerhet.
+    """
+    meta = data.setdefault("metadata", {})
+    sold_today = []
+    realized_delta = 0.0
+
+    for s in data.get("stocks", []):
+        ticker = (s.get("ticker") or "").strip().upper()
+        if ticker not in EXPLICITLY_SOLD_TICKERS:
+            continue
+
+        was_active = bool(s.get("in_portfolio")) and float(s.get("shares") or 0) > 0
+        if was_active:
+            # Bokfør sist kjente markeds-PnL som realisert når posisjonen lukkes her.
+            realized_delta += float(s.get("unrealized_nok") or 0.0)
+            sold_today.append(ticker)
+
+        note = EXPLICITLY_SOLD_TICKERS[ticker]
+        s["in_portfolio"] = False
+        s["shares"] = 0
+        s["value_nok"] = 0.0
+        s["weight_pct"] = 0.0
+        s["day_change_nok"] = 0.0
+        s["rule_status"] = "Solgt / fjernet"
+        s["portfolio_action"] = "SOLGT"
+        if was_active or not (s.get("portfolio_rationale") or "").strip():
+            s["portfolio_rationale"] = note
+
+    if realized_delta:
+        meta["realized_pnl_nok"] = round(float(meta.get("realized_pnl_nok") or 0.0) + realized_delta, 2)
+
+    # Fjern aktive rebalanseringssteg for solgte tickere.
+    plan = data.get("rebalancing_plan") or []
+    if plan:
+        data["rebalancing_plan"] = [
+            step
+            for step in plan
+            if (step.get("ticker") or "").strip().upper() not in EXPLICITLY_SOLD_TICKERS
+        ]
+
+    meta["explicit_sold_failsafe"] = {
+        "applied_at": now_oslo.isoformat(timespec="seconds"),
+        "tickers": sorted(EXPLICITLY_SOLD_TICKERS.keys()),
+        "newly_marked_sold": sold_today,
+        "realized_pnl_delta_nok": round(realized_delta, 2),
+    }
+    if sold_today:
+        print(f"[OK] Fail-safe SOLGT markert for: {', '.join(sold_today)}")
+    else:
+        print("[OK] Fail-safe SOLGT-liste sjekket (ingen aktive treff).")
+    return True
+
+
+def _sector_bucket_name(raw_sector: str) -> str:
+    text = (raw_sector or "").strip().lower()
+    if not text:
+        return "Annet"
+    for name, needles in SECTOR_BUCKETS:
+        if any(n in text for n in needles):
+            return name
+    return raw_sector.strip() or "Annet"
+
+
+def recalculate_sectors(data: dict):
+    """Rekalkuler sektorvekter fra aktive holdings (etter sync/sold-fail-safe og kursoppdatering)."""
+    stocks = data.get("stocks", [])
+    active = [s for s in stocks if s.get("in_portfolio") and float(s.get("shares") or 0) > 0]
+    total = sum(float(s.get("value_nok") or 0.0) for s in active)
+
+    totals = {}
+    for s in active:
+        bucket = _sector_bucket_name(s.get("sector") or "")
+        totals[bucket] = totals.get(bucket, 0.0) + float(s.get("value_nok") or 0.0)
+
+    # Behold post_rebalance_pct fra eksisterende sektorrader der navn matcher; ellers = nåværende vekt.
+    prev_post = {
+        (row.get("name") or ""): float(row.get("post_rebalance_pct") or 0.0)
+        for row in (data.get("sectors") or [])
+        if row.get("name")
+    }
+
+    ordered_names = [name for name, _ in SECTOR_BUCKETS]
+    for extra in totals:
+        if extra not in ordered_names:
+            ordered_names.append(extra)
+
+    sectors = []
+    for name in ordered_names:
+        value = round(float(totals.get(name, 0.0)), 2)
+        weight = round((value / total) * 100.0, 2) if total > 0 else 0.0
+        post = prev_post.get(name, weight)
+        if value <= 0 and weight <= 0:
+            status = "Ingen eksponering (0 %)" if name == "Sjømat" else "Undervektet (0 %)"
+        elif weight > 30.0:
+            status = "BRUDD (> 30 %)"
+        else:
+            status = "Innenfor (< 30 %)"
+        # Ta med 0 %-sektorer som UI allerede forventer (Sjømat/Finans), hopp over øvrige tomme.
+        if value <= 0 and name not in prev_post and name not in ("Sjømat", "Finans / Bank / Investeringsselskaper"):
+            continue
+        sectors.append(
+            {
+                "name": name,
+                "value_nok": value,
+                "weight_pct": weight,
+                "post_rebalance_pct": round(post, 2),
+                "status": status,
+            }
+        )
+
+    # Sorter aktive sektorer etter vekt, behold 0 %-rader nederst i fast rekkefølge.
+    active_rows = [r for r in sectors if r["value_nok"] > 0]
+    zero_rows = [r for r in sectors if r["value_nok"] <= 0]
+    active_rows.sort(key=lambda r: r["weight_pct"], reverse=True)
+    data["sectors"] = active_rows + zero_rows
+    sjomat = next((r for r in data["sectors"] if r["name"] == "Sjømat"), None)
+    if sjomat:
+        print(f"[OK] Sektor Sjømat: {sjomat['weight_pct']:.2f} % ({sjomat['value_nok']:.2f} NOK)")
+    return data["sectors"]
+
+
 def fetch_yahoo_quote(symbol: str, timeout: int = 8):
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?interval=1d&range=5d"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -584,7 +892,12 @@ def update_prices_and_portfolio(data: dict, now_oslo: datetime.datetime):
 
     meta = data.setdefault("metadata", {})
     cash_nok = float(meta.get("cash_nok") or 33.15)
-    cost_basis_nok = float(meta.get("cost_basis_nok") or 378828.17)
+    # Når Supabase er source-of-truth må kostpris følge aktive beholdninger.
+    cost_basis_nok = round(
+        sum(float(s.get("cost_nok") or 0.0) for s in stocks if s.get("in_portfolio") and float(s.get("shares") or 0) > 0),
+        2,
+    )
+    meta["cost_basis_nok"] = cost_basis_nok
     day_change_nok = round(total_portfolio_nok - total_prev_nok, 2)
     day_change_pct = round(((total_portfolio_nok / total_prev_nok) - 1.0) * 100.0, 2) if total_prev_nok > 0 else 0.0
 
@@ -624,6 +937,8 @@ def update_prices_and_portfolio(data: dict, now_oslo: datetime.datetime):
     by_date = {d["date"]: d for d in daily_values if d.get("date")}
     by_date[today_str] = today_entry
     data["daily_values"] = sorted(by_date.values(), key=lambda x: x["date"], reverse=True)[:60]
+
+    recalculate_sectors(data)
 
     print(
         f"[OK] Oppdaterte kurser for {updated_count} aksjer og sesongmønster for {seasonality_count} aksjer. "
@@ -880,6 +1195,16 @@ def main():
         data = json.load(f)
 
     now_oslo = datetime.datetime.now(OSLO_TZ)
+    sync_ok, sync_required = sync_portfolio_from_supabase(data, now_oslo)
+    # Alltid anvend eksplisitt SOLGT-liste (LSG.OL m.fl.) — beskytter Pages når secrets mangler.
+    apply_explicit_sold_positions(data, now_oslo)
+    if sync_required and not sync_ok:
+        print(
+            "[WARN] Supabase-sync mangler/feilet; fortsetter med eksplisitt SOLGT-fail-safe "
+            "for å unngå at solgte posisjoner (f.eks. LSG.OL) blir skrevet tilbake. "
+            "Sett GitHub Secrets for full live-sync."
+        )
+
     ensure_candidates_and_watchlist(data)
     update_prices_and_portfolio(data, now_oslo)
     update_oslo_bors_meldinger(data)
@@ -896,7 +1221,8 @@ def main():
         print(f"[WARN] Kunne ikke oppdatere nordic_stocks/chart_history: {e}")
 
     print(f"[FERDIG] Lagret oppdatert data i {DATA_PATH}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

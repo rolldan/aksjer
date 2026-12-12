@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "updated_at": "2026-12-12T08:38:00+01:00",
+    "updated_at": "2026-12-12T11:43:51+01:00",
     "timezone": "Europe/Oslo (CET)",
     "portfolio_value_nok": 300150.98,
     "cash_nok": 33.15,
@@ -26,15 +26,15 @@
       "Nordea",
       "Danske Bank"
     ],
-    "last_rss_check": "2026-12-12T08:38:00+01:00",
+    "last_rss_check": "2026-12-12T11:43:51+01:00",
     "fx_rates": {
       "NOK": 1.0,
       "SEK": 0.9517,
       "DKK": 1.4334,
       "EUR": 10.74
     },
-    "day_change_nok": -2695.55,
-    "day_change_pct": -0.89,
+    "day_change_nok": -3160.86,
+    "day_change_pct": -1.04,
     "mobile_visible_value_nok": 274446.18,
     "cadeler_squeeze_out_nok": 25704.8,
     "model_portfolios_updated": "2026-12-03",
@@ -49,11 +49,11 @@
       "status": "skipped_missing_env",
       "required": true,
       "site": "aksjer",
-      "synced_at": "2026-12-12T08:38:00+01:00",
+      "synced_at": "2026-12-12T11:43:51+01:00",
       "message": "Supabase-sync hoppet over (mangler SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY/SUPABASE_PORTFOLIO_USER_ID)."
     },
     "explicit_sold_failsafe": {
-      "applied_at": "2026-12-12T08:38:00+01:00",
+      "applied_at": "2026-12-12T11:43:51+01:00",
       "tickers": [
         "BAKKA.OL",
         "ENVIP.OL",
@@ -63,7 +63,7 @@
       "newly_marked_sold": [],
       "realized_pnl_delta_nok": 0.0
     },
-    "last_newsweb_check": "2026-12-12T08:38:00+01:00",
+    "last_newsweb_check": "2026-12-12T11:43:51+01:00",
     "newsweb_status": "ok",
     "newsweb_window": {
       "from": "2026-12-05",
@@ -344,10 +344,10 @@
           "source": "Finansavisen / TDN Direkt (gjentar Kjøp etter Q3)"
         }
       ],
-      "prev_close": 395.4,
-      "day_change_pct": -1.92,
-      "price_updated_at": "2026-12-12 08:38 CET",
-      "day_change_nok": -1634.0,
+      "prev_close": 400.1,
+      "day_change_pct": -3.07,
+      "price_updated_at": "2026-12-12 11:43 CET",
+      "day_change_nok": -2644.5,
       "cost_nok": 63280.95,
       "unrealized_nok": 20096.05,
       "unrealized_pct": 31.76,
@@ -549,10 +549,10 @@
           "source": "Finansavisen / TDN Direkt (oppgradert fra Hold til Kjøp)"
         }
       ],
-      "prev_close": 181.0,
-      "day_change_pct": -2.15,
-      "price_updated_at": "2026-12-12 08:38 CET",
-      "day_change_nok": -1099.8,
+      "prev_close": 177.5,
+      "day_change_pct": -0.23,
+      "price_updated_at": "2026-12-12 11:43 CET",
+      "day_change_nok": -112.8,
       "cost_nok": 48656.28,
       "unrealized_nok": 1285.92,
       "unrealized_pct": 2.64,
@@ -746,10 +746,10 @@
           "source": "Finansavisen / TDN Direkt (lavere Lyse-roaming 2027–28)"
         }
       ],
-      "prev_close": 131.2,
-      "day_change_pct": 1.98,
-      "price_updated_at": "2026-12-12 08:38 CET",
-      "day_change_nok": 949.0,
+      "prev_close": 132.6,
+      "day_change_pct": 0.9,
+      "price_updated_at": "2026-12-12 11:43 CET",
+      "day_change_nok": 438.0,
       "cost_nok": 50271.45,
       "unrealized_nok": -1434.45,
       "unrealized_pct": -2.85,
@@ -943,9 +943,9 @@
           "source": "Finansavisen (foretrekker SalMar og Mowi)"
         }
       ],
-      "prev_close": 45.54,
-      "day_change_pct": -2.06,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "prev_close": 45.1,
+      "day_change_pct": -1.11,
+      "price_updated_at": "2026-12-12 11:43 CET",
       "day_change_nok": 0.0,
       "cost_nok": 31679.44,
       "unrealized_nok": -1440.88,
@@ -1230,10 +1230,10 @@
           "source": "Unge Investorer / Finwire (hevet fra 230 DKK)"
         }
       ],
-      "prev_close": 285.15,
-      "day_change_pct": 0.49,
-      "price_updated_at": "2026-12-12 08:38 CET",
-      "day_change_nok": 100.34,
+      "prev_close": 286.2,
+      "day_change_pct": 0.12,
+      "price_updated_at": "2026-12-12 11:43 CET",
+      "day_change_nok": 25.09,
       "cost_nok": 20202.34,
       "unrealized_nok": 334.7,
       "unrealized_pct": 1.66,
@@ -1435,9 +1435,9 @@
           "source": "Finansavisen / TDN Direkt (nedgradert grunnet Skottland)"
         }
       ],
-      "prev_close": 423.6,
-      "day_change_pct": -4.3,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "prev_close": 412.0,
+      "day_change_pct": -1.6,
+      "price_updated_at": "2026-12-12 11:43 CET",
       "day_change_nok": 0.0,
       "cost_nok": 19967.48,
       "unrealized_nok": -1615.08,
@@ -1626,7 +1626,7 @@
       ],
       "prev_close": 62.5,
       "day_change_pct": 0.16,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "price_updated_at": "2026-12-12 11:43 CET",
       "day_change_nok": 21.41,
       "cost_nok": 12895.06,
       "unrealized_nok": 509.63,
@@ -1799,7 +1799,7 @@
       ],
       "prev_close": 12.73,
       "day_change_pct": -4.32,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "price_updated_at": "2026-12-12 11:43 CET",
       "day_change_nok": -577.5,
       "cost_nok": 16411.5,
       "unrealized_nok": -3622.5,
@@ -2010,10 +2010,10 @@
           "source": "Börskollen"
         }
       ],
-      "prev_close": 201.0,
-      "day_change_pct": 1.19,
-      "price_updated_at": "2026-12-12 08:38 CET",
-      "day_change_nok": 139.33,
+      "prev_close": 200.2,
+      "day_change_pct": 1.6,
+      "price_updated_at": "2026-12-12 11:43 CET",
+      "day_change_nok": 185.77,
       "cost_nok": 13718.09,
       "unrealized_nok": -1909.97,
       "unrealized_pct": -13.92,
@@ -2199,9 +2199,9 @@
           "source": "DNB Nyheter (9x 2027e P/E)"
         }
       ],
-      "prev_close": 29.75,
-      "day_change_pct": 0.84,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "prev_close": 29.4,
+      "day_change_pct": 2.04,
+      "price_updated_at": "2026-12-12 11:43 CET",
       "day_change_nok": 0.0,
       "cost_nok": 0.0,
       "unrealized_nok": 0.0,
@@ -2372,10 +2372,10 @@
           "source": "Placera / Finwire & TargetWatch (etter Q3)"
         }
       ],
-      "prev_close": 10.04,
-      "day_change_pct": -0.2,
-      "price_updated_at": "2026-12-12 08:38 CET",
-      "day_change_nok": -21.48,
+      "prev_close": 10.14,
+      "day_change_pct": -1.18,
+      "price_updated_at": "2026-12-12 11:43 CET",
+      "day_change_nok": -128.88,
       "cost_nok": 16357.02,
       "unrealized_nok": -5595.54,
       "unrealized_pct": -34.21,
@@ -2561,10 +2561,10 @@
           "source": "Pareto Research History"
         }
       ],
-      "prev_close": 51.2,
-      "day_change_pct": -3.22,
-      "price_updated_at": "2026-12-12 08:38 CET",
-      "day_change_nok": -338.25,
+      "prev_close": 50.9,
+      "day_change_pct": -2.65,
+      "price_updated_at": "2026-12-12 11:43 CET",
+      "day_change_nok": -276.75,
       "cost_nok": 10083.95,
       "unrealized_nok": 73.8,
       "unrealized_pct": 0.73,
@@ -2750,10 +2750,10 @@
           "source": "Finansavisen / TDN Direkt"
         }
       ],
-      "prev_close": 39.9,
-      "day_change_pct": -1.5,
-      "price_updated_at": "2026-12-12 08:38 CET",
-      "day_change_nok": -129.0,
+      "prev_close": 39.2,
+      "day_change_pct": 0.26,
+      "price_updated_at": "2026-12-12 11:43 CET",
+      "day_change_nok": 21.5,
       "cost_nok": 13566.5,
       "unrealized_nok": -5117.0,
       "unrealized_pct": -37.72,
@@ -2919,10 +2919,10 @@
           "source": "Finansavisen / TDN Direkt"
         }
       ],
-      "prev_close": 13.6,
-      "day_change_pct": -2.35,
-      "price_updated_at": "2026-12-12 08:38 CET",
-      "day_change_nok": -105.6,
+      "prev_close": 13.62,
+      "day_change_pct": -2.5,
+      "price_updated_at": "2026-12-12 11:43 CET",
+      "day_change_nok": -112.2,
       "cost_nok": 5425.2,
       "unrealized_nok": -1042.8,
       "unrealized_pct": -19.22,
@@ -3084,9 +3084,9 @@
           "source": "Finansavisen (nedjustert fra 3,00 NOK etter Q3)"
         }
       ],
-      "prev_close": 1.71,
-      "day_change_pct": -1.87,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "prev_close": 1.698,
+      "day_change_pct": -1.18,
+      "price_updated_at": "2026-12-12 11:43 CET",
       "day_change_nok": 0.0,
       "cost_nok": 0.0,
       "unrealized_nok": 0.0,
@@ -3289,9 +3289,9 @@
           "source": "Placera / Finwire"
         }
       ],
-      "prev_close": 329.8,
-      "day_change_pct": -4.55,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "prev_close": 325.2,
+      "day_change_pct": -3.2,
+      "price_updated_at": "2026-12-12 11:43 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -3475,9 +3475,9 @@
           "source": "EFN / Placera"
         }
       ],
-      "prev_close": 417.55,
-      "day_change_pct": -2.67,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "prev_close": 409.1,
+      "day_change_pct": -0.66,
+      "price_updated_at": "2026-12-12 11:43 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -3653,9 +3653,9 @@
           "source": "Finansavisen / TDN Direkt"
         }
       ],
-      "prev_close": 221.25,
-      "day_change_pct": -2.87,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "prev_close": 217.75,
+      "day_change_pct": -1.31,
+      "price_updated_at": "2026-12-12 11:43 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -3839,9 +3839,9 @@
           "source": "Placera / Finwire"
         }
       ],
-      "prev_close": 205.8,
-      "day_change_pct": -5.1,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "prev_close": 201.6,
+      "day_change_pct": -3.13,
+      "price_updated_at": "2026-12-12 11:43 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -4017,9 +4017,9 @@
           "source": "Pareto Research History"
         }
       ],
-      "prev_close": 597.0,
-      "day_change_pct": -3.27,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "prev_close": 589.5,
+      "day_change_pct": -2.04,
+      "price_updated_at": "2026-12-12 11:43 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -4227,9 +4227,9 @@
           "source": "Börskollen / Investorprat"
         }
       ],
-      "prev_close": 318.3,
-      "day_change_pct": -6.94,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "prev_close": 313.5,
+      "day_change_pct": -5.52,
+      "price_updated_at": "2026-12-12 11:43 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -4413,9 +4413,9 @@
           "source": "Börskollen / Finwire"
         }
       ],
-      "prev_close": 391.1,
-      "day_change_pct": -6.37,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "prev_close": 388.8,
+      "day_change_pct": -5.81,
+      "price_updated_at": "2026-12-12 11:43 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -4615,9 +4615,9 @@
           "source": "Finansavisen / TDN Direkt"
         }
       ],
-      "prev_close": 388.0,
-      "day_change_pct": -3.76,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "prev_close": 384.0,
+      "day_change_pct": -2.76,
+      "price_updated_at": "2026-12-12 11:43 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -4785,9 +4785,9 @@
           "source": "Placera / Finwire"
         }
       ],
-      "prev_close": 92.15,
-      "day_change_pct": 0.16,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "prev_close": 92.0,
+      "day_change_pct": 0.33,
+      "price_updated_at": "2026-12-12 11:43 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -4963,9 +4963,9 @@
           "source": "Placera / Finwire"
         }
       ],
-      "prev_close": 95.05,
-      "day_change_pct": -3.89,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "prev_close": 96.1,
+      "day_change_pct": -4.94,
+      "price_updated_at": "2026-12-12 11:43 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 8,
@@ -5125,9 +5125,9 @@
           "source": "Finansavisen (i november-porteføljen)"
         }
       ],
-      "prev_close": 231.6,
-      "day_change_pct": -1.38,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "prev_close": 230.6,
+      "day_change_pct": -0.95,
+      "price_updated_at": "2026-12-12 11:43 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -5295,9 +5295,9 @@
           "source": "Finansavisen / TDN Direkt"
         }
       ],
-      "prev_close": 184.7,
-      "day_change_pct": -1.08,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "prev_close": 183.0,
+      "day_change_pct": -0.16,
+      "price_updated_at": "2026-12-12 11:43 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 8,
@@ -5595,9 +5595,9 @@
         ],
         "summary_no": "Basert på 10 år med kursdata har Sep (+3.7 %, positiv i 70 % av årene) og Mar (+3.2 %) vært de historisk sterkeste månedene, mens Mai (-3.8 %) og Aug (-3.4 %) har vært svakest. Beste 3-månedersperiode historisk er Sep–Nov (+5.4 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       },
-      "prev_close": 236.2,
-      "day_change_pct": -2.62,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "prev_close": 233.2,
+      "day_change_pct": -1.37,
+      "price_updated_at": "2026-12-12 11:43 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -5765,9 +5765,9 @@
         ],
         "summary_no": "Basert på 10 år med kursdata har Nov (+8.8 %, positiv i 80 % av årene) og Jan (+8.7 %) vært de historisk sterkeste månedene, mens Aug (-2.1 %) og Jul (-1.3 %) har vært svakest. Beste 3-månedersperiode historisk er Nov–Jan (+19.1 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       },
-      "prev_close": 90.7,
-      "day_change_pct": 0.88,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "prev_close": 90.3,
+      "day_change_pct": 1.33,
+      "price_updated_at": "2026-12-12 11:43 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -5935,9 +5935,9 @@
         ],
         "summary_no": "Basert på 4 år med kursdata har Jun (+11.0 %, positiv i 100 % av årene) og Feb (+8.4 %) vært de historisk sterkeste månedene, mens Aug (-2.4 %) og Mai (-1.6 %) har vært svakest. Beste 3-månedersperiode historisk er Des–Feb (+22.7 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       },
-      "prev_close": 147.0,
-      "day_change_pct": -4.35,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "prev_close": 146.1,
+      "day_change_pct": -3.76,
+      "price_updated_at": "2026-12-12 11:43 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -5965,9 +5965,9 @@
           "source": "Pareto Research History (i november-porteføljen)"
         }
       ],
-      "prev_close": 63.02,
-      "day_change_pct": -3.9,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "prev_close": 62.72,
+      "day_change_pct": -3.44,
+      "price_updated_at": "2026-12-12 11:43 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0,
@@ -6261,7 +6261,7 @@
       },
       "prev_close": 108.0,
       "day_change_pct": -5.0,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "price_updated_at": "2026-12-12 11:43 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -6421,9 +6421,9 @@
         ],
         "summary_no": "Basert på 7 år med kursdata har Jun (+9.4 %, positiv i 100 % av årene) og Apr (+4.8 %) vært de historisk sterkeste månedene, mens Aug (-6.9 %) og Mai (-5.6 %) har vært svakest. Beste 3-månedersperiode historisk er Apr–Jun (+8.7 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       },
-      "prev_close": 25.3,
-      "day_change_pct": -3.32,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "prev_close": 25.02,
+      "day_change_pct": -2.24,
+      "price_updated_at": "2026-12-12 11:43 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -6599,9 +6599,9 @@
         ],
         "summary_no": "Basert på 10 år med kursdata har Jun (+4.0 %, positiv i 80 % av årene) og Des (+2.9 %) vært de historisk sterkeste månedene, mens Mai (-2.9 %) og Okt (-1.5 %) har vært svakest. Beste 3-månedersperiode historisk er Des–Feb (+4.2 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       },
-      "prev_close": 384.5,
-      "day_change_pct": -0.23,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "prev_close": 380.1,
+      "day_change_pct": 0.92,
+      "price_updated_at": "2026-12-12 11:43 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -6769,9 +6769,9 @@
         ],
         "summary_no": "Basert på 10 år med kursdata har Feb (+1.8 %, positiv i 60 % av årene) og Nov (+1.4 %) vært de historisk sterkeste månedene, mens Jan (-1.1 %) og Mar (-0.9 %) har vært svakest. Beste 3-månedersperiode historisk er Okt–Des (+2.9 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       },
-      "prev_close": 109.0,
-      "day_change_pct": -0.18,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "prev_close": 108.0,
+      "day_change_pct": 0.74,
+      "price_updated_at": "2026-12-12 11:43 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -6947,9 +6947,9 @@
         ],
         "summary_no": "Basert på 5 år med kursdata har Feb (+11.4 %, positiv i 75 % av årene) og Sep (+8.9 %) vært de historisk sterkeste månedene, mens Okt (-6.8 %) og Aug (-5.1 %) har vært svakest. Beste 3-månedersperiode historisk er Feb–Apr (+11.5 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       },
-      "prev_close": 45.24,
-      "day_change_pct": -6.96,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "prev_close": 45.0,
+      "day_change_pct": -6.47,
+      "price_updated_at": "2026-12-12 11:43 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -7109,9 +7109,9 @@
         ],
         "summary_no": "Basert på 10 år med kursdata har Nov (+2.9 %, positiv i 90 % av årene) og Okt (+2.5 %) vært de historisk sterkeste månedene, mens Feb (-2.3 %) og Aug (-1.2 %) har vært svakest. Beste 3-månedersperiode historisk er Sep–Nov (+6.3 % samlet snitt). (Historisk sesongmønster er kun statistikk og ingen garanti for fremtidig kursutvikling.)"
       },
-      "prev_close": 293.4,
-      "day_change_pct": -2.73,
-      "price_updated_at": "2026-12-12 08:38 CET",
+      "prev_close": 289.6,
+      "day_change_pct": -1.45,
+      "price_updated_at": "2026-12-12 11:43 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -7522,12 +7522,12 @@
   "daily_values": [
     {
       "date": "2026-12-12",
-      "updated_at": "08:38 CET",
+      "updated_at": "11:43 CET",
       "portfolio_value_nok": 300150.98,
       "mobile_visible_value_nok": 274446.18,
       "total_value_nok": 300184.13,
-      "day_change_nok": -2695.55,
-      "day_change_pct": -0.89,
+      "day_change_nok": -3160.86,
+      "day_change_pct": -1.04,
       "unrealized_pnl_nok": 6200.24
     },
     {

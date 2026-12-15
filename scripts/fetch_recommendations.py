@@ -58,6 +58,10 @@ DEFAULT_WATCHLIST = [
     "MING.OL",
     "KOG.OL",
     "NOD.OL",
+    "AUTO.OL",
+    "HAUTO.OL",
+    "GJF.OL",
+    "PLSV.OL",
 ]
 
 # Eksplisitt solgte posisjoner (fail-safe når Supabase-secrets mangler, og belte+bukseseler etter sync).
@@ -252,17 +256,61 @@ ADDITIONAL_CANDIDATES = [
         "shares": 0,
         "gav": 0,
         "price": 260.00,
-        "rule_status": "Overvåkes",
-        "portfolio_action": "OVERBLIKK",
-        "portfolio_rationale": "Hold hos Pareto (280 NOK).",
+        "rule_status": "Kandidat",
+        "portfolio_action": "KANDIDAT",
+        "portfolio_rationale": "ABG best ideas desember med kursmål 305 (KJØP); Pareto HOLD 280.",
         "recommendations": [
-            {"broker": "Pareto Securities", "rating": "HOLD", "target": 280.0, "upside_pct": 7.7, "date": "2026-10-26", "source": "Pareto Research History"},
+            {"broker": "ABG Sundal Collier", "rating": "KJØP", "target": 305.0, "upside_pct": 5.7, "date": "2026-12-01", "source": "Finansavisen (ABG best ideas desember)"},
+            {"broker": "Pareto Securities", "rating": "HOLD", "target": 280.0, "upside_pct": -3.0, "date": "2026-10-26", "source": "Pareto Research History"},
+        ],
+    },
+    {
+        "ticker": "AUTO.OL",
+        "name": "AutoStore Holdings Ltd.",
+        "exchange": "OSE",
+        "currency": "NOK",
+        "sector": "Teknologi",
+        "in_portfolio": False,
+        "shares": 0,
+        "gav": 0,
+        "price": 15.90,
+        "rule_status": "Kandidat",
+        "portfolio_action": "KANDIDAT",
+        "portfolio_rationale": "Bred kjøpsstøtte (DNB Carnegie 24; Pareto/Arctic/SB1/Nordea ~19; ABG/SEB ~20), Fearnley HOLD 13.",
+        "recommendations": [
+            {"broker": "DNB Carnegie", "rating": "KJØP", "target": 24.0, "upside_pct": 50.9, "date": "2026-11-09", "source": "Finansavisen / TDN Direkt (oppgradert fra Hold/17)"},
+            {"broker": "ABG Sundal Collier", "rating": "KJØP", "target": 20.0, "upside_pct": 25.8, "date": "2026-11-06", "source": "Finansavisen / TDN Direkt"},
+            {"broker": "SEB", "rating": "KJØP", "target": 20.0, "upside_pct": 25.8, "date": "2026-08-25", "source": "TargetWatch / Finansavisen"},
+            {"broker": "Arctic Securities", "rating": "KJØP", "target": 19.0, "upside_pct": 19.5, "date": "2026-11-06", "source": "Finansavisen / TDN Direkt"},
+            {"broker": "SB1 Markets", "rating": "KJØP", "target": 19.0, "upside_pct": 19.5, "date": "2026-08-14", "source": "TargetWatch / Investorprat"},
+            {"broker": "Nordea", "rating": "KJØP", "target": 19.0, "upside_pct": 19.5, "date": "2026-11-06", "source": "Finansavisen / TDN Direkt"},
+            {"broker": "Pareto Securities", "rating": "KJØP", "target": 18.0, "upside_pct": 13.2, "date": "2026-11-06", "source": "Pareto Research History"},
+            {"broker": "Fearnley Securities", "rating": "HOLD", "target": 13.0, "upside_pct": -18.2, "date": "2026-11-06", "source": "Finansavisen / TDN Direkt (oppgradert fra Selg)"},
+        ],
+    },
+    {
+        "ticker": "HAUTO.OL",
+        "name": "Höegh Autoliners ASA",
+        "exchange": "OSE",
+        "currency": "NOK",
+        "sector": "Shipping / Transport",
+        "in_portfolio": False,
+        "shares": 0,
+        "gav": 0,
+        "price": 162.70,
+        "rule_status": "Kandidat",
+        "portfolio_action": "KANDIDAT",
+        "portfolio_rationale": "ABG best ideas desember (194) og Pareto KJØP ~200 (03.12).",
+        "recommendations": [
+            {"broker": "Pareto Securities", "rating": "KJØP", "target": 200.0, "upside_pct": 22.9, "date": "2026-12-03", "source": "Pareto Research History"},
+            {"broker": "ABG Sundal Collier", "rating": "KJØP", "target": 194.0, "upside_pct": 19.2, "date": "2026-12-01", "source": "Finansavisen (ABG best ideas desember)"},
         ],
     },
 ]
 
 EXTRA_OSLO_ISSUERS = [
-    "MOWI", "DOFG", "KIT", "KMAR", "ODL", "LINK", "ORK", "YAR", "VAR", "GJF", "ELK", "B2I", "ENDUR"
+    "MOWI", "DOFG", "KIT", "KMAR", "ODL", "LINK", "ORK", "YAR", "VAR", "GJF",
+    "ELK", "B2I", "ENDUR", "AUTO", "HAUTO", "NHY", "TGS", "BOHUS", "PLSV",
 ]
 
 RSS_FEEDS = [
@@ -272,6 +320,16 @@ RSS_FEEDS = [
         + urllib.parse.quote(
             '("kursmål" OR "anbefaling" OR "oppgraderer" OR "nedgraderer") '
             '("Pareto" OR "DNB Carnegie" OR "ABG" OR "Arctic" OR "SB1 Markets" OR "SEB" OR "Fearnley" OR "Nordea" OR "Danske Bank")'
+        )
+        + "&hl=no&gl=NO&ceid=NO:no",
+    },
+    {
+        "name": "Google News – AutoStore & shipping (NO)",
+        "url": "https://news.google.com/rss/search?q="
+        + urllib.parse.quote(
+            '(AutoStore OR "Höegh Autoliners" OR Hafnia OR "Subsea 7" OR Paratus) '
+            '("kursmål" OR anbefaling OR oppgraderer) '
+            '(Pareto OR Carnegie OR ABG OR Arctic OR Fearnley OR Nordea OR SEB)'
         )
         + "&hl=no&gl=NO&ceid=NO:no",
     },

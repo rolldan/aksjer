@@ -469,24 +469,31 @@
     const dayCls = dayPct >= 0 ? "upside-pos" : "upside-neg";
     const watched = isWatched(stock.ticker);
 
+    const sortedRecs = [...stats.filteredRecs].sort((a, b) =>
+      String(b.date || "").localeCompare(String(a.date || ""))
+    );
     const recsHtml =
-      stats.filteredRecs.length > 0
-        ? stats.filteredRecs
+      sortedRecs.length > 0
+        ? sortedRecs
             .map((r) => {
               const uCls = r.upside_pct >= 0 ? "upside-pos" : "upside-neg";
               const uPref = r.upside_pct >= 0 ? "+" : "";
+              const tgt =
+                r.target != null && Number(r.target) > 0
+                  ? `${formatNumber(r.target, 2)} ${stock.currency}`
+                  : "–";
               return `
                 <div class="rec-row">
                   <strong>${r.broker}</strong>
                   <span class="badge ${ratingBadgeClass(r.rating)}">${r.rating}</span>
-                  <span>${formatNumber(r.target, 2)} ${stock.currency}</span>
+                  <span>${tgt}</span>
                   <span class="${uCls}">${uPref}${formatNumber(r.upside_pct, 1)} %</span>
-                  <div class="rec-source">${r.date} &bull; ${r.source}</div>
+                  <div class="rec-source">${r.date || "?"} &bull; ${r.source || ""}</div>
                 </div>
               `;
             })
             .join("")
-        : `<div class="rec-source" style="padding: 0.4rem;">Ingen registrerte meglerkursmål i tabellen ennå.</div>`;
+        : `<div class="rec-source" style="padding: 0.4rem;">Ingen registrerte meglerkursmål i tabellen ennå. Timvis Actions oppdaterer fra RSS/Pareto når aksjen er i listen.</div>`;
 
     return `
       <article class="stock-card">

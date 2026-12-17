@@ -62,6 +62,8 @@ DEFAULT_WATCHLIST = [
     "HAUTO.OL",
     "GJF.OL",
     "PLSV.OL",
+    "CAPT.OL",
+    "KLDVK.OL",
 ]
 
 # Eksplisitt solgte posisjoner (fail-safe når Supabase-secrets mangler, og belte+bukseseler etter sync).
@@ -306,11 +308,52 @@ ADDITIONAL_CANDIDATES = [
             {"broker": "ABG Sundal Collier", "rating": "KJØP", "target": 194.0, "upside_pct": 19.2, "date": "2026-12-01", "source": "Finansavisen (ABG best ideas desember)"},
         ],
     },
+    {
+        "ticker": "CAPT.OL",
+        "name": "Capital Tankers Corp.",
+        "exchange": "OSE",
+        "currency": "NOK",
+        "sector": "Shipping / Transport",
+        "in_portfolio": False,
+        "shares": 0,
+        "gav": 0,
+        "price": 178.78,
+        "rule_status": "Kandidat",
+        "portfolio_action": "KANDIDAT",
+        "portfolio_rationale": "DNB Carnegie startet dekning 17.12.2026 med KJØP 310. Bred kjøpsstøtte blant tankmeglere.",
+        "recommendations": [
+            {"broker": "DNB Carnegie", "rating": "KJØP", "target": 310.0, "upside_pct": 73.4, "date": "2026-12-17", "source": "Finansavisen / TDN Direkt (starter dekning)"},
+            {"broker": "Fearnley Securities", "rating": "KJØP", "target": 318.0, "upside_pct": 77.9, "date": "2026-12-01", "source": "Finansavisen / TDN Direkt"},
+            {"broker": "Arctic Securities", "rating": "KJØP", "target": 291.0, "upside_pct": 62.8, "date": "2026-12-01", "source": "Finansavisen / TDN Direkt (hevet fra 247)"},
+            {"broker": "SB1 Markets", "rating": "KJØP", "target": 280.0, "upside_pct": 56.6, "date": "2026-10-07", "source": "Investorprat"},
+            {"broker": "ABG Sundal Collier", "rating": "KJØP", "target": 270.0, "upside_pct": 51.0, "date": "2026-12-01", "source": "Finansavisen / TDN Direkt (hevet fra 233)"},
+            {"broker": "Pareto Securities", "rating": "KJØP", "target": 250.0, "upside_pct": 39.8, "date": "2026-12-01", "source": "Finansavisen (25,50 USD ≈ 250 NOK)"},
+            {"broker": "Clarksons Securities", "rating": "KJØP", "target": 225.0, "upside_pct": 25.9, "date": "2026-12-01", "source": "Finansavisen / TDN Direkt (hevet fra 200)"},
+        ],
+    },
+    {
+        "ticker": "KLDVK.OL",
+        "name": "Kaldvik AS",
+        "exchange": "OSE",
+        "currency": "NOK",
+        "sector": "Sjømat",
+        "in_portfolio": False,
+        "shares": 0,
+        "gav": 0,
+        "price": 1.14,
+        "rule_status": "Kandidat",
+        "portfolio_action": "KANDIDAT",
+        "portfolio_rationale": "ABG KJØP 0,60 EUR (30.10.2026, ned fra 0,80). Euronext Growth («Kalding»).",
+        "recommendations": [
+            {"broker": "ABG Sundal Collier", "rating": "KJØP", "target": 6.47, "upside_pct": 467.5, "date": "2026-10-30", "source": "Finansavisen / TDN Direkt (0,60 EUR ≈ 6,47 NOK; ned fra 0,80 EUR)"},
+        ],
+    },
 ]
 
 EXTRA_OSLO_ISSUERS = [
     "MOWI", "DOFG", "KIT", "KMAR", "ODL", "LINK", "ORK", "YAR", "VAR", "GJF",
     "ELK", "B2I", "ENDUR", "AUTO", "HAUTO", "NHY", "TGS", "BOHUS", "PLSV",
+    "CAPT", "KLDVK",
 ]
 
 RSS_FEEDS = [
@@ -368,9 +411,102 @@ RATING_PATTERNS = [
 ]
 
 TARGET_REGEX = re.compile(
-    r"(?:kursmål(?:et)?|riktkurs(?:en)?|til)\s*(?:på|til)?\s*(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:kroner|kr|nok|sek|dkk|eur)?",
+    r"(?:kursmål(?:et)?|riktkurs(?:en)?)\s*(?:på|til|:)?\s*(\d{1,4}(?:[.,]\d{1,2})?)",
     re.IGNORECASE,
 )
+
+# Korte/tvetydige ticker-baser som IKKE skal matches som hele ord i nyhetstitler
+# (f.eks. «auto» i AutoStore, «kit» i «kjøpsanbefaling»).
+AMBIGUOUS_TICKER_BASES = {
+    "auto", "kit", "nod", "ork", "var", "tel", "hex", "sal", "nov", "sub", "end", "link",
+}
+
+# Alias → ticker for RSS/nyhetsgjenkjenning (lengste treff vinner).
+STOCK_ALIASES = {
+    "autostore holdings": "AUTO.OL",
+    "autostore": "AUTO.OL",
+    "auto store": "AUTO.OL",
+    "capital tankers": "CAPT.OL",
+    "kaldvik": "KLDVK.OL",
+    "kalding": "KLDVK.OL",
+    "höegh autoliners": "HAUTO.OL",
+    "hoegh autoliners": "HAUTO.OL",
+    "høegh autoliners": "HAUTO.OL",
+    "vår energi": "VAR.OL",
+    "var energi": "VAR.OL",
+    "paratus energy": "PLSV.OL",
+    "paratus": "PLSV.OL",
+    "norsk hydro": "NHY.OL",
+    "sparebank 1 smn": "MING.OL",
+    "gjensidige forsikring": "GJF.OL",
+    "gjensidige": "GJF.OL",
+    "storebrand": "STB.OL",
+    "investor ab": "INVE-B.ST",
+    "kongsberg gruppen": "KOG.OL",
+    "kongsberg maritime": "KMAR.OL",
+    "nordic semiconductor": "NOD.OL",
+    "subsea 7": "SUBC.OL",
+    "subsea7": "SUBC.OL",
+    "dnb bank": "DNB.OL",
+    "aker bp": "AKRBP.OL",
+    "b2 impact": "B2I.OL",
+    "hexagon composites": "HEX.OL",
+    "envipco": "ENVIP.OL",
+    "novo nordisk": "NOVO-B.CO",
+    "odfjell drilling": "ODL.OL",
+    "link mobility": "LINK.OL",
+    "dof group": "DOFG.OL",
+    "salmar": "SALM.OL",
+    "mowi": "MOWI.OL",
+    "hafnia": "HAFNI.OL",
+    "scatec": "SCATC.OL",
+    "telenor": "TEL.OL",
+    "equinor": "EQNR.OL",
+    "yara": "YAR.OL",
+    "orkla": "ORK.OL",
+    "vend marketplaces": "VEND.OL",
+    "kitron": "KIT.OL",
+    "elkem": "ELK.OL",
+    "bakkafrost": "BAKKA.OL",
+    "lerøy": "LSG.OL",
+    "leroy": "LSG.OL",
+}
+
+PARETO_HISTORY_URL = "https://paretosec.com/compliancedownloads/ParetoSecuritiesResearchHistory.pdf"
+
+PARETO_NAME_TO_TICKER = {
+    "autostore": "AUTO.OL",
+    "capital tankers": "CAPT.OL",
+    "kaldvik": "KLDVK.OL",
+    "dnb": "DNB.OL",
+    "storebrand": "STB.OL",
+    "gjensidige forsikring": "GJF.OL",
+    "sparebank 1 smn": "MING.OL",
+    "salmar": "SALM.OL",
+    "mowi": "MOWI.OL",
+    "subsea 7": "SUBC.OL",
+    "hafnia ltd.": "HAFNI.OL",
+    "hafnia ltd": "HAFNI.OL",
+    "equinor": "EQNR.OL",
+    "kongsberg gruppen": "KOG.OL",
+    "kongsberg maritime": "KMAR.OL",
+    "nordic semiconductor": "NOD.OL",
+    "telenor": "TEL.OL",
+    "aker bp": "AKRBP.OL",
+    "kitron": "KIT.OL",
+    "orkla": "ORK.OL",
+    "yara": "YAR.OL",
+    "scatec": "SCATC.OL",
+    "odfjell drilling": "ODL.OL",
+    "link mobility group": "LINK.OL",
+    "hexagon composites": "HEX.OL",
+    "envipco holding": "ENVIP.OL",
+    "vend": "VEND.OL",
+    "höegh autoliners": "HAUTO.OL",
+    "norsk hydro": "NHY.OL",
+    "paratus energy services": "PLSV.OL",
+    "vår energi": "VAR.OL",
+}
 
 BORSMELDING_NOISE_PATTERNS = re.compile(
     r"(?:renteregulering|fixation of interest rate|offentliggjøring av rente|new interest rate|"
@@ -380,17 +516,103 @@ BORSMELDING_NOISE_PATTERNS = re.compile(
 )
 
 
+def _recalc_upside(stock: dict, rec: dict):
+    price = float(stock.get("price") or 0)
+    target = rec.get("target")
+    if price > 0 and target is not None:
+        try:
+            rec["upside_pct"] = round(((float(target) / price) - 1) * 100, 1)
+        except (TypeError, ValueError, ZeroDivisionError):
+            pass
+
+
+def upsert_recommendation(stock: dict, broker: str, rating, target, date: str, source: str) -> bool:
+    """Oppdater/sett inn én megler-anbefaling på et aksjekort. Returnerer True ved endring."""
+    if not stock or not broker:
+        return False
+    if rating is None and target is None:
+        return False
+
+    recs = stock.setdefault("recommendations", [])
+    existing = next((r for r in recs if (r.get("broker") or "") == broker), None)
+    date = date or datetime.date.today().isoformat()
+
+    if existing:
+        old_date = existing.get("date") or ""
+        if date < old_date:
+            return False
+        changed = False
+        if date > old_date:
+            existing["date"] = date
+            changed = True
+        if rating and existing.get("rating") != rating:
+            existing["rating"] = rating
+            changed = True
+        if target is not None:
+            try:
+                t = float(target)
+            except (TypeError, ValueError):
+                t = None
+            if t is not None and existing.get("target") != t:
+                existing["target"] = t
+                changed = True
+        if source and existing.get("source") != source:
+            existing["source"] = source
+            changed = True
+        if changed:
+            _recalc_upside(stock, existing)
+        return changed
+
+    entry = {
+        "broker": broker,
+        "rating": rating or "HOLD",
+        "target": float(target) if target is not None else None,
+        "date": date,
+        "source": source or "RSS",
+    }
+    _recalc_upside(stock, entry)
+    recs.append(entry)
+    recs.sort(key=lambda r: r.get("date") or "", reverse=True)
+    return True
+
+
 def ensure_candidates_and_watchlist(data: dict):
     stocks = data.setdefault("stocks", [])
-    existing_tickers = {s.get("ticker", "").upper() for s in stocks}
+    by_ticker = {(s.get("ticker") or "").upper(): s for s in stocks}
+
     for cand in ADDITIONAL_CANDIDATES:
-        if cand["ticker"].upper() not in existing_tickers:
+        t = cand["ticker"].upper()
+        if t not in by_ticker:
             stocks.append(dict(cand))
-            existing_tickers.add(cand["ticker"].upper())
+            by_ticker[t] = stocks[-1]
+        else:
+            # Synk seed-anbefalinger inn på eksisterende kort (mangler/eldre broker-linjer).
+            existing = by_ticker[t]
+            for field in ("name", "sector", "portfolio_rationale", "rule_status", "portfolio_action"):
+                if cand.get(field) and (
+                    not existing.get(field)
+                    or existing.get(field) in ("Følg med på", "FØLG MED PÅ", "Overvåkes", t)
+                ):
+                    existing[field] = cand[field]
+            for rec in cand.get("recommendations") or []:
+                upsert_recommendation(
+                    existing,
+                    rec.get("broker"),
+                    rec.get("rating"),
+                    rec.get("target"),
+                    rec.get("date"),
+                    rec.get("source") or "ADDITIONAL_CANDIDATES seed",
+                )
 
     if "watchlist" not in data or not isinstance(data["watchlist"], list) or len(data["watchlist"]) == 0:
         data["watchlist"] = list(DEFAULT_WATCHLIST)
+    else:
+        # Sørg for at standardfølger (AUTO m.fl.) ikke forsvinner fra watchlist over tid.
+        for wt in DEFAULT_WATCHLIST:
+            if wt not in data["watchlist"]:
+                data["watchlist"].append(wt)
 
+    existing_tickers = set(by_ticker.keys())
     for wt in data["watchlist"]:
         wt_up = (wt or "").strip().upper()
         if wt_up and wt_up not in existing_tickers:
@@ -1301,24 +1523,58 @@ def detect_target(text: str):
 
 def detect_stock(text: str, stocks: list):
     text_lower = text.lower()
+    stocks_by_ticker = {(s.get("ticker") or "").upper(): s for s in stocks}
+
+    # 1) Eksplisitte alias (lengste først) — nødvendig for AutoStore vs ticker AUTO.
+    for alias in sorted(STOCK_ALIASES.keys(), key=len, reverse=True):
+        if alias in text_lower:
+            ticker = STOCK_ALIASES[alias]
+            if ticker in stocks_by_ticker:
+                return ticker
+
+    # 2) Selskapsnavn (lengste først for å unngå «Kongsberg» → Maritime før Gruppen).
+    name_hits = []
     for s in stocks:
-        ticker_base = s["ticker"].split(".")[0].lower()
         name_clean = (
-            s["name"]
+            (s.get("name") or "")
             .replace("ASA", "")
             .replace("A/S", "")
             .replace("AB", "")
             .replace("Oyj", "")
+            .replace("Ltd.", "")
             .replace("Ltd", "")
             .replace("Corp", "")
+            .replace("Holdings", "")
+            .replace("Holding", "")
+            .replace("Group", "")
             .replace("ser. B", "")
-            .strip()
+            .strip(" .")
             .lower()
         )
-        if name_clean and len(name_clean) >= 3 and name_clean in text_lower:
-            return s["ticker"]
-        if len(ticker_base) >= 3 and re.search(rf"\b{re.escape(ticker_base)}\b", text, re.IGNORECASE):
-            return s["ticker"]
+        if name_clean and len(name_clean) >= 4 and name_clean in text_lower:
+            name_hits.append((len(name_clean), s["ticker"]))
+        # Første meningsfulle token (f.eks. «AutoStore» fra «AutoStore Holdings»).
+        token = name_clean.split()[0] if name_clean else ""
+        if token and len(token) >= 5 and re.search(rf"\b{re.escape(token)}\b", text_lower):
+            name_hits.append((len(token), s["ticker"]))
+    if name_hits:
+        name_hits.sort(reverse=True)
+        return name_hits[0][1]
+
+    # 3) Ticker-base — hopp over tvetydige korte koder med mindre de står som «AUTO.OL» / «AUTO:».
+    for s in stocks:
+        ticker = s.get("ticker") or ""
+        ticker_base = ticker.split(".")[0].lower()
+        if len(ticker_base) < 3:
+            continue
+        if re.search(rf"\b{re.escape(ticker_base)}\.(?:ol|st|co|he)\b", text_lower):
+            return ticker
+        if re.search(rf"\b{re.escape(ticker_base)}\s*:", text_lower):
+            return ticker
+        if ticker_base in AMBIGUOUS_TICKER_BASES:
+            continue
+        if re.search(rf"\b{re.escape(ticker_base)}\b", text, re.IGNORECASE):
+            return ticker
     return None
 
 
@@ -1352,6 +1608,33 @@ def fetch_rss_items(feed_url: str, timeout: int = 12):
         if title:
             items.append({"title": title, "link": link, "published": pub_date, "source": source})
     return items
+
+
+def apply_news_to_stock_recommendations(data: dict) -> int:
+    """Skriv RSS/nyhets-deteksjoner inn på aksjekortene (tidligere ble de bare lagret i news_feed)."""
+    stocks_by_ticker = {(s.get("ticker") or "").upper(): s for s in data.get("stocks", [])}
+    applied = 0
+    for entry in data.get("news_feed") or []:
+        ticker = (entry.get("detected_ticker") or "").upper()
+        broker = entry.get("broker")
+        rating = entry.get("detected_rating")
+        target = entry.get("detected_target")
+        if not ticker or ticker not in stocks_by_ticker:
+            continue
+        if not broker or (rating is None and target is None):
+            continue
+        source = entry.get("source") or "RSS / Google News"
+        title = (entry.get("title") or "")[:90]
+        if upsert_recommendation(
+            stocks_by_ticker[ticker],
+            broker,
+            rating,
+            target,
+            entry.get("published"),
+            f"{source}: {title}" if title else source,
+        ):
+            applied += 1
+    return applied
 
 
 def update_rss_news(data: dict, now_oslo: datetime.datetime):
@@ -1396,10 +1679,114 @@ def update_rss_news(data: dict, now_oslo: datetime.datetime):
         existing_news.values(),
         key=lambda x: x.get("published", ""),
         reverse=True,
-    )[:40]
+    )[:80]
 
     data["news_feed"] = sorted_news
     data.setdefault("metadata", {})["last_rss_check"] = now_oslo.isoformat(timespec="seconds")
+
+    applied = apply_news_to_stock_recommendations(data)
+    print(f"[OK] Anvendte {applied} RSS-deteksjoner på aksjekort (recommendations).")
+
+
+def update_pareto_research_history(data: dict, now_oslo: datetime.datetime):
+    """Hent Pareto Research History-PDF og oppdater siste Buy/Hold/Sell + kursmål."""
+    stocks_by_ticker = {(s.get("ticker") or "").upper(): s for s in data.get("stocks", [])}
+    try:
+        req = urllib.request.Request(
+            PARETO_HISTORY_URL,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; NordiskPortefoljeBot/1.0)"},
+        )
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            pdf_bytes = resp.read()
+    except Exception as e:
+        print(f"[WARN] Kunne ikke hente Pareto Research History: {e}")
+        return
+
+    text = ""
+    # 1) pdftotext (poppler) når tilgjengelig i CI
+    try:
+        import subprocess
+        import tempfile
+
+        with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tmp:
+            tmp.write(pdf_bytes)
+            tmp_path = tmp.name
+        try:
+            text = subprocess.check_output(
+                ["pdftotext", "-layout", tmp_path, "-"],
+                text=True,
+                errors="replace",
+                timeout=60,
+            )
+        finally:
+            try:
+                os.unlink(tmp_path)
+            except OSError:
+                pass
+    except Exception:
+        text = ""
+
+    # 2) pypdf-fallback (pip install pypdf i workflow / lokalt)
+    if not text or len(text) < 500:
+        try:
+            from pypdf import PdfReader
+            import io
+
+            reader = PdfReader(io.BytesIO(pdf_bytes))
+            text = "\n".join((p.extract_text() or "") for p in reader.pages)
+        except Exception as e:
+            print(f"[WARN] Pareto PDF pypdf-fallback feilet: {e}")
+
+    if not text or len(text) < 500:
+        print("[WARN] Pareto Research History: tom/for kort tekst etter parsing.")
+        return
+
+    # Linjer typisk: 06.11.2026 AutoStore Buy 18,01 14,16 NOK ...
+    line_re = re.compile(
+        r"(?P<date>\d{2}\.\d{2}\.\d{4})\s+(?P<company>.+?)\s+"
+        r"(?P<rec>Buy|Hold|Sell)\s+(?P<target>\d{1,4}(?:[.,]\d{1,2})?)",
+        re.IGNORECASE,
+    )
+    rating_map = {"buy": "KJØP", "hold": "HOLD", "sell": "SELG"}
+    latest = {}  # ticker -> (iso_date, rating, target)
+
+    for m in line_re.finditer(text):
+        company = (m.group("company") or "").strip().lower()
+        company = re.sub(r"\s+", " ", company)
+        ticker = PARETO_NAME_TO_TICKER.get(company)
+        if not ticker:
+            # Prøv kortere nøkler
+            for name, t in PARETO_NAME_TO_TICKER.items():
+                if company.startswith(name) or name in company:
+                    ticker = t
+                    break
+        if not ticker or ticker not in stocks_by_ticker:
+            continue
+        d, mo, y = m.group("date").split(".")
+        iso = f"{y}-{mo}-{d}"
+        try:
+            target = float(m.group("target").replace(",", "."))
+        except ValueError:
+            continue
+        rating = rating_map.get(m.group("rec").lower())
+        prev = latest.get(ticker)
+        if prev is None or iso >= prev[0]:
+            latest[ticker] = (iso, rating, target)
+
+    applied = 0
+    for ticker, (iso, rating, target) in latest.items():
+        if upsert_recommendation(
+            stocks_by_ticker[ticker],
+            "Pareto Securities",
+            rating,
+            target,
+            iso,
+            "Pareto Research History PDF",
+        ):
+            applied += 1
+
+    data.setdefault("metadata", {})["last_pareto_history_check"] = now_oslo.isoformat(timespec="seconds")
+    print(f"[OK] Pareto Research History: oppdaterte {applied} aksjer ({len(latest)} treff i dekning).")
 
 
 def main():
@@ -1421,6 +1808,7 @@ def main():
     update_prices_and_portfolio(data, now_oslo)
     update_oslo_bors_meldinger(data, now_oslo)
     update_rss_news(data, now_oslo)
+    update_pareto_research_history(data, now_oslo)
 
     with open(DATA_PATH, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)

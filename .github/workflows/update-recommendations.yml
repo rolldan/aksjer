@@ -33,6 +33,12 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Installer PDF-verktøy (Pareto Research History)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils || echo "poppler-utils mangler; bruker pypdf-fallback"
+          python3 -m pip install --quiet pypdf
+
       - name: Hent siste kurser, porteføljeverdi, børsmeldinger og megleranbefalinger
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}

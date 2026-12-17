@@ -62,6 +62,8 @@ DEFAULT_WATCHLIST = [
     "HAUTO.OL",
     "GJF.OL",
     "PLSV.OL",
+    "CAPT.OL",
+    "KLDVK.OL",
 ]
 
 # Eksplisitt solgte posisjoner (fail-safe når Supabase-secrets mangler, og belte+bukseseler etter sync).
@@ -306,11 +308,52 @@ ADDITIONAL_CANDIDATES = [
             {"broker": "ABG Sundal Collier", "rating": "KJØP", "target": 194.0, "upside_pct": 19.2, "date": "2026-12-01", "source": "Finansavisen (ABG best ideas desember)"},
         ],
     },
+    {
+        "ticker": "CAPT.OL",
+        "name": "Capital Tankers Corp.",
+        "exchange": "OSE",
+        "currency": "NOK",
+        "sector": "Shipping / Transport",
+        "in_portfolio": False,
+        "shares": 0,
+        "gav": 0,
+        "price": 178.78,
+        "rule_status": "Kandidat",
+        "portfolio_action": "KANDIDAT",
+        "portfolio_rationale": "DNB Carnegie startet dekning 17.12.2026 med KJØP 310. Bred kjøpsstøtte blant tankmeglere.",
+        "recommendations": [
+            {"broker": "DNB Carnegie", "rating": "KJØP", "target": 310.0, "upside_pct": 73.4, "date": "2026-12-17", "source": "Finansavisen / TDN Direkt (starter dekning)"},
+            {"broker": "Fearnley Securities", "rating": "KJØP", "target": 318.0, "upside_pct": 77.9, "date": "2026-12-01", "source": "Finansavisen / TDN Direkt"},
+            {"broker": "Arctic Securities", "rating": "KJØP", "target": 291.0, "upside_pct": 62.8, "date": "2026-12-01", "source": "Finansavisen / TDN Direkt (hevet fra 247)"},
+            {"broker": "SB1 Markets", "rating": "KJØP", "target": 280.0, "upside_pct": 56.6, "date": "2026-10-07", "source": "Investorprat"},
+            {"broker": "ABG Sundal Collier", "rating": "KJØP", "target": 270.0, "upside_pct": 51.0, "date": "2026-12-01", "source": "Finansavisen / TDN Direkt (hevet fra 233)"},
+            {"broker": "Pareto Securities", "rating": "KJØP", "target": 250.0, "upside_pct": 39.8, "date": "2026-12-01", "source": "Finansavisen (25,50 USD ≈ 250 NOK)"},
+            {"broker": "Clarksons Securities", "rating": "KJØP", "target": 225.0, "upside_pct": 25.9, "date": "2026-12-01", "source": "Finansavisen / TDN Direkt (hevet fra 200)"},
+        ],
+    },
+    {
+        "ticker": "KLDVK.OL",
+        "name": "Kaldvik AS",
+        "exchange": "OSE",
+        "currency": "NOK",
+        "sector": "Sjømat",
+        "in_portfolio": False,
+        "shares": 0,
+        "gav": 0,
+        "price": 1.14,
+        "rule_status": "Kandidat",
+        "portfolio_action": "KANDIDAT",
+        "portfolio_rationale": "ABG KJØP 0,60 EUR (30.10.2026, ned fra 0,80). Euronext Growth («Kalding»).",
+        "recommendations": [
+            {"broker": "ABG Sundal Collier", "rating": "KJØP", "target": 6.47, "upside_pct": 467.5, "date": "2026-10-30", "source": "Finansavisen / TDN Direkt (0,60 EUR ≈ 6,47 NOK; ned fra 0,80 EUR)"},
+        ],
+    },
 ]
 
 EXTRA_OSLO_ISSUERS = [
     "MOWI", "DOFG", "KIT", "KMAR", "ODL", "LINK", "ORK", "YAR", "VAR", "GJF",
     "ELK", "B2I", "ENDUR", "AUTO", "HAUTO", "NHY", "TGS", "BOHUS", "PLSV",
+    "CAPT", "KLDVK",
 ]
 
 RSS_FEEDS = [
@@ -383,6 +426,9 @@ STOCK_ALIASES = {
     "autostore holdings": "AUTO.OL",
     "autostore": "AUTO.OL",
     "auto store": "AUTO.OL",
+    "capital tankers": "CAPT.OL",
+    "kaldvik": "KLDVK.OL",
+    "kalding": "KLDVK.OL",
     "höegh autoliners": "HAUTO.OL",
     "hoegh autoliners": "HAUTO.OL",
     "høegh autoliners": "HAUTO.OL",
@@ -430,6 +476,8 @@ PARETO_HISTORY_URL = "https://paretosec.com/compliancedownloads/ParetoSecurities
 
 PARETO_NAME_TO_TICKER = {
     "autostore": "AUTO.OL",
+    "capital tankers": "CAPT.OL",
+    "kaldvik": "KLDVK.OL",
     "dnb": "DNB.OL",
     "storebrand": "STB.OL",
     "gjensidige forsikring": "GJF.OL",

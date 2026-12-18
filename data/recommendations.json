@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "updated_at": "2026-12-18T00:33:03+01:00",
+    "updated_at": "2026-12-18T01:57:30+01:00",
     "timezone": "Europe/Oslo (CET)",
-    "portfolio_value_nok": 302906.9,
+    "portfolio_value_nok": 302899.77,
     "cash_nok": 33.15,
-    "total_value_nok": 302940.05,
-    "cost_basis_nok": 293910.45,
-    "unrealized_pnl_nok": 8996.45,
+    "total_value_nok": 302932.92,
+    "cost_basis_nok": 293903.38,
+    "unrealized_pnl_nok": 8996.39,
     "unrealized_pnl_pct": 3.06,
     "realized_pnl_nok": 129853.36,
     "rules": {
@@ -26,16 +26,16 @@
       "Nordea",
       "Danske Bank"
     ],
-    "last_rss_check": "2026-12-18T00:33:03+01:00",
+    "last_rss_check": "2026-12-18T01:57:30+01:00",
     "fx_rates": {
       "NOK": 1.0,
-      "SEK": 0.9491,
-      "DKK": 1.4357,
+      "SEK": 0.9492,
+      "DKK": 1.435,
       "EUR": 10.74
     },
-    "day_change_nok": -3271.9,
+    "day_change_nok": -3272.11,
     "day_change_pct": -1.07,
-    "mobile_visible_value_nok": 277202.1,
+    "mobile_visible_value_nok": 277194.97,
     "cadeler_squeeze_out_nok": 25704.8,
     "model_portfolios_updated": "2026-12-15",
     "model_portfolios_week": 51,
@@ -50,11 +50,11 @@
       "status": "skipped_missing_env",
       "required": true,
       "site": "aksjer",
-      "synced_at": "2026-12-18T00:33:03+01:00",
+      "synced_at": "2026-12-18T01:57:30+01:00",
       "message": "Supabase-sync hoppet over (mangler SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY/SUPABASE_PORTFOLIO_USER_ID)."
     },
     "explicit_sold_failsafe": {
-      "applied_at": "2026-12-18T00:33:03+01:00",
+      "applied_at": "2026-12-18T01:57:30+01:00",
       "tickers": [
         "BAKKA.OL",
         "ENVIP.OL",
@@ -64,14 +64,14 @@
       "newly_marked_sold": [],
       "realized_pnl_delta_nok": 0.0
     },
-    "last_newsweb_check": "2026-12-18T00:33:03+01:00",
+    "last_newsweb_check": "2026-12-18T01:57:30+01:00",
     "newsweb_status": "ok",
     "newsweb_window": {
       "from": "2026-12-11",
       "to": "2026-12-18"
     },
     "manual_recs_note": "CAPT/AUTO/KLDVK manuell refresh 2026-12-17 (Europe/Oslo)",
-    "last_pareto_history_check": "2026-12-18T00:33:03+01:00"
+    "last_pareto_history_check": "2026-12-18T01:57:30+01:00"
   },
   "model_portfolios": [
     {
@@ -160,7 +160,7 @@
   "sectors": [
     {
       "name": "Samlet Industri (inkl. Forsvar og Miljø/Kompositt)",
-      "value_nok": 111600.79,
+      "value_nok": 111602.05,
       "weight_pct": 36.84,
       "post_rebalance_pct": 22.72,
       "status": "BRUDD (> 30 %)"
@@ -188,14 +188,14 @@
     },
     {
       "name": "Helse og Medtech",
-      "value_nok": 30750.15,
+      "value_nok": 30740.38,
       "weight_pct": 10.15,
       "post_rebalance_pct": 14.19,
       "status": "Innenfor (< 30 %)"
     },
     {
       "name": "Konsum / Detaljhandel",
-      "value_nok": 13090.46,
+      "value_nok": 13091.84,
       "weight_pct": 4.32,
       "post_rebalance_pct": 5.6,
       "status": "Innenfor (< 30 %)"
@@ -357,7 +357,7 @@
       ],
       "prev_close": 400.5,
       "day_change_pct": -4.87,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": -4192.5,
       "cost_nok": 63280.95,
       "unrealized_nok": 18634.05,
@@ -562,7 +562,7 @@
       ],
       "prev_close": 186.8,
       "day_change_pct": 0.43,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": 225.6,
       "cost_nok": 48656.28,
       "unrealized_nok": 4246.92,
@@ -759,7 +759,7 @@
       ],
       "prev_close": 136.1,
       "day_change_pct": -0.22,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": -109.5,
       "cost_nok": 50271.45,
       "unrealized_nok": -704.45,
@@ -956,7 +956,7 @@
       ],
       "prev_close": 42.94,
       "day_change_pct": -0.14,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": 0.0,
       "cost_nok": 31679.44,
       "unrealized_nok": -1440.88,
@@ -1186,8 +1186,8 @@
       "shares": 50,
       "gav": 281.88,
       "price": 279.2,
-      "value_nok": 20042.37,
-      "weight_pct": 6.62,
+      "value_nok": 20032.6,
+      "weight_pct": 6.61,
       "rule_status": "Innenfor (< 15 %)",
       "portfolio_action": "KJØP (ØK til ~11 %)",
       "portfolio_rationale": "Handles til P/E ~10,5x med >40 % EBIT-margin og sterk støtte fra 5 av 6 meglerhus. Øk med ~18 500 NOK (+48 aksjer).",
@@ -1243,10 +1243,10 @@
       ],
       "prev_close": 274.35,
       "day_change_pct": 1.77,
-      "price_updated_at": "2026-12-18 00:33 CET",
-      "day_change_nok": 348.16,
-      "cost_nok": 20234.76,
-      "unrealized_nok": -192.39,
+      "price_updated_at": "2026-12-18 01:57 CET",
+      "day_change_nok": 347.99,
+      "cost_nok": 20224.89,
+      "unrealized_nok": -192.29,
       "unrealized_pct": -0.95,
       "seasonality": {
         "years_analyzed": 10,
@@ -1448,7 +1448,7 @@
       ],
       "prev_close": 400.2,
       "day_change_pct": -0.75,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": 0.0,
       "cost_nok": 19967.48,
       "unrealized_nok": -1615.08,
@@ -1596,7 +1596,7 @@
       "shares": 225,
       "gav": 60.22,
       "price": 61.3,
-      "value_nok": 13090.46,
+      "value_nok": 13091.84,
       "weight_pct": 4.32,
       "rule_status": "Innenfor (< 15 %)",
       "portfolio_action": "KJØP (ØK til ~5,9 %)",
@@ -1637,10 +1637,10 @@
       ],
       "prev_close": 62.5,
       "day_change_pct": -1.92,
-      "price_updated_at": "2026-12-18 00:33 CET",
-      "day_change_nok": -256.26,
-      "cost_nok": 12859.83,
-      "unrealized_nok": 230.63,
+      "price_updated_at": "2026-12-18 01:57 CET",
+      "day_change_nok": -256.28,
+      "cost_nok": 12861.19,
+      "unrealized_nok": 230.65,
       "unrealized_pct": 1.79,
       "seasonality": {
         "years_analyzed": 6,
@@ -1810,7 +1810,7 @@
       ],
       "prev_close": 12.05,
       "day_change_pct": 5.48,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": 693.0,
       "cost_nok": 16411.5,
       "unrealized_nok": -3066.0,
@@ -1958,7 +1958,7 @@
       "shares": 61,
       "gav": 236.3,
       "price": 207.0,
-      "value_nok": 11984.29,
+      "value_nok": 11985.55,
       "weight_pct": 3.96,
       "rule_status": "Innenfor (< 15 %)",
       "portfolio_action": "HOLD",
@@ -2023,10 +2023,10 @@
       ],
       "prev_close": 211.2,
       "day_change_pct": -1.99,
-      "price_updated_at": "2026-12-18 00:33 CET",
-      "day_change_nok": -243.16,
-      "cost_nok": 13680.61,
-      "unrealized_nok": -1696.32,
+      "price_updated_at": "2026-12-18 01:57 CET",
+      "day_change_nok": -243.18,
+      "cost_nok": 13682.05,
+      "unrealized_nok": -1696.5,
       "unrealized_pct": -12.4,
       "seasonality": {
         "years_analyzed": 10,
@@ -2219,7 +2219,7 @@
       ],
       "prev_close": 29.1,
       "day_change_pct": -0.86,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": 0.0,
       "cost_nok": 0.0,
       "unrealized_nok": 0.0,
@@ -2392,7 +2392,7 @@
       ],
       "prev_close": 9.98,
       "day_change_pct": -0.1,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": -10.74,
       "cost_nok": 16357.02,
       "unrealized_nok": -5649.24,
@@ -2581,7 +2581,7 @@
       ],
       "prev_close": 49.5,
       "day_change_pct": 3.23,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": 328.0,
       "cost_nok": 10083.95,
       "unrealized_nok": 391.55,
@@ -2770,7 +2770,7 @@
       ],
       "prev_close": 41.1,
       "day_change_pct": -0.24,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": -21.5,
       "cost_nok": 13566.5,
       "unrealized_nok": -4751.5,
@@ -2939,7 +2939,7 @@
       ],
       "prev_close": 13.3,
       "day_change_pct": -0.75,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": -33.0,
       "cost_nok": 5425.2,
       "unrealized_nok": -1069.2,
@@ -3104,7 +3104,7 @@
       ],
       "prev_close": 1.646,
       "day_change_pct": -0.12,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": 0.0,
       "cost_nok": 0.0,
       "unrealized_nok": 0.0,
@@ -3317,7 +3317,7 @@
       ],
       "prev_close": 311.5,
       "day_change_pct": -0.32,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -3503,7 +3503,7 @@
       ],
       "prev_close": 407.3,
       "day_change_pct": 0.99,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -3681,7 +3681,7 @@
       ],
       "prev_close": 216.05,
       "day_change_pct": -0.09,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -3875,7 +3875,7 @@
       ],
       "prev_close": 195.9,
       "day_change_pct": 1.74,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -4060,7 +4060,7 @@
       ],
       "prev_close": 550.0,
       "day_change_pct": -0.82,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -4270,7 +4270,7 @@
       ],
       "prev_close": 289.0,
       "day_change_pct": 2.8,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -4464,7 +4464,7 @@
       ],
       "prev_close": 362.2,
       "day_change_pct": 1.6,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -4666,7 +4666,7 @@
       ],
       "prev_close": 371.6,
       "day_change_pct": 3.01,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -4836,7 +4836,7 @@
       ],
       "prev_close": 93.2,
       "day_change_pct": -1.02,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -5022,7 +5022,7 @@
       ],
       "prev_close": 88.45,
       "day_change_pct": -7.35,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 8,
@@ -5192,7 +5192,7 @@
       ],
       "prev_close": 233.4,
       "day_change_pct": -3.0,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 10,
@@ -5362,7 +5362,7 @@
       ],
       "prev_close": 186.0,
       "day_change_pct": -0.22,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": 0.0,
       "seasonality": {
         "years_analyzed": 8,
@@ -5678,7 +5678,7 @@
       },
       "prev_close": 222.0,
       "day_change_pct": -1.26,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -5848,7 +5848,7 @@
       },
       "prev_close": 93.25,
       "day_change_pct": 0.05,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -6026,7 +6026,7 @@
       },
       "prev_close": 138.4,
       "day_change_pct": 1.88,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -6072,7 +6072,7 @@
       ],
       "prev_close": 61.64,
       "day_change_pct": -2.14,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0,
@@ -6366,7 +6366,7 @@
       },
       "prev_close": 104.4,
       "day_change_pct": 1.15,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -6528,7 +6528,7 @@
       },
       "prev_close": 25.46,
       "day_change_pct": -6.68,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -6706,7 +6706,7 @@
       },
       "prev_close": 383.7,
       "day_change_pct": 0.18,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -6876,7 +6876,7 @@
       },
       "prev_close": 109.6,
       "day_change_pct": -0.18,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -7070,7 +7070,7 @@
       },
       "prev_close": 42.19,
       "day_change_pct": 0.85,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -7240,7 +7240,7 @@
       },
       "prev_close": 284.8,
       "day_change_pct": 0.07,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "value_nok": 0.0,
       "day_change_nok": 0.0,
       "weight_pct": 0.0
@@ -7460,7 +7460,7 @@
       },
       "prev_close": 16.87,
       "day_change_pct": 2.96,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": 0.0
     },
     {
@@ -7637,7 +7637,7 @@
       },
       "prev_close": 156.8,
       "day_change_pct": 2.87,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": 0.0
     },
     {
@@ -7847,7 +7847,7 @@
       },
       "prev_close": 170.0,
       "day_change_pct": 5.82,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": 0.0
     },
     {
@@ -8009,7 +8009,7 @@
       },
       "prev_close": 1.6,
       "day_change_pct": -31.25,
-      "price_updated_at": "2026-12-18 00:33 CET",
+      "price_updated_at": "2026-12-18 01:57 CET",
       "day_change_nok": 0.0
     }
   ],
@@ -8818,13 +8818,13 @@
   "daily_values": [
     {
       "date": "2026-12-18",
-      "updated_at": "00:33 CET",
-      "portfolio_value_nok": 302906.9,
-      "mobile_visible_value_nok": 277202.1,
-      "total_value_nok": 302940.05,
-      "day_change_nok": -3271.9,
+      "updated_at": "01:57 CET",
+      "portfolio_value_nok": 302899.77,
+      "mobile_visible_value_nok": 277194.97,
+      "total_value_nok": 302932.92,
+      "day_change_nok": -3272.11,
       "day_change_pct": -1.07,
-      "unrealized_pnl_nok": 8996.45
+      "unrealized_pnl_nok": 8996.39
     },
     {
       "date": "2026-12-17",
